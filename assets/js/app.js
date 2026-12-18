@@ -11,36 +11,14 @@ function notify(message){const el=$("toast");el.textContent=message;el.classList
 function setAuthMessage(message){$("authMessage").textContent=message||"";}
 function setBusy(value){busy=value;$("authSubmit").disabled=value;$("authSubmit").textContent=value?(authMode==="signin"?"Signing in…":"Creating account…"):(authMode==="signin"?"Sign in":"Create account");}
 function showAuth(){ $("landingScreen").hidden=true;$("authScreen").hidden=false;$("authScreen").classList.add("open");$("bookApp").hidden=true; }
-window.bookNestShowAuth = function(mode){
+function openAuth(mode){
   const selected = mode === "signup" ? "signup" : "signin";
   setAuthMessage("");
   setAuthMode(selected);
   showAuth();
-  $("authEmail")?.focus();
-};
-
-// Use real JavaScript listeners rather than inline HTML handlers. This keeps
-// the public buttons working even if inline handlers are blocked by the host.
-document.addEventListener("click", event => {
-  const target = event.target;
-  if (target.closest("#landingSignIn")) {
-    event.preventDefault();
-    window.bookNestShowAuth("signin");
-  } else if (target.closest("#landingSignUp")) {
-    event.preventDefault();
-    window.bookNestShowAuth("signup");
-  } else if (target.closest("#modeSignIn")) {
-    setAuthMessage("");
-    setAuthMode("signin");
-  } else if (target.closest("#modeSignUp")) {
-    setAuthMessage("");
-    setAuthMode("signup");
-  } else if (target.closest("#authClose") || target.closest("#authBackdrop")) {
-    setAuthMessage("");
-    showLanding();
-  }
-});
-
+  $("authEmail").focus();
+}
+window.bookNestShowAuth = openAuth;
 
 function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("authScreen").classList.remove("open");$("bookApp").hidden=true; }
 function showApp(){ $("authScreen").hidden=true;$("bookApp").hidden=false;$("accountEmail").textContent=currentUser?.email||""; }
@@ -125,6 +103,15 @@ async function start(){
   setAuthMode("signin");
   showLanding();
 
+  // A single, direct event controller modelled on Nexora's auth modal.
+  $("landingSignIn").addEventListener("click",()=>openAuth("signin"));
+  $("landingSignUp").addEventListener("click",()=>openAuth("signup"));
+  $("modeSignIn").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signin");});
+  $("modeSignUp").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signup");});
+  $("authClose").addEventListener("click",()=>{setAuthMessage("");showLanding();});
+  $("authBackdrop").addEventListener("click",()=>{setAuthMessage("");showLanding();});
+  $("authForm").addEventListener("submit",handleAuthSubmit);
+
   const cfg=window.BOOKNEST_CONFIG||{};
   if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){
     setAuthMessage("BookNest could not connect to its sign-in service. The account window is working, but authentication needs the Supabase connection.");
@@ -132,7 +119,7 @@ async function start(){
   }
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 
-  $("authForm").addEventListener("submit",async e=>{
+  async function handleAuthSubmit(e){
     e.preventDefault();
     if(busy)return;
     setAuthMessage("");
@@ -184,7 +171,7 @@ async function start(){
     }finally{
       setBusy(false);
     }
-  });
+  }
 
   // Ignore INITIAL_SESSION with no user. It is a normal startup event,
   // not a sign-out, and must not replace the public homepage.
