@@ -5,13 +5,28 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function normalise(raw){
  const d=raw&&typeof raw==='object'?raw:{};
- const people=Array.isArray(d.people)?d.people:[];
+ const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);
+ const people=source.map((p,i)=>{
+  const name=String(typeof p==='string'?p:(p?.name||p?.displayName||p?.label||'')).trim();
+  const fallback='person-'+i+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return {id:String(typeof p==='object'?(p?.id||p?.personId||fallback):fallback),name};
+ }).filter(p=>p.name);
  const books=Array.isArray(d.books)?d.books:[];
- return {people:people.map((p,i)=>typeof p==='string'?{id:'person-'+i+'-'+p.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:p.trim()}:({id:String(p?.id||p?.personId||'person-'+i+'-'+makeId()),name:String(p?.name||p?.displayName||p?.label||'').trim()})).filter(p=>p.name),books:books.map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}))};
+ return {people,books:books.map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}))};
 }
 function load(){
  const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];
- for(const key of keys){try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&(Array.isArray(parsed.people)||Array.isArray(parsed.members)||Array.isArray(parsed.books))){if(!Array.isArray(parsed.people)&&Array.isArray(parsed.members))parsed.people=parsed.members;return normalise(parsed)}}}catch(e){}}
+ for(const key of keys){
+  try{
+   const raw=localStorage.getItem(key);if(!raw)continue;
+   const parsed=JSON.parse(raw);
+   if(parsed&&(Array.isArray(parsed.people)||Array.isArray(parsed.members)||Array.isArray(parsed.books))){
+    const fixed=normalise(parsed);
+    if(key!==KEY||JSON.stringify(fixed)!==JSON.stringify(parsed))localStorage.setItem(KEY,JSON.stringify(fixed));
+    return fixed;
+   }
+  }catch(e){continue}
+ }
  return normalise({people:[],books:[]});
 }
 let data=load(),person='',pending=null,rating=0,stream=null,frame=null;
