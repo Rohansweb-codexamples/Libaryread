@@ -56,8 +56,19 @@
   }
 
   const bridge = $('apiBridge');
+  function announceBridge() {
+    if (!bridge.contentWindow) return;
+    bridge.contentWindow.postMessage({type:'BOOKNEST_HELLO'}, '*');
+  }
   function initBridge() {
     if (!CONFIG.apiUrl) { message('The BookNest backend URL has not been configured.'); return; }
+    // Keep the iframe loaded but visually out of the way. A display:none/hidden
+    // iframe can be suspended by some browsers and prevent the API handshake.
+    bridge.hidden = false;
+    bridge.setAttribute('aria-hidden', 'true');
+    bridge.tabIndex = -1;
+    bridge.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:0;border:0;opacity:0;pointer-events:none;';
+    bridge.addEventListener('load', announceBridge);
     bridge.src = CONFIG.apiUrl + (CONFIG.apiUrl.includes('?') ? '&' : '?') + 'view=bridge';
   }
   window.addEventListener('message', event => {
