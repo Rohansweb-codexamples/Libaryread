@@ -3,19 +3,54 @@
 
 .auth-message{display:block;min-height:0;margin:14px 0 0;padding:11px 12px;border-radius:10px;background:#fff1e8;border:1px solid #ffd3bb;color:#9e3d19;font-weight:650;overflow-wrap:anywhere}.auth-message:empty{display:none}
 
-/* Public BookNest landing page */
-.landing-screen{min-height:100vh;padding:0 clamp(22px,7vw,100px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 82% 45%,#ffd0ad 0,transparent 32%),radial-gradient(ellipse at 8% 90%,#ffe4d1 0,transparent 35%),#fff8f1;overflow:hidden}
-.landing-nav{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0e3d9}
-.landing-nav .brand{padding:0}.landing-tag{font-size:10px;letter-spacing:2px;font-weight:800;color:#b49c8c}
-.landing-hero{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding:55px 0 65px}
-.landing-copy .eyebrow{color:#d36a3d}.landing-copy h1{font:800 clamp(43px,6vw,76px)/1.06 Manrope;letter-spacing:-3px;margin:18px 0;color:#30251f}.landing-copy h1 span{color:#ed7139}.landing-copy>p{max-width:490px;color:#85776d;font-size:17px;line-height:1.8;margin:0}
-.landing-actions{display:flex;gap:12px;margin-top:30px}.landing-actions .btn{min-width:145px;padding:15px 22px;font-size:14px}.landing-points{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:30px;color:#958477;font-size:11px}.landing-points span:before{content:"✓";color:#e8753d;font-weight:900;margin-right:7px}
-.landing-art{height:430px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#ffe8d8,#ffd0ad);border:1px solid #f5c9ad;border-radius:36px;box-shadow:0 28px 70px #8e4a2617;transform:rotate(1deg)}
-.book-stack{height:270px;width:340px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:9px;transform:rotate(-5deg)}
-.book{height:250px;width:73px;border-radius:5px 9px 9px 5px;box-shadow:7px 12px 20px #57301e2c;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;color:#fff9ef;font:800 11px/1.5 Manrope;letter-spacing:1px;border-left:7px solid #ffffff38}
-.book-one{height:220px;background:linear-gradient(160deg,#bd6543,#8b3d2c);transform:rotate(-8deg)}.book-two{height:260px;background:linear-gradient(160deg,#6f8464,#405844);transform:rotate(-3deg)}.book-three{height:238px;background:linear-gradient(160deg,#d59b50,#a66a31);transform:rotate(3deg)}.book-four{height:205px;background:linear-gradient(160deg,#687d9a,#3e526f);transform:rotate(8deg)}
-.art-note{position:absolute;right:25px;bottom:25px;background:#fffaf4;color:#a65c37;padding:14px 19px;border-radius:13px;font:800 13px/1.5 Manrope;box-shadow:0 8px 25px #69381718;transform:rotate(-4deg)}
-.landing-footer{padding:22px 0;color:#b09b8d;font-size:10px;letter-spacing:2px;font-weight:800}.landing-footer span{padding:0 8px;color:#e87943}
-.auth-back{border:0;background:transparent;color:#a36a4e;font:700 12px 'DM Sans';padding:0;margin:0 0 22px;cursor:pointer}.auth-back:hover{color:#e76429}
-@media(max-width:760px){.landing-hero{grid-template-columns:1fr;padding:55px 0 35px}.landing-art{height:330px}.book-stack{transform:scale(.82) rotate(-5deg)}.landing-copy h1{letter-spacing:-2px}.landing-tag{font-size:8px;letter-spacing:1px}}
-@media(max-width:430px){.landing-screen{padding:0 19px}.landing-actions{flex-direction:column}.landing-actions .btn{width:100%}.landing-art{height:280px}.book-stack{transform:scale(.68) rotate(-5deg)}.landing-copy>p{font-size:15px}}
+/* BookNest public landing page */
+.landing-screen{
+  min-height:100svh;padding:0 clamp(22px,6vw,92px);display:flex;flex-direction:column;
+  color:#30231c;overflow:hidden;position:relative;
+  background:linear-gradient(125deg,#f36f32 0%,#f98b43 48%,#ffb16e 100%);
+}
+.landing-screen:before,.landing-screen:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.landing-screen:before{width:620px;height:620px;right:-180px;top:-250px;border:1px solid #ffffff45;box-shadow:0 0 0 48px #ffffff0b,0 0 0 100px #ffffff0a}
+.landing-screen:after{width:440px;height:440px;left:-240px;bottom:-250px;background:#ffcb9a22}
+.landing-nav{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff55;position:relative;z-index:1}
+.landing-nav .brand{padding:0;color:#fff;font-size:22px}.landing-nav .brand-icon{background:#fff;color:#e9672d;box-shadow:0 8px 20px #8c3d1d35}
+.landing-nav .orange{color:#ffe0c4}
+.landing-tag{font-size:10px;letter-spacing:2px;font-weight:800;color:#fff1e6}
+.landing-hero{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(30px,6vw,90px);padding:58px 0 68px;position:relative;z-index:1}
+.landing-copy .eyebrow{color:#fff2e8;letter-spacing:2.3px}
+.landing-copy h1{font:800 clamp(46px,6.5vw,82px)/1.02 Manrope;letter-spacing:-4px;margin:20px 0;color:#fff}
+.landing-copy h1 span{color:#572d20}
+.landing-copy>p{max-width:490px;color:#fff7f0;font-size:17px;line-height:1.8;margin:0}
+.landing-actions{display:flex;gap:13px;margin-top:34px}
+.landing-actions .btn{min-width:158px;padding:16px 23px;font-size:14px;border-radius:13px;transition:transform .18s,box-shadow .18s}
+.landing-actions .btn:hover{transform:translateY(-2px)}
+.landing-actions .btn.primary{background:#fff;color:#d95725;box-shadow:0 10px 24px #79341535}
+.landing-actions .btn.primary:hover{background:#fff5ec}
+.landing-actions .btn.secondary{background:#b84e27;color:#fff;border:1px solid #ffffff65;box-shadow:0 8px 20px #79341520}
+.landing-actions .btn.secondary:hover{background:#a94321}
+.landing-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:#fff2e7;font-size:11px;font-weight:650}
+.landing-points span:before{content:"✓";display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#ffffff35;color:#fff;font-weight:900;margin-right:7px}
+.landing-art{height:455px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#fff1e4,#ffd6b5);border:1px solid #fff8;border-radius:34px;box-shadow:0 30px 75px #81381838;transform:rotate(1deg);overflow:hidden}
+.landing-art:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:#ffc18e;top:35px;right:35px;box-shadow:0 0 0 24px #f9b57b45,0 0 0 52px #f9b57b25}
+.book-stack{height:285px;width:360px;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:9px;transform:rotate(-5deg);z-index:1}
+.book{height:250px;width:76px;border-radius:5px 10px 10px 5px;box-shadow:8px 14px 22px #57301e38;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;color:#fff9ef;font:800 11px/1.5 Manrope;letter-spacing:1px;border-left:7px solid #ffffff38;position:relative}
+.book:after{content:"";position:absolute;inset:0 5px 0 auto;width:2px;background:#ffffff25}
+.book-one{height:220px;background:linear-gradient(160deg,#c76b48,#8b3d2c);transform:rotate(-8deg)}
+.book-two{height:260px;background:linear-gradient(160deg,#718b68,#405844);transform:rotate(-3deg)}
+.book-three{height:238px;background:linear-gradient(160deg,#dca653,#a66a31);transform:rotate(3deg)}
+.book-four{height:205px;background:linear-gradient(160deg,#7189a6,#3e526f);transform:rotate(8deg)}
+.art-note{position:absolute;right:25px;bottom:25px;background:#fff;color:#a65c37;padding:15px 20px;border-radius:13px;font:800 13px/1.5 Manrope;box-shadow:0 8px 25px #69381720;transform:rotate(-4deg);z-index:2}
+.landing-footer{padding:22px 0;color:#fff0e4;font-size:10px;letter-spacing:2px;font-weight:800;position:relative;z-index:1}
+.landing-footer span{padding:0 8px;color:#633321}
+.auth-back{border:0;background:transparent;color:#a36a4e;font:700 12px 'DM Sans';padding:0;margin:0 0 22px;cursor:pointer}
+.auth-back:hover{color:#e76429}
+@media(max-width:760px){
+ .landing-hero{grid-template-columns:1fr;padding:48px 0 36px;gap:35px}
+ .landing-art{height:340px}.book-stack{transform:scale(.82) rotate(-5deg)}
+ .landing-copy h1{letter-spacing:-2.5px}.landing-tag{font-size:8px;letter-spacing:1px}
+}
+@media(max-width:430px){
+ .landing-screen{padding:0 19px}.landing-nav{height:74px}.landing-actions{flex-direction:column}
+ .landing-actions .btn{width:100%}.landing-art{height:285px}.book-stack{transform:scale(.68) rotate(-5deg)}
+ .landing-copy>p{font-size:15px}.landing-copy h1{font-size:46px}
+}
