@@ -88,21 +88,58 @@ async function start(){
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
   setAuthMode("signin");showAuth();
   $("authForm").addEventListener("submit",async e=>{
-    e.preventDefault();if(busy)return;setAuthMessage("");setBusy(true);
-    const email=$("authEmail").value.trim(),password=$("authPassword").value;
+    e.preventDefault();
+    if(busy)return;
+    setAuthMessage("");
+    setBusy(true);
+    const email=$("authEmail").value.trim().toLowerCase();
+    const password=$("authPassword").value;
     try{
       if(authMode==="signup"){
-        const {data,error}=await supabaseClient.auth.signUp({email,password});
+        const {data,error}=await supabaseClient.auth.signUp({
+          email,
+          password,
+          options:{emailRedirectTo:window.location.origin}
+        });
         if(error)throw error;
-        if(data.session){currentUser=data.user;await afterSignIn();}
-        else setAuthMessage("Account created. Check your email to confirm it, then sign in.");
+        // Supabase deliberately hides duplicate-email details in some configurations.
+        if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+          setAuthMessage("An account with this email already exists. Choose Sign in instead, or use password reset.");
+          return;
+        }
+        if(data.session && data.user){
+          currentUser=data.user;
+          await afterSignIn();
+        }else{
+          setAuthMessage("Your sign-up request was accepted. Check your inbox (and spam folder) for the confirmation email, then sign in. If you already registered, switch to Sign in.");
+        }
       }else{
         const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-        if(error)throw error;
-        currentUser=data.user;await afterSignIn();
+        if(error){
+          const msg=(error.message||"").toLowerCase();
+          if(msg.includes("invalid login credentials")||msg.includes("invalid email or password")){
+            throw new Error("That email and password don't match an account. Check them, or choose Create an account if you haven't registered yet.");
+          }
+          if(msg.includes("email not confirmed"))throw new Error("Please confirm your email using the link we sent you before signing in.");
+          throw error;
+        }
+        currentUser=data.user;
+        await afterSignIn();
       }
-    }catch(error){setAuthMessage(error.message||"Unable to authenticate. Please try again.");}
-    finally{setBusy(false);}
+    }catch(error){
+      console.error("BookNest authentication error:",error);
+      let message=error?.message||"We couldn't complete that request. Please try again.";
+      if(error?.name==="AuthRetryableFetchError"||/fetch failed|network|load failed/i.test(message)){
+        message="BookNest couldn't reach Supabase. Check your internet connection and Supabase project URL, then try again.";
+      }else if(/password should be at least|weak password/i.test(message)){
+        message="Choose a stronger password with at least 6 characters.";
+      }else if(/user already registered/i.test(message)){
+        message="An account with this email already exists. Choose Sign in instead.";
+      }
+      setAuthMessage(message);
+    }finally{
+      setBusy(false);
+    }
   });
   supabaseClient.auth.onAuthStateChange((event,session)=>{
     setTimeout(async()=>{
