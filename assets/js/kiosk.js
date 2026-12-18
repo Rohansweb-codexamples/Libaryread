@@ -6,13 +6,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function data(){try{return JSON.parse(localStorage.getItem(KEY))||{users:[],books:[],groups:[],memberships:[],logs:[]}}catch(e){return {users:[],books:[],groups:[],memberships:[],logs:[]}}}
 function toast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3000)}
 function showReaders(){
- const d=data(), users=[...(d.readers||[]),...(d.users||[]).filter(u=>u&&u.userId&&u.firstName)];
+ const d=data(), users=(d.readers||[]).filter(u=>u&&u.userId&&u.firstName);
  $('readerNames').innerHTML=users.length?users.map(u=>'<button class="reader-name-button" data-reader="'+esc(u.userId)+'"><span class="reader-avatar">'+esc(u.firstName.trim().charAt(0).toUpperCase())+'</span><span>'+esc(u.firstName)+'</span><span class="reader-arrow">›</span></button>').join(''):'<div class="empty compact"><h3>No reader names yet</h3><p>Create each reader's name from the BookNest dashboard on this device first. Their names will appear here.</p></div>';
  $('nameHelp').textContent=users.length?'Choose your name to continue.':'';
  $('readerNames').querySelectorAll('[data-reader]').forEach(btn=>btn.addEventListener('click',()=>selectReader(btn.dataset.reader)));
 }
 function selectReader(id){
- const d=data(),u=[...(d.readers||[]),...(d.users||[])].find(x=>x.userId===id);if(!u)return;
+ const d=data(),u=(d.readers||[]).find(x=>x.userId===id);if(!u)return;
  selectedReader=u;$('selectedName').textContent=u.firstName;
  $('nameStep').hidden=true;$('bookStep').hidden=false;
 }
@@ -35,9 +35,10 @@ async function start(){if(!('BarcodeDetector'in window)){toast('Camera barcode s
 
 $('lookupIsbn').addEventListener('click',()=>lookup($('isbnInput').value));$('isbnInput').addEventListener('keydown',e=>{if(e.key==='Enter')lookup(e.target.value)});$('searchBooks').addEventListener('click',search);$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});$('startScan').addEventListener('click',start);$('stopScan').addEventListener('click',stop);window.addEventListener('pagehide',stop);
 showReaders();
-const m=new Date().getMonth(),season=(m===11||m<=1)?'winter':m<=4?'spring':m<=7?'summer':'autumn';
+window.addEventListener('storage',e=>{if(e.key===KEY)showReaders()});
+const m=new Date().getMonth(),season=(m===11||m===0)?'winter':m<=3?'spring':m<=7?'summer':'autumn';
 document.body.classList.add('season-'+season);
-$('seasonLabel').textContent=({winter:'WINTER STORIES · THE CHRISTMAS READING ROOM',spring:'SPRING STORIES · GROW A LOVE OF READING',summer:'SUMMER STORIES · LITTLE ADVENTURES',autumn:'AUTUMN STORIES · COSY UP WITH A BOOK'})[season];
+$('seasonLabel').textContent=({winter:'WINTER STORIES · THE CHRISTMAS STORY HOUSE',spring:'SPRING STORIES · GROW A LOVE OF READING',summer:'SUMMER ADVENTURE LIBRARY',autumn:'COSY AUTUMN READING NOOK'})[season];
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='F5'||((e.ctrlKey||e.metaKey)&&['r','w','l'].includes(e.key.toLowerCase())))e.preventDefault()});
 })();
