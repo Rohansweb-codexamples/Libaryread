@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The kiosk — BookNest</title>
+  <meta name="description" content="Tap your name, add the book you just read, and say how it was. No sign-in needed.">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="shell kiosk-shell">
+        <p class="eyebrow" id="kiosk-eyebrow">BookNest</p>
+        <h1 id="kiosk-title">Who's reading today?</h1>
+        <p id="kiosk-sub">Tap your name to open your shelf.</p>
+      </div>
+    </section>
+
+    <section class="shell kiosk-shell" style="padding-bottom:clamp(2rem,5vw,4rem)">
+      <!-- 1 — tap your name -->
+      <div class="kiosk-screen" id="screen-people">
+        <div class="people-grid" id="people-grid"></div>
+        <div class="empty" id="people-empty" hidden>
+          <h3>No names yet</h3>
+          <p>Add the people in your house on the family page, then come back and tap a name.</p>
+          <div style="margin-top:1.1rem"><a class="btn" href="admin.html">Add your family</a></div>
+        </div>
+      </div>
+
+      <!-- 2 — your shelf -->
+      <div class="kiosk-screen" id="screen-shelf" hidden>
+        <div class="kiosk-person">
+          <div class="kiosk-person__who" id="shelf-who"></div>
+          <div class="row row--tight">
+            <button class="btn btn--ghost btn--sm" id="switch-person" type="button">Change reader</button>
+            <button class="btn" id="shelf-add" type="button">Add a book</button>
+          </div>
+        </div>
+        <div class="book-grid" id="shelf-books"></div>
+        <p class="small muted" id="shelf-empty" hidden>Nothing on this shelf yet — add the first book.</p>
+      </div>
+
+      <!-- 3 — add a book -->
+      <div class="kiosk-screen" id="screen-add" hidden>
+        <div class="kiosk-add-head">
+          <div>
+            <h2 id="add-title">Add a book</h2>
+            <p class="small muted" id="add-sub">Scan the barcode, or type it in.</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="back-to-shelf" type="button">Back to my shelf</button>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem">
+          <div class="panel">
+            <h2 style="font-size:var(--step-2)">Find the book</h2>
+            <p class="muted small">Use the camera on the back cover, or the number printed above the barcode.</p>
+
+            <div class="scanner">
+              <video id="scanner-video" playsinline muted aria-label="Camera preview for barcode scanning"></video>
+              <div class="scanner__frame" id="scanner-frame" hidden></div>
+              <div class="scanner__placeholder" id="scanner-placeholder">Camera is off</div>
+              <div class="scanner__hint" id="scanner-hint" hidden>Point the camera at the barcode</div>
+            </div>
+
+            <div class="row" style="margin:.9rem 0 1.1rem">
+              <button class="btn btn--sm" id="start-scan" type="button">Start camera</button>
+              <button class="btn btn--ghost btn--sm" id="stop-scan" type="button" hidden>Stop camera</button>
+              <button class="btn btn--ghost btn--sm" id="photo-button" type="button">Use a photo</button>
+              <input id="scan-photo" type="file" accept="image/*" capture="environment" hidden>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="isbn-input">ISBN</label>
+              <div class="row row--tight" style="flex-wrap:nowrap">
+                <input id="isbn-input" type="text" inputmode="numeric" autocomplete="off" placeholder="9780000000000">
+                <button class="btn btn--ghost" id="lookup-isbn" type="button">Look up</button>
+              </div>
+              <span class="field__hint">On the back cover, above the barcode.</span>
+            </div>
+
+            <div class="field" style="margin-bottom:0">
+              <label class="field__label" for="title-search">Or search by title or author</label>
+              <div class="row row--tight" style="flex-wrap:nowrap">
+                <input id="title-search" type="search" autocomplete="off" placeholder="The Hobbit">
+                <button class="btn btn--ghost" id="search-catalogue" type="button">Search</button>
+              </div>
+            </div>
+            <div id="search-results" class="world-results"></div>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size:var(--step-2)">The book</h2>
+            <form id="book-form">
+              <div class="kiosk-result" style="margin-bottom:1.1rem">
+                <div id="preview-cover"></div>
+                <div>
+                  <label class="field" style="margin-bottom:.7rem">
+                    <span class="field__label">Title</span>
+                    <input name="title" id="f-title" required placeholder="Title of the book" autocomplete="off">
+                  </label>
+                  <label class="field" style="margin-bottom:0">
+                    <span class="field__label">Author</span>
+                    <input name="author" id="f-author" placeholder="Author" autocomplete="off">
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field"><span class="field__label">ISBN</span>
+                  <input name="isbn" id="f-isbn" inputmode="numeric" autocomplete="off"></label>
+                <label class="field"><span class="field__label">Pages</span>
+                  <input name="page_count" id="f-pages" type="number" min="1"></label>
+              </div>
+
+              <div class="field-row">
+                <label class="field"><span class="field__label">Published</span>
+                  <input name="published_year" id="f-year" type="number" min="0" max="2100"></label>
+                <label class="field"><span class="field__label">Genre</span>
+                  <input name="genre" id="f-genre" autocomplete="off"></label>
+              </div>
+
+              <div class="finish-q">
+                <p class="finish-q__label">Did you read it all?</p>
+                <div class="choice-row" id="finish-choice">
+                  <button type="button" class="choice" data-finish="yes" aria-pressed="false">Yes, I finished it</button>
+                  <button type="button" class="choice" data-finish="no" aria-pressed="true">Not yet</button>
+                </div>
+                <div class="rating" id="rating-block" hidden>
+                  <p class="finish-q__label">How was it?</p>
+                  <div class="stars stars--input" id="rating-stars" role="group" aria-label="Rate the book from 1 to 5 stars">
+                    <button type="button" class="star" data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" class="star" data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" class="star" data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" class="star" data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" class="star" data-rating="5" aria-label="5 stars">★</button>
+                  </div>
+                  <p class="small faint" id="rating-note" style="margin:.4rem 0 0">Tap a star to rate it.</p>
+                </div>
+              </div>
+
+              <button class="btn btn--lg btn--block" type="submit" id="save-book" style="margin-top:1rem">Put it on the shelf</button>
+              <p class="small faint" id="form-note" style="margin:.65rem 0 0;text-align:center">Saved on this device.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/kiosk.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family &amp; books — BookNest</title>
+  <meta name="description" content="Add the readers in your house and keep an eye on every shelf. No sign-in — everything is saved in this browser.">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="shell page-head__row">
+        <div>
+          <p class="eyebrow" id="admin-eyebrow">The household</p>
+          <h1>Family &amp; books</h1>
+          <p>The people who share these shelves, and every book they have added.</p>
+        </div>
+        <div class="page-head__actions">
+          <button class="btn" id="add-member" type="button">Add a name</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" style="padding-bottom:clamp(2rem,5vw,4rem)">
+      <div class="admin-grid">
+        <div class="stack" style="--stack-gap:1.25rem">
+          <div class="panel">
+            <div class="row row--between" style="margin-bottom:.35rem">
+              <h2 style="margin:0;font-size:var(--step-2)">Family members</h2>
+              <span class="badge" id="member-count">0 readers</span>
+            </div>
+            <p class="muted small">Each name gets its own tile at the kiosk and its own shelf. No email or password needed.</p>
+            <div id="members" style="margin-top:.75rem"></div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin:0 0 .5rem;font-size:var(--step-2)">Library settings</h2>
+            <div class="setting-row">
+              <div class="setting-row__text">
+                <p>Library name</p>
+                <span>Shown at the top of the kiosk and on every page.</span>
+              </div>
+              <div class="row row--tight" style="flex-wrap:nowrap">
+                <input id="library-name" type="text" style="max-width:16rem" aria-label="Library name">
+                <button class="btn btn--sm" id="save-name" type="button">Save</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-row__text">
+                <p>Festive decorations</p>
+                <span>Quiet snowfall and winter flourishes through December.</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="festive-toggle" aria-label="Festive decorations">
+                <span class="switch__track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack" style="--stack-gap:1.25rem">
+          <div class="panel">
+            <div class="row row--between" style="margin-bottom:.35rem">
+              <h2 style="margin:0;font-size:var(--step-2)">All the books</h2>
+              <span class="badge" id="book-count">0 books</span>
+            </div>
+            <p class="muted small">Everything the family has added, and what they thought of it.</p>
+            <div id="all-books" style="margin-top:.75rem"></div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin:0 0 .5rem;font-size:var(--step-2)">This browser</h2>
+            <div class="notice">
+              <span><strong>No account, no server.</strong> Names, books and ratings are saved in this browser only. Clearing your browsing data will clear the library too.</span>
+            </div>
+            <div class="row" style="margin-top:1rem">
+              <a class="btn btn--ghost btn--sm" href="kiosk.html">Open the kiosk</a>
+              <button class="btn btn--ghost btn--sm" id="reset-library" type="button">Start a fresh library</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="assets/js/pages/admin.js"></script>
+</body>
+</html>

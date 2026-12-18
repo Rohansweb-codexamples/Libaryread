@@ -1,0 +1,28 @@
+name: booknest
+
+# BookNest is a static site: plain HTML, CSS and JavaScript served as-is.
+# No build step and no server-side code — the same files that run here are the
+# files GitHub Pages serves. Python's standard library static server keeps the
+# preview dependency-free and always reads the live source mount.
+services:
+  web:
+    image: python:3.12-slim
+    restart: on-failure
+    working_dir: /usr/share/booknest
+    command: ["python3", "/usr/share/booknest/scripts/dev-server.py", "3000", "/usr/share/booknest"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - "${BASE44_PROJECT_ROOT}:/usr/share/booknest:ro"
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3000/', timeout=3).status == 200 else 1)\""
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 8s
+    labels:
+      base44.project: "BookNest"
+      base44.kind: "web"
+      base44.port: "3000"
