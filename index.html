@@ -26,44 +26,4 @@
 <section class="stats"><article class="stat"><span class="stat-icon">▤</span><div><small>Total books</small><strong id="totalCount">0</strong></div></article><article class="stat"><span class="stat-icon gold">◷</span><div><small>Reading now</small><strong id="readingCount">0</strong></div></article><article class="stat"><span class="stat-icon green">✓</span><div><small>Finished</small><strong id="finishedCount">0</strong></div></article></section>
 <section class="section-head"><div><h2 id="shelfTitle">Your bookshelf</h2><p class="muted" id="shelfSubtitle">Your collection, all in one place.</p></div><div class="tools"><input id="search" type="search" placeholder="Search books…"><select id="sort"><option value="recent">Recently added</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option></select></div></section><section class="book-grid" id="bookGrid"></section><footer>BookNest <span>•</span> Your stories live here.</footer></main></div>
 <div class="modal-layer" id="bookModal"><form class="modal" id="bookForm"><div class="modal-head"><div><div class="eyebrow">YOUR BOOKSHELF</div><h2 id="modalTitle">Add a book</h2></div><button type="button" class="icon-btn" data-close>×</button></div><input type="hidden" id="bookId"><label>ISBN <input id="isbn" placeholder="Optional — enter to look up a book"></label><label>Book title * <input id="title" required placeholder="Book title"></label><label>Author <input id="author" placeholder="Author name"></label><div class="two-col"><label>Genre<select id="genre"><option>Fiction</option><option>Fantasy</option><option>Adventure</option><option>Mystery</option><option>Science fiction</option><option>Non-fiction</option><option>Children's</option><option>Other</option></select></label><label>Status<select id="status"><option value="want">Want to read</option><option value="reading">Reading now</option><option value="finished">Finished</option></select></label></div><label>Cover image URL <input id="cover" placeholder="Optional"></label><div class="modal-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn primary">Save book</button></div></form></div>
-<div class="toast" id="toast"></div><script src="assets/js/config.js"></script><script src="assets/js/app.js"></script><script>
-/* Standalone auth popup controls: independent of the library application code. */
-(function(){
-  function initBookNestAuth(){
-    const landing=document.getElementById("landingScreen");
-    const auth=document.getElementById("authScreen");
-    const app=document.getElementById("bookApp");
-    const heading=document.getElementById("authHeading");
-    const intro=document.getElementById("authIntro");
-    const submit=document.getElementById("authSubmit");
-    const password=document.getElementById("authPassword");
-    const message=document.getElementById("authMessage");
-    function mode(which){
-      const signup=which==="signup";
-      heading.textContent=signup?"Create your BookNest account":"Welcome back";
-      intro.textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";
-      submit.textContent=signup?"Create account":"Sign in";
-      password.autocomplete=signup?"new-password":"current-password";
-      document.getElementById("modeSignIn").classList.toggle("active",!signup);
-      document.getElementById("modeSignUp").classList.toggle("active",signup);
-      window.bookNestAuthMode=which;
-    }
-    function open(which){
-      if(message)message.textContent="";
-      landing.hidden=true;app.hidden=true;auth.hidden=false;auth.classList.add("open");mode(which);
-    }
-    function close(){
-      auth.hidden=true;auth.classList.remove("open");app.hidden=true;landing.hidden=false;
-    }
-    document.getElementById("landingSignIn").addEventListener("click",()=>open("signin"));
-    document.getElementById("landingSignUp").addEventListener("click",()=>open("signup"));
-    document.getElementById("modeSignIn").addEventListener("click",()=>mode("signin"));
-    document.getElementById("modeSignUp").addEventListener("click",()=>mode("signup"));
-    document.getElementById("authClose").addEventListener("click",close);
-    document.getElementById("authBackdrop").addEventListener("click",close);
-    window.bookNestShowAuth=open;
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initBookNestAuth,{once:true});
-  else initBookNestAuth();
-})();
-</script></body></html>
+<div class="toast" id="toast"></div><script src="assets/js/config.js"></script><script src="assets/js/app.js"></script></body></html>
