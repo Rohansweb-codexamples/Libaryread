@@ -379,7 +379,7 @@ function dashboard_(r) {
   const books=rows_('Books').filter(b=>b.ownerUserId===user.userId || (b.groupId && groupIds.indexOf(b.groupId)!==-1));
   const visible=books.filter(b=>!groupId || b.groupId===groupId || (!b.groupId && b.ownerUserId===user.userId));
   const progress=rows_('ReadingProgress').filter(p=>p.userId===user.userId);
-  const logs=rows_('ReadingLogs').filter(l=>l.userId===user.userId && (!groupId || l.groupId===groupId));
+  const logs=rows_('ReadingLogs').filter(l=>l.userId===user.userId && (groupId ? l.groupId===groupId : !l.groupId));
   const stats={books:visible.length,reading:0,finished:0,totalWordsRead:logs.reduce((n,l)=>n+Number(l.wordsAdded||0),0)};
   visible.forEach(b=>{const p=progress.find(x=>x.bookId===b.bookId);if(p&&p.status==='finished')stats.finished++;else if(p&&p.status==='reading')stats.reading++;});
   return {ok:true,stats:stats,books:visible.map(b=>{const p=progress.find(x=>x.bookId===b.bookId)||{};return Object.assign({},b,{wordsRead:Number(p.wordsRead)||0,status:p.status||'want'});})};
