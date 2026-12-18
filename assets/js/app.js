@@ -69,13 +69,12 @@
     }
   });
   function api(payload) {
-    return new Promise((resolve, reject) => {
-      if (!bridgeReady) { reject(new Error('The secure connection is not ready. Refresh the page.')); return; }
+    return waitForBridge().then(() => new Promise((resolve, reject) => {
       const id = 'bn-' + (++requestNumber) + '-' + Date.now();
       const timer = setTimeout(() => { pending.delete(id); reject(new Error('The BookNest server did not respond. Check the Apps Script bridge setup.')); }, 20000);
       pending.set(id, {resolve, reject, timer});
       bridge.contentWindow.postMessage({type:'BOOKNEST_REQUEST', id:id, payload:payload}, location.origin);
-    }).then(result => {
+    })).then(result => {
       if (!result || result.ok !== true) throw new Error(result?.error || 'The request could not be completed.');
       return result;
     });
