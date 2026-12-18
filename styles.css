@@ -8,3 +8,9 @@
 .winter-kiosk .winter-lights:after{content:"";position:absolute;inset:10px 4% auto;height:30px;background:radial-gradient(ellipse at 5% 4px,#f7d66d 0 5px,transparent 6px),radial-gradient(ellipse at 20% 13px,#d95c5c 0 5px,transparent 6px),radial-gradient(ellipse at 35% 18px,#8fc6a2 0 5px,transparent 6px),radial-gradient(ellipse at 50% 21px,#f7d66d 0 5px,transparent 6px),radial-gradient(ellipse at 65% 18px,#d95c5c 0 5px,transparent 6px),radial-gradient(ellipse at 80% 13px,#8fc6a2 0 5px,transparent 6px),radial-gradient(ellipse at 95% 4px,#f7d66d 0 5px,transparent 6px);filter:drop-shadow(0 0 5px #e8c96a);animation:booknest-lights 2.4s ease-in-out infinite alternate}
 @keyframes booknest-lights{0%,100%{opacity:.72;filter:drop-shadow(0 0 3px #e8c96a)}50%{opacity:1;filter:drop-shadow(0 0 9px #e8c96a)}}
 .winter-kiosk .person-choice{font-size:15px}
+
+/* Dedicated locked kiosk presentation */
+.kiosk-header{height:64px;background:#102e29!important;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid #46675b}
+.kiosk-header .brand{color:#fff8e9}.kiosk-header .brand small{color:#c5d3c7}.kiosk-lock-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#f1d58a;border:1px solid #8d794c;padding:9px 13px;border-radius:20px}
+.kiosk-locked-note{display:block;margin-top:18px;color:#87958b;font-size:11px;letter-spacing:.5px}
+.winter-kiosk{overscroll-behavior:none}
