@@ -19,12 +19,14 @@ const BN = {
   VERSION: '1.0.0',
   DB_PROPERTY: 'BOOKNEST_DATABASE_ID',
   TOKEN_HOURS: 24 * 30,
+  ALLOWED_ORIGINS: ['https://rohansweb-codexamples.github.io','https://rohansweb.co.uk','https://www.rohansweb.co.uk'],
   SHEETS: {
     Users: ['userId','firstName','passwordSalt','passwordHash','createdAt','active'],
     Groups: ['groupId','groupName','groupCode','adminUserId','createdAt','active'],
     Memberships: ['membershipId','groupId','userId','role','joinedAt','active'],
     Books: ['bookId','ownerUserId','groupId','title','author','isbn','totalWords','coverUrl','wordsRead','status','createdAt','updatedAt'],
     ReadingLogs: ['logId','groupId','userId','bookId','wordsAdded','totalWordsAfter','loggedAt'],
+    ReadingProgress: ['progressId','userId','bookId','wordsRead','status','updatedAt'],
     Sessions: ['token','userId','expiresAt','createdAt']
   }
 };
@@ -56,6 +58,11 @@ function setupBookNest() {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.view === 'bridge') {
+    return HtmlService.createHtmlOutputFromFile('Bridge')
+      .setTitle('BookNest connection')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
   const action = String(p.action || 'health');
   let result;
   try {
@@ -75,6 +82,15 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+function apiFromBridge(request, parentOrigin) {
+  const origin = String(parentOrigin || '');
+  if (BN.ALLOWED_ORIGINS.indexOf(origin) === -1) {
+    return {ok:false,error:'This BookNest website is not authorised to use the backend.'};
+  }
+  try { return route_(request || {}); }
+  catch (err) { return {ok:false,error:err.message || 'Server error'}; }
 }
 
 function doPost(e) {
@@ -211,13 +227,13 @@ function register_(r) {
     }
     const salt = id_();
     const user = {userId:id_(),firstName:firstName,passwordSalt:salt,passwordHash:hash_(password,salt),createdAt:now_(),active:true};
-    append_('Users',user);
     let group = null;
     if (r.groupCode) {
       group = groupByCode_(r.groupCode);
       if (!group) throw new Error('That group code was not found.');
-      append_('Memberships',{membershipId:id_(),groupId:group.groupId,userId:user.userId,role:'member',joinedAt:now_(),active:true});
     }
+    append_('Users',user);
+    if (group) append_('Memberships',{membershipId:id_(),groupId:group.groupId,userId:user.userId,role:'member',joinedAt:now_(),active:true});
     return {ok:true,user:publicUser_(user),token:session_(user.userId),group:group?{groupId:group.groupId,groupName:group.groupName,groupCode:group.groupCode}:null};
   } finally { lock.releaseLock(); }
 }
@@ -259,44 +275,64 @@ function myGroups_(r) {
   const groups=rows_('Groups');
   return {ok:true,groups:memberships.map(m=>{const g=groups.find(x=>x.groupId===m.groupId);return g?{groupId:g.groupId,groupName:g.groupName,groupCode:g.groupCode,role:m.role}:null;}).filter(Boolean)};
 }
+function progressFor_(userId, bookId) {
+  return rows_('ReadingProgress').find(p=>p.userId===userId && p.bookId===bookId) ||
+    {userId:userId,bookId:bookId,wordsRead:0,status:'want',updatedAt:''};
+}
 function myBooks_(r) {
   const user=auth_(r.token), groupId=clean_(r.groupId,80);
-  if (groupId && !member_(user.userId,groupId)) throw new Error('You are not a member of this group.');
-  const books=rows_('Books').filter(b=>b.ownerUserId===user.userId && (!groupId || b.groupId===groupId));
-  return {ok:true,books:books};
+  const memberships=rows_('Memberships').filter(m=>m.userId===user.userId && String(m.active)!=='false');
+  const groupIds=memberships.map(m=>m.groupId);
+  if (groupId && groupIds.indexOf(groupId)===-1) throw new Error('You are not a member of this group.');
+  const books=rows_('Books').filter(b=>b.ownerUserId===user.userId || (b.groupId && groupIds.indexOf(b.groupId)!==-1));
+  const filtered=books.filter(b=>!groupId || b.groupId===groupId || (!b.groupId && b.ownerUserId===user.userId));
+  return {ok:true,books:filtered.map(b=>{
+    const p=progressFor_(user.userId,b.bookId);
+    return Object.assign({},b,{wordsRead:Number(p.wordsRead)||0,status:p.status||'want',percentage:Number(b.totalWords)>0?Math.min(100,Math.round((Number(p.wordsRead)||0)/Number(b.totalWords)*100)):0});
+  })};
 }
 function addBook_(r) {
   const user=auth_(r.token), groupId=clean_(r.groupId,80);
   if (groupId && !member_(user.userId,groupId)) throw new Error('Join this group before adding a book to it.');
   const title=clean_(r.title,180), total=Math.max(0,Math.floor(Number(r.totalWords)||0));
   if (title.length<1) throw new Error('Enter a book title.');
-  const book={bookId:id_(),ownerUserId:user.userId,groupId:groupId,title:title,author:clean_(r.author,120),isbn:clean_(r.isbn,30),totalWords:total,coverUrl:clean_(r.coverUrl,500),wordsRead:0,status:'reading',createdAt:now_(),updatedAt:now_()};
+  const book={bookId:id_(),ownerUserId:user.userId,groupId:groupId,title:title,author:clean_(r.author,120),isbn:clean_(r.isbn,30),totalWords:total,coverUrl:clean_(r.coverUrl,500),wordsRead:0,status:'want',createdAt:now_(),updatedAt:now_()};
   append_('Books',book);
-  return {ok:true,book:book};
+  append_('ReadingProgress',{progressId:id_(),userId:user.userId,bookId:book.bookId,wordsRead:0,status:'want',updatedAt:now_()});
+  return {ok:true,book:Object.assign({},book,{percentage:0})};
 }
 function updateProgress_(r) {
   const user=auth_(r.token), bookId=clean_(r.bookId,80), words=Math.floor(Number(r.wordsRead));
   if (!Number.isFinite(words) || words<0) throw new Error('Enter a valid words-read total.');
-  const book=rows_('Books').find(b=>b.bookId===bookId && b.ownerUserId===user.userId);
-  if (!book) throw new Error('Book not found in your reading list.');
+  const book=rows_('Books').find(b=>b.bookId===bookId);
+  if (!book) throw new Error('Book not found.');
+  if (book.groupId && !member_(user.userId,book.groupId)) throw new Error('You are not a member of this book group.');
+  if (!book.groupId && book.ownerUserId!==user.userId) throw new Error('You cannot update this book.');
   if (Number(book.totalWords)>0 && words>Number(book.totalWords)) throw new Error('Words read cannot be greater than the book word count.');
-  const previous=Number(book.wordsRead)||0, delta=words-previous;
-  if (delta===0) return {ok:true,book:book,message:'No change to reading progress.'};
   const lock=LockService.getScriptLock(); lock.waitLock(10000);
   try {
+    const previous=progressFor_(user.userId,bookId), old=Number(previous.wordsRead)||0, delta=words-old;
+    if (delta<0) throw new Error('Your total words read cannot go backwards.');
     const finished=Number(book.totalWords)>0 && words>=Number(book.totalWords);
-    updateRow_('Books','bookId',bookId,{wordsRead:words,status:finished?'finished':'reading',updatedAt:now_()});
-    append_('ReadingLogs',{logId:id_(),groupId:book.groupId,userId:user.userId,bookId:bookId,wordsAdded:delta,totalWordsAfter:words,loggedAt:now_()});
-    book.wordsRead=words; book.status=finished?'finished':'reading';
-    return {ok:true,book:book,wordsAdded:delta};
+    const status=finished?'finished':words>0?'reading':'want';
+    if (previous.progressId) updateRow_('ReadingProgress','progressId',previous.progressId,{wordsRead:words,status:status,updatedAt:now_()});
+    else append_('ReadingProgress',{progressId:id_(),userId:user.userId,bookId:bookId,wordsRead:words,status:status,updatedAt:now_()});
+    if (delta>0) append_('ReadingLogs',{logId:id_(),groupId:book.groupId,userId:user.userId,bookId:bookId,wordsAdded:delta,totalWordsAfter:words,loggedAt:now_()});
+    return {ok:true,book:Object.assign({},book,{wordsRead:words,status:status}),wordsAdded:delta,percentage:Number(book.totalWords)>0?Math.min(100,Math.round(words/Number(book.totalWords)*100)):0};
   } finally { lock.releaseLock(); }
 }
 function dashboard_(r) {
   const user=auth_(r.token), groupId=clean_(r.groupId,80);
-  if (groupId && !member_(user.userId,groupId)) throw new Error('You are not a member of this group.');
-  const books=rows_('Books').filter(b=>b.ownerUserId===user.userId && (!groupId || b.groupId===groupId));
+  const memberships=rows_('Memberships').filter(m=>m.userId===user.userId && String(m.active)!=='false');
+  const groupIds=memberships.map(m=>m.groupId);
+  if (groupId && groupIds.indexOf(groupId)===-1) throw new Error('You are not a member of this group.');
+  const books=rows_('Books').filter(b=>b.ownerUserId===user.userId || (b.groupId && groupIds.indexOf(b.groupId)!==-1));
+  const visible=books.filter(b=>!groupId || b.groupId===groupId || (!b.groupId && b.ownerUserId===user.userId));
+  const progress=rows_('ReadingProgress').filter(p=>p.userId===user.userId);
   const logs=rows_('ReadingLogs').filter(l=>l.userId===user.userId && (!groupId || l.groupId===groupId));
-  return {ok:true,stats:{books:books.length,reading:books.filter(b=>b.status==='reading').length,finished:books.filter(b=>b.status==='finished').length,totalWordsRead:logs.reduce((n,l)=>n+Number(l.wordsAdded||0),0)},books:books};
+  const stats={books:visible.length,reading:0,finished:0,totalWordsRead:logs.reduce((n,l)=>n+Number(l.wordsAdded||0),0)};
+  visible.forEach(b=>{const p=progress.find(x=>x.bookId===b.bookId);if(p&&p.status==='finished')stats.finished++;else if(p&&p.status==='reading')stats.reading++;});
+  return {ok:true,stats:stats,books:visible.map(b=>{const p=progress.find(x=>x.bookId===b.bookId)||{};return Object.assign({},b,{wordsRead:Number(p.wordsRead)||0,status:p.status||'want'});})};
 }
 function leaderboardData_(groupId,period) {
   const members=rows_('Memberships').filter(m=>m.groupId===groupId && String(m.active)!=='false');
