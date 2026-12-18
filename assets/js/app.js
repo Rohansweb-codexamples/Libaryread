@@ -12,11 +12,34 @@ function setAuthMessage(message){$("authMessage").textContent=message||"";}
 function setBusy(value){busy=value;$("authSubmit").disabled=value;$("authSubmit").textContent=value?(authMode==="signin"?"Signing in…":"Creating account…"):(authMode==="signin"?"Sign in":"Create account");}
 function showAuth(){ $("landingScreen").hidden=true;$("authScreen").hidden=false;$("authScreen").classList.add("open");$("bookApp").hidden=true; }
 window.bookNestShowAuth = function(mode){
+  const selected = mode === "signup" ? "signup" : "signin";
   setAuthMessage("");
-  setAuthMode(mode === "signup" ? "signup" : "signin");
+  setAuthMode(selected);
   showAuth();
-  $("authEmail").focus();
+  $("authEmail")?.focus();
 };
+
+// Use real JavaScript listeners rather than inline HTML handlers. This keeps
+// the public buttons working even if inline handlers are blocked by the host.
+document.addEventListener("click", event => {
+  const target = event.target;
+  if (target.closest("#landingSignIn")) {
+    event.preventDefault();
+    window.bookNestShowAuth("signin");
+  } else if (target.closest("#landingSignUp")) {
+    event.preventDefault();
+    window.bookNestShowAuth("signup");
+  } else if (target.closest("#modeSignIn")) {
+    setAuthMessage("");
+    setAuthMode("signin");
+  } else if (target.closest("#modeSignUp")) {
+    setAuthMessage("");
+    setAuthMode("signup");
+  } else if (target.closest("#authClose") || target.closest("#authBackdrop")) {
+    setAuthMessage("");
+    showLanding();
+  }
+});
 
 
 function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("authScreen").classList.remove("open");$("bookApp").hidden=true; }
@@ -96,15 +119,10 @@ async function start(){
   // so its buttons always respond even when Supabase is unavailable.
   setAuthMode("signin");
   showLanding();
-  $("modeSignIn").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signin");});
-  $("modeSignUp").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signup");});
-  $("authClose").addEventListener("click",()=>{setAuthMessage("");showLanding();});
-  $("authBackdrop").addEventListener("click",()=>{setAuthMessage("");showLanding();});
 
   const cfg=window.BOOKNEST_CONFIG||{};
   if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){
-    $("landingSignIn").addEventListener("click",()=>setAuthMessage("BookNest sign-in is unavailable because its connection settings or Supabase library could not load."));
-    $("landingSignUp").addEventListener("click",()=>setAuthMessage("BookNest sign-up is unavailable because its connection settings or Supabase library could not load."));
+    setAuthMessage("BookNest could not connect to its sign-in service. The account window is working, but authentication needs the Supabase connection.");
     return;
   }
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
@@ -193,4 +211,8 @@ async function start(){
     catch(err){showAuth();setAuthMessage("Could not load your books: "+err.message);}
   }
 }
-start();
+start().catch(error => {
+  console.error("BookNest startup error:", error);
+  const message = $("authMessage");
+  if (message) message.textContent = "BookNest could not finish loading: " + (error?.message || "Please refresh and try again.");
+});
