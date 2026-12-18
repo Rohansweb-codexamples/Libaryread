@@ -45,15 +45,65 @@ function setupBookNest() {
   Object.keys(BN.SHEETS).forEach(name => {
     let sh = ss.getSheetByName(name);
     if (!sh) sh = ss.insertSheet(name);
-    const headers = BN.SHEETS[name];
-    if (sh.getLastRow() === 0) {
-      sh.getRange(1, 1, 1, headers.length).setValues([headers]);
-      sh.setFrozenRows(1);
-    }
+    migrateSheet_(sh, name, BN.SHEETS[name]);
   });
+  seedProgressFromLegacyLogs_();
   const first = ss.getSheets()[0];
   if (first.getName() === 'Sheet1' && ss.getSheets().length > 1) ss.deleteSheet(first);
   return { ok:true, message:'BookNest database is ready.', spreadsheetUrl:ss.getUrl(), spreadsheetId:ss.getId() };
+}
+
+// Safely migrate the first BookNest spreadsheet format to the current schema.
+function migrateSheet_(sh, name, newHeaders) {
+  const values = sh.getDataRange().getValues();
+  if (!values.length || (values.length === 1 && values[0].every(v => v === ''))) {
+    sh.clearContents();
+    sh.getRange(1,1,1,newHeaders.length).setValues([newHeaders]);
+    sh.setFrozenRows(1);
+    return;
+  }
+  const oldHeaders = values[0].map(String);
+  if (JSON.stringify(oldHeaders) === JSON.stringify(newHeaders)) return;
+  const migrated = values.slice(1).filter(row => row.some(v => v !== '')).map(row => {
+    const old = {};
+    oldHeaders.forEach((h,i) => old[h] = row[i]);
+    const get = (a,b) => old[a] !== undefined && old[a] !== '' ? old[a] : (b ? old[b] : '');
+    const out = {};
+    newHeaders.forEach(h => {
+      if (h === 'passwordSalt') out[h] = get('passwordSalt','salt');
+      else if (h === 'groupName') out[h] = get('groupName','name');
+      else if (h === 'groupCode') out[h] = get('groupCode','joinCode');
+      else if (h === 'adminUserId') out[h] = get('adminUserId','createdBy');
+      else if (h === 'ownerUserId') out[h] = get('ownerUserId','createdBy');
+      else if (h === 'wordsAdded') out[h] = get('wordsAdded','wordsRead');
+      else if (h === 'loggedAt') out[h] = get('loggedAt','date') || get('createdAt');
+      else if (h === 'active') out[h] = old[h] === undefined || old[h] === '' ? true : old[h];
+      else if (h === 'status') out[h] = get('status') || 'want';
+      else if (h === 'updatedAt') out[h] = get('updatedAt') || get('createdAt');
+      else out[h] = get(h);
+    });
+    return newHeaders.map(h => out[h] === undefined ? '' : out[h]);
+  });
+  sh.clearContents();
+  sh.getRange(1,1,1,newHeaders.length).setValues([newHeaders]);
+  if (migrated.length) sh.getRange(2,1,migrated.length,newHeaders.length).setValues(migrated);
+  sh.setFrozenRows(1);
+}
+function seedProgressFromLegacyLogs_() {
+  const progressSheet = sheet_('ReadingProgress');
+  if (progressSheet.getLastRow() > 1) return;
+  const totals = {};
+  rows_('ReadingLogs').forEach(log => {
+    const key = String(log.userId) + '|' + String(log.bookId);
+    totals[key] = (totals[key] || 0) + Number(log.wordsAdded || 0);
+  });
+  const books = rows_('Books');
+  Object.keys(totals).forEach(key => {
+    const parts = key.split('|'), userId = parts[0], bookId = parts[1];
+    const words = totals[key], book = books.find(b => b.bookId === bookId);
+    const status = book && Number(book.totalWords) > 0 && words >= Number(book.totalWords) ? 'finished' : words > 0 ? 'reading' : 'want';
+    append_('ReadingProgress',{progressId:id_(),userId:userId,bookId:bookId,wordsRead:words,status:status,updatedAt:now_()});
+  });
 }
 
 function doGet(e) {
