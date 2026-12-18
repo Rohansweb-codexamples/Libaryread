@@ -14,3 +14,21 @@
 .kiosk-header .brand{color:#fff8e9}.kiosk-header .brand small{color:#c5d3c7}.kiosk-lock-label{font-size:10px;font-weight:700;letter-spacing:2px;color:#f1d58a;border:1px solid #8d794c;padding:9px 13px;border-radius:20px}
 .kiosk-locked-note{display:block;margin-top:18px;color:#87958b;font-size:11px;letter-spacing:.5px}
 .winter-kiosk{overscroll-behavior:none}
+
+/* First-open family setup popup */
+.people-setup-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(9,31,26,.76);backdrop-filter:blur(7px);display:grid;place-items:center;padding:20px}
+.people-setup-panel{width:min(100%,540px);max-height:min(88vh,760px);overflow:auto;background:#fffdf7;border:1px solid #d4e0d9;border-radius:12px;padding:clamp(24px,5vw,42px);box-shadow:0 28px 90px #071c17a8}
+.people-setup-panel h2{font:500 clamp(27px,5vw,36px)/1.12 'Playfair Display',serif;color:#173d32;margin:0 0 12px}
+.people-setup-panel>.eyebrow{margin-bottom:12px}
+.people-setup-panel>.muted{margin:0 0 22px}
+.people-setup-form{display:flex;gap:9px}
+.people-setup-form input{flex:1;min-width:0;height:48px;border:1px solid #d7e1d9;background:#fff;padding:0 13px;border-radius:5px;font:14px 'DM Sans',sans-serif}
+.setup-people-list{display:grid;gap:8px;margin-top:18px}
+.setup-person{display:flex;align-items:center;gap:11px;padding:9px 12px;background:#f0f5f0;border:1px solid #dce8df;border-radius:6px}
+.setup-person .person-avatar{width:32px;height:32px;background:#173d32;color:white;font-size:15px}
+.setup-person strong{font:500 15px 'Playfair Display',serif;color:#173d32}
+.setup-saved{margin-left:auto;color:#62816b;font-size:10px;letter-spacing:.5px}
+.setup-empty{margin:0;padding:14px;background:#f7f6ef;color:#7b8178;font-size:12px;border-radius:5px}
+.setup-continue{width:100%;margin-top:20px;min-height:48px}
+.setup-continue:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:480px){.people-setup-form{flex-direction:column}.people-setup-form .button{width:100%}.people-setup-panel{padding:24px 18px}}
