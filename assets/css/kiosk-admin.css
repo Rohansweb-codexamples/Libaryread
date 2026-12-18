@@ -80,3 +80,65 @@
 .season-autumn{background:radial-gradient(ellipse at 90% 5%,#f2dfc8,transparent 35%),linear-gradient(145deg,#f7eee2,#eee4d4)}
 .kiosk-locked .toast{background:#315b48}
 @media(max-width:560px){.kiosk-brand{height:68px}.kiosk-brand small{display:none}.kiosk-locked .utility-card{padding:25px 18px}.kiosk-locked .reader-name-list{grid-template-columns:1fr}}
+
+/* Illustrated seasonal storybook kiosk */
+.kiosk-locked{position:relative;isolation:isolate;min-height:100vh;background:#fff8ee;color:#263c55;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.kiosk-brand{height:86px;position:relative;z-index:2;justify-content:flex-start;width:min(1100px,calc(100% - 44px));margin:auto;color:#273e5d;font-size:24px}
+.kiosk-brand-mark{width:44px;height:44px;border-radius:14px;background:#f4b64e;color:#283e5d;box-shadow:0 5px 0 #df9c37;font-family:Georgia,serif;font-size:26px}
+.kiosk-brand small{color:#8d6b56}
+.kiosk-season-art{height:190px;position:relative;overflow:hidden;background:linear-gradient(180deg,#cfe8f2 0%,#f4e9d4 100%);border-bottom:7px solid #e3c99c}
+.kiosk-season-art:before{content:"";position:absolute;left:-5%;right:-5%;bottom:-85px;height:155px;background:#91b98a;border-radius:50% 50% 0 0}
+.kiosk-season-art:after{content:"";position:absolute;left:12%;bottom:30px;width:140px;height:104px;border-radius:12px 12px 5px 5px;background:#e9a66e;box-shadow:inset 0 12px #d98a5e,0 7px 0 #b97d56}
+.kiosk-locked .utility-main{position:relative;z-index:1;width:min(900px,calc(100% - 32px));margin:-26px auto 55px}
+.kiosk-locked .utility-card{background:#fffefa;border:3px solid #f0d9b5;border-radius:30px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 0 #e8d5b6,0 28px 60px #6c58331a}
+.kiosk-locked .utility-card:before{inset:10px;border:2px dotted #f0dfc4;border-radius:21px}
+.kiosk-locked .eyebrow,.kiosk-locked .season-label{color:#b66b45;font-size:11px;letter-spacing:2px;font-weight:900}
+.kiosk-locked h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5vw,49px);font-weight:700;color:#344c70;letter-spacing:-1px}
+.kiosk-locked #nameStep>p,.kiosk-locked #bookStep>p{color:#776d62;font-size:16px;line-height:1.7}
+.kiosk-locked .reader-name-list{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.kiosk-locked .reader-name-button{min-height:94px;border:2px solid #ead8bd;border-radius:20px;background:#fffaf1;color:#354d6d;font-size:18px;box-shadow:0 5px 0 #ead8bd;padding:16px}
+.kiosk-locked .reader-name-button:hover{background:#f3f7e9;border-color:#9ab78d;transform:translateY(-2px)}
+.kiosk-locked .reader-avatar{width:54px;height:54px;flex-basis:54px;border-radius:18px;background:#e8efd9;color:#4f7655;font-family:Georgia,serif}
+.kiosk-locked .reader-arrow{color:#d18c49}
+.kiosk-locked .btn.primary{background:#4e795e;border:0;border-radius:13px;color:#fff;box-shadow:0 4px 0 #365d47}
+.kiosk-locked .btn.secondary{background:#f8e9d3;border:1px solid #e9d2b0;border-radius:13px;color:#5d4e45}
+.kiosk-locked .utility-card input{border:2px solid #eadcc7;border-radius:14px;padding:15px;background:#fffdf8}
+.kiosk-locked .catalogue-result{border:2px solid #efe0c9;border-radius:17px;background:#fffdf8}
+.kiosk-locked .catalogue-cover{background:#e8efd9;color:#4f7655}
+.kiosk-locked .search-divider{color:#b17b51}
+.kiosk-locked .search-divider:before,.kiosk-locked .search-divider:after{background:#eadcc7}
+.kiosk-locked #scannerVideo{border:6px solid #e8efd9;border-radius:20px}
+.kiosk-locked .toast{background:#344c70}
+.season-winter .kiosk-season-art{background:linear-gradient(180deg,#b8d9ed,#eaf3f1 68%,#fff)}
+.season-winter .kiosk-season-art:before{background:#f8fbf6;box-shadow:0 -9px 0 #d7e8ed}
+.season-winter .kiosk-season-art:after{background:#c98d65;box-shadow:inset 0 12px #b96e52,0 7px 0 #9e664d}
+.season-winter .kiosk-brand-mark{background:#c64e43;color:white;box-shadow:0 5px 0 #9e3832}
+.season-winter .kiosk-locked .btn.primary{background:#b94d46;box-shadow:0 4px 0 #923a36}
+.season-spring .kiosk-season-art{background:linear-gradient(#cceaf2,#f8f2d9)}
+.season-spring .kiosk-season-art:before{background:#a8c98b}
+.season-summer .kiosk-season-art{background:linear-gradient(#9ed9f2,#fff0c7)}
+.season-summer .kiosk-season-art:before{background:#8dbb78}
+.season-autumn .kiosk-season-art{background:linear-gradient(#f1cda9,#f9ead5)}
+.season-autumn .kiosk-season-art:before{background:#bd986b}
+.art-tree{position:absolute;z-index:1;right:17%;bottom:14px;width:100px;height:150px}
+.art-tree:before{content:"";position:absolute;bottom:0;left:43px;width:18px;height:34px;background:#875d43}
+.art-tree i{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:65px solid #477f61}
+.art-tree i:nth-child(1){top:0;border-left-width:29px;border-right-width:29px;border-bottom-width:50px;border-bottom-color:#5c9b70}
+.art-tree i:nth-child(2){top:32px}.art-tree i:nth-child(3){top:68px;border-bottom-color:#356b53}
+.art-tree b{position:absolute;top:-12px;left:43px;width:15px;height:15px;background:#f4c64f;transform:rotate(45deg);box-shadow:0 0 15px #ffe7a0}
+.art-present{position:absolute;z-index:2;bottom:15px;width:43px;height:32px;background:#c94e4e;border:5px solid #f2c86d;border-top-width:8px;border-radius:3px}
+.art-present:after{content:"";position:absolute;left:14px;top:-13px;width:10px;height:12px;border:3px solid #f2c86d;border-radius:50%}
+.art-present.p1{right:29%;background:#c94e4e}.art-present.p2{right:24%;bottom:8px;background:#5e8cba;transform:scale(.8)}
+.art-lantern{position:absolute;z-index:2;right:9%;bottom:38px;width:25px;height:36px;border:4px solid #795e4d;border-radius:7px;background:#ffe49a;box-shadow:0 0 20px #fff1a5}
+.art-snow{position:absolute;inset:0;z-index:1;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#fff 1px,transparent 2px);background-size:65px 65px,37px 37px;background-position:0 0,17px 24px;opacity:.9}
+.art-flower,.art-leaf,.art-butterfly{position:absolute;z-index:2;font-size:42px;color:#e78a9d;text-shadow:0 2px #fff}
+.art-flower.f1{left:16%;bottom:28px}.art-flower.f2{right:24%;bottom:40px;color:#f0b44d}
+.art-butterfly{left:46%;top:34px;color:#a47bb8}
+.art-sun{position:absolute;right:20%;top:24px;width:70px;height:70px;border-radius:50%;background:#ffcf68;box-shadow:0 0 0 12px #ffdf8b55}
+.art-cloud{position:absolute;width:100px;height:27px;border-radius:30px;background:#fff;top:45px;left:18%}
+.art-cloud:before{content:"";position:absolute;width:45px;height:45px;left:20px;top:-22px;border-radius:50%;background:#fff}
+.art-cloud.c2{left:auto;right:15%;top:88px;transform:scale(.7)}
+.art-hill{position:absolute;z-index:1;bottom:0;left:0;right:0;height:65px;background:#91b98a;border-radius:50% 50% 0 0}
+.art-leaf{color:#c66d43}.art-leaf.l1{left:22%;top:34px;transform:rotate(-30deg)}.art-leaf.l2{right:24%;top:55px;color:#d99b42}.art-leaf.l3{right:39%;bottom:27px;color:#9c5d45}
+.art-pumpkin{position:absolute;right:22%;bottom:19px;width:76px;height:48px;border-radius:48%;background:#d77e43;box-shadow:inset 14px 0 #bd673b,inset -14px 0 #e89b53}
+@media(max-width:560px){.kiosk-brand{height:72px}.kiosk-brand small{display:none}.kiosk-season-art{height:145px}.kiosk-locked .utility-card{padding:26px 18px}.kiosk-locked .reader-name-list{grid-template-columns:1fr}.art-tree{right:14%;transform:scale(.8);transform-origin:bottom}}
