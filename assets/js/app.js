@@ -45,6 +45,11 @@ document.addEventListener("click", event => {
 function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("authScreen").classList.remove("open");$("bookApp").hidden=true; }
 function showApp(){ $("authScreen").hidden=true;$("bookApp").hidden=false;$("accountEmail").textContent=currentUser?.email||""; }
 function setAuthMode(mode){authMode=mode;document.getElementById("modeSignIn")?.classList.toggle("active",mode==="signin");document.getElementById("modeSignUp")?.classList.toggle("active",mode==="signup");const signup=mode==="signup";$("authHeading").textContent=signup?"Create your BookNest account":"Welcome back";$("authIntro").textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";$("authSubmit").textContent=signup?"Create account":"Sign in";$("authPassword").autocomplete=signup?"new-password":"current-password";}
+async function afterSignIn(){
+  showApp();
+  setPageFromPath();
+  await loadBooks();
+}
 function statusLabel(status){return status==="reading"?"Reading now":status==="finished"?"Finished":"Want to read";}
 function renderBooks(){
   if(!$("bookGrid"))return;
