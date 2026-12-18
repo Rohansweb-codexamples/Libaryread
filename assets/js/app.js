@@ -119,6 +119,7 @@ async function start(){
     return;
   }
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  window.bookNestAuthReady = true;
 
   async function handleAuthSubmit(e){
     e.preventDefault();
