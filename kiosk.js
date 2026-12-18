@@ -43,6 +43,9 @@ $('#add-another').onclick=()=>{$('#kiosk-success').classList.add('hidden');$('#b
 async function scan(){$('#scanner-wrap').classList.remove('hidden');if(!('BarcodeDetector'in window)){$('#scanner-message').textContent='Barcode scanning is not supported by this browser. Enter the ISBN above instead.';return}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#scanner-video');v.srcObject=stream;await v.play();const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);if(codes.length){$('#book-query').value=codes[0].rawValue;stop();search(codes[0].rawValue);return}}catch(e){}frame=requestAnimationFrame(tick)};tick()}catch(e){$('#scanner-message').textContent='Camera permission was blocked. You can type the ISBN instead.'}}
 function stop(){if(frame)cancelAnimationFrame(frame);frame=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('#scanner-video').srcObject=null;$('#scanner-wrap').classList.add('hidden')}
 $('#start-scan').onclick=scan;$('#stop-scan').onclick=stop;window.addEventListener('pagehide',stop);
+// Keep the browser Back button inside the kiosk page during a kiosk session.
+history.pushState({booknestKiosk:true},'',location.href);
+window.addEventListener('popstate',()=>{history.pushState({booknestKiosk:true},'',location.href)});
 window.addEventListener('storage',e=>{if(e.key===KEY){data=load();if(!person)renderPeople()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!person){data=load();renderPeople()}});
 })();
