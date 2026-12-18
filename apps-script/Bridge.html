@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><base target="_top"><meta charset="utf-8"></head>
+<body>
+<script>
+(function () {
+  'use strict';
+  const allowed = [
+    'https://rohansweb-codexamples.github.io',
+    'https://rohansweb.co.uk',
+    'https://www.rohansweb.co.uk'
+  ];
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || allowed.indexOf(event.origin) === -1) return;
+    const message = event.data || {};
+    if (message.type !== 'BOOKNEST_REQUEST' || !message.id || !message.payload) return;
+    google.script.run
+      .withSuccessHandler(function (result) {
+        window.parent.postMessage({type:'BOOKNEST_RESPONSE', id:message.id, result:result}, event.origin);
+      })
+      .withFailureHandler(function (error) {
+        window.parent.postMessage({type:'BOOKNEST_RESPONSE', id:message.id, result:{ok:false,error:error && error.message ? error.message : 'Backend error'}}, event.origin);
+      })
+      .apiFromBridge(message.payload, event.origin);
+  });
+  window.parent.postMessage({type:'BOOKNEST_BRIDGE_READY'}, '*');
+})();
+</script>
+</body>
+</html>
