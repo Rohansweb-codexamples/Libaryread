@@ -90,7 +90,7 @@
     const u = current();
     const memberOf = groupId => d.memberships.some(m=>m.userId===u.userId && m.groupId===groupId);
     if (action === 'myBooks') {
-      const list=d.books.filter(b=>b.groupId ? memberOf(b.groupId) && (!r.groupId || b.groupId===r.groupId) : (b.ownerUserId===u.userId || b.ownerUserId==='kiosk') && !r.groupId);
+      const list=d.books.filter(b=>b.groupId ? memberOf(b.groupId) && (!r.groupId || b.groupId===r.groupId) : (b.ownerUserId===u.userId || b.ownerUserId==='kiosk' || (d.readers||[]).some(reader=>reader.userId===b.ownerUserId)) && !r.groupId);
       return {ok:true,books:list};
     }
     if (action === 'myGroups') return {ok:true,groups:d.memberships.filter(m=>m.userId===u.userId).map(m=>{const g=d.groups.find(x=>x.groupId===m.groupId);return g?{...g,role:m.role}:null;}).filter(Boolean)};
@@ -105,7 +105,7 @@
       d.books.push(book); saveLocal(d); return {ok:true,book};
     }
     if (action === 'updateProgress') {
-      const b=d.books.find(x=>x.bookId===r.bookId && (x.ownerUserId===u.userId || x.ownerUserId==='kiosk' || (x.groupId && memberOf(x.groupId))));
+      const b=d.books.find(x=>x.bookId===r.bookId && (x.ownerUserId===u.userId || x.ownerUserId==='kiosk' || (d.readers||[]).some(reader=>reader.userId===x.ownerUserId) || (x.groupId && memberOf(x.groupId))));
       if (!b) return fail('Book not found.');
       const words=Math.floor(Number(r.wordsRead));
       if (!Number.isFinite(words)||words<0) return fail('Enter a valid words-read total.');
