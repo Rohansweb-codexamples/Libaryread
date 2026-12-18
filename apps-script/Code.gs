@@ -335,7 +335,7 @@ function myBooks_(r) {
   const groupIds=memberships.map(m=>m.groupId);
   if (groupId && groupIds.indexOf(groupId)===-1) throw new Error('You are not a member of this group.');
   const books=rows_('Books').filter(b=>b.ownerUserId===user.userId || (b.groupId && groupIds.indexOf(b.groupId)!==-1));
-  const filtered=books.filter(b=>!groupId || b.groupId===groupId || (!b.groupId && b.ownerUserId===user.userId));
+  const filtered=books.filter(b=>groupId ? b.groupId===groupId : (!b.groupId && b.ownerUserId===user.userId));
   return {ok:true,books:filtered.map(b=>{
     const p=progressFor_(user.userId,b.bookId);
     return Object.assign({},b,{wordsRead:Number(p.wordsRead)||0,status:p.status||'want',percentage:Number(b.totalWords)>0?Math.min(100,Math.round((Number(p.wordsRead)||0)/Number(b.totalWords)*100)):0});
@@ -377,7 +377,7 @@ function dashboard_(r) {
   const groupIds=memberships.map(m=>m.groupId);
   if (groupId && groupIds.indexOf(groupId)===-1) throw new Error('You are not a member of this group.');
   const books=rows_('Books').filter(b=>b.ownerUserId===user.userId || (b.groupId && groupIds.indexOf(b.groupId)!==-1));
-  const visible=books.filter(b=>!groupId || b.groupId===groupId || (!b.groupId && b.ownerUserId===user.userId));
+  const visible=books.filter(b=>groupId ? b.groupId===groupId : (!b.groupId && b.ownerUserId===user.userId));
   const progress=rows_('ReadingProgress').filter(p=>p.userId===user.userId);
   const logs=rows_('ReadingLogs').filter(l=>l.userId===user.userId && (groupId ? l.groupId===groupId : !l.groupId));
   const stats={books:visible.length,reading:0,finished:0,totalWordsRead:logs.reduce((n,l)=>n+Number(l.wordsAdded||0),0)};
