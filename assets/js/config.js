@@ -1,4 +1,4 @@
-// BookNest Apps Script Web App configuration.
+// BookNest shared kiosk API
 window.BOOKNEST_CONFIG = {
-  apiUrl: "https://script.google.com/macros/s/AKfycbz0swTSS_o-OwI30Nj1MMx-H8Y9pf0efcRQOupL2zWraWb_18SJ05a_fyco7y_LYP0y/exec"
+  apiUrl: "https://script.google.com/macros/s/AKfycbzcl5qIOz7HKK8CoZIxYN2YYDpOt-zypKR0a8E7GH8NDBEo1lESSEIRleriU4w17azW/exec"
 };
