@@ -1,67 +1,118 @@
 const STORAGE_KEY = "booknest-books-v1";
-let books = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let books = [];
 let editingId = null;
+let supabaseClient = null;
+let currentUser = null;
+let authMode = "signin";
+let busy = false;
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function saveBooks(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); renderBooks(); }
-function notify(message){ const el=$("toast"); el.textContent=message; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2300); }
+function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300);}
+function setAuthMessage(message){$("authMessage").textContent=message||"";}
+function setBusy(value){busy=value;$("authSubmit").disabled=value;$("authSubmit").textContent=value?(authMode==="signin"?"Signing in…":"Creating account…"):(authMode==="signin"?"Sign in":"Create account");}
+function showAuth(){ $("authScreen").hidden=false;$("bookApp").hidden=true; }
+function showApp(){ $("authScreen").hidden=true;$("bookApp").hidden=false;$("accountEmail").textContent=currentUser?.email||""; }
+function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authHeading").textContent=signup?"Create your BookNest account":"Welcome back";$("authIntro").textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";$("authSubmit").textContent=signup?"Create account":"Sign in";$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSwitchText").innerHTML=signup?'Already have an account? <button type="button" class="text-button" id="authSwitch">Sign in</button>':'New to BookNest? <button type="button" class="text-button" id="authSwitch">Create an account</button>'; $("authSwitch").addEventListener("click",()=>{setAuthMessage("");setAuthMode(signup?"signin":"signup");});}
 function statusLabel(status){return status==="reading"?"Reading now":status==="finished"?"Finished":"Want to read";}
 function renderBooks(){
+  if(!$("bookGrid"))return;
   $("totalCount").textContent=books.length;
   $("readingCount").textContent=books.filter(b=>b.status==="reading").length;
   $("finishedCount").textContent=books.filter(b=>b.status==="finished").length;
-  const query=$("search").value.toLowerCase(), sort=$("sort").value;
+  const query=$("search").value.toLowerCase(),sort=$("sort").value;
   const view=new URLSearchParams(location.search).get("view")||"all";
   let list=books.filter(b=>(view==="reading"?b.status==="reading":view==="finished"?b.status==="finished":true)&&[b.title,b.author,b.isbn,b.genre].join(" ").toLowerCase().includes(query));
-  if(sort==="title") list.sort((a,b)=>a.title.localeCompare(b.title));
-  else if(sort==="author") list.sort((a,b)=>(a.author||"").localeCompare(b.author||""));
-  else list.sort((a,b)=>b.created-a.created);
+  if(sort==="title")list.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort==="author")list.sort((a,b)=>(a.author||"").localeCompare(b.author||""));
+  else list.sort((a,b)=>new Date(b.created_at||b.created||0)-new Date(a.created_at||a.created||0));
   $("shelfSubtitle").textContent=list.length+" "+(list.length===1?"book":"books")+" in your collection";
-  $("bookGrid").innerHTML=list.length?list.map(b=>`<article class="book-card" data-id="${b.id}"><div class="cover">${b.cover?'<img src="'+escapeHTML(b.cover)+'" alt="Book cover" onerror="this.remove()">':escapeHTML(b.title)}</div><h3>${escapeHTML(b.title)}</h3><p class="author">${escapeHTML(b.author||"Unknown author")}</p><span class="pill ${b.status}">${statusLabel(b.status)}</span></article>`).join(""):'<div class="empty"><h3>'+(query?'No books found':'Your bookshelf is ready')+'</h3><p>'+(query?'Try a different search.':'Add your first book and start building your collection.')+'</p><button class="btn primary" id="emptyAdd">＋ Add your first book</button></div>';
-  $("emptyAdd")?.addEventListener("click",openAdd);
+  $("bookGrid").innerHTML=list.length?list.map(b=>'<article class="book-card" data-id="'+escapeHTML(b.id)+'"><div class="cover">'+(b.cover?'<img src="'+escapeHTML(b.cover)+'" alt="Book cover" onerror="this.remove()">':escapeHTML(b.title))+'</div><h3>'+escapeHTML(b.title)+'</h3><p class="author">'+escapeHTML(b.author||"Unknown author")+'</p><span class="pill '+escapeHTML(b.status)+'">'+statusLabel(b.status)+'</span></article>').join(""):'<div class="empty"><h3>'+(query?"No books found":"Your bookshelf is ready")+'</h3><p>'+(query?"Try a different search.":"Add your first book and start building your collection.")+'</p><button class="btn primary" id="emptyAdd">＋ Add your first book</button></div>';
+  $("emptyAdd")?.addEventListener("click",()=>openAdd());
+}
+function cacheBooks(){if(currentUser)localStorage.setItem(STORAGE_KEY+":"+currentUser.id,JSON.stringify(books));}
+async function loadBooks(){
+  const {data,error}=await supabaseClient.from("books").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  books=data||[];
+  const legacy=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  if(books.length===0&&legacy.length){
+    const rows=legacy.map(b=>({user_id:currentUser.id,title:b.title,author:b.author||null,isbn:b.isbn||null,genre:b.genre||null,status:["want","reading","finished"].includes(b.status)?b.status:"want",cover:b.cover||null,created_at:new Date(b.created||Date.now()).toISOString(),updated_at:new Date().toISOString()}));
+    const {data:imported,error:importError}=await supabaseClient.from("books").insert(rows).select();
+    if(importError)throw importError;
+    books=imported||[];
+    localStorage.removeItem(STORAGE_KEY);
+  }
+  cacheBooks();renderBooks();
 }
 function openAdd(book=null){
-  $("bookForm").reset(); editingId=book?.id||null;
-  $("modalTitle").textContent=book?"Edit book":"Add a book";
-  if(book){$("bookId").value=book.id;$("isbn").value=book.isbn||"";$("title").value=book.title;$("author").value=book.author||"";$("genre").value=book.genre||"Fiction";$("status").value=book.status||"want";$("cover").value=book.cover||"";}
-  else $("bookId").value="";
+  $("bookForm").reset();editingId=book?.id||null;$("modalTitle").textContent=book?"Edit book":"Add a book";
+  if(book){$("bookId").value=book.id;$("isbn").value=book.isbn||"";$("title").value=book.title;$("author").value=book.author||"";$("genre").value=book.genre||"Fiction";$("status").value=book.status||"want";$("cover").value=book.cover||"";}else $("bookId").value="";
   $("bookModal").classList.add("open");
 }
 function closeModal(){$("bookModal").classList.remove("open");}
+async function saveBook(event){
+  event.preventDefault();
+  const previous=books.find(b=>b.id===editingId);
+  const now=new Date().toISOString();
+  const row={user_id:currentUser.id,isbn:$("isbn").value.trim()||null,title:$("title").value.trim(),author:$("author").value.trim()||null,genre:$("genre").value,status:$("status").value,cover:$("cover").value.trim()||null,updated_at:now};
+  if(previous)row.id=previous.id;else row.created_at=now;
+  const button=$("bookForm").querySelector('button[type="submit"],button:not([type])');if(button)button.disabled=true;
+  try{
+    const {data,error}=await supabaseClient.from("books").upsert(row).select().single();
+    if(error)throw error;
+    books=previous?books.map(b=>b.id===previous.id?data:b):[data,...books];
+    cacheBooks();renderBooks();closeModal();notify(previous?"Book updated and synced":"Book saved to your cloud library");
+  }catch(error){notify("Could not save: "+error.message);}
+  finally{if(button)button.disabled=false;}
+}
+async function deleteBook(book){
+  if(!confirm("Delete "+book.title+" from your library?"))return;
+  const {error}=await supabaseClient.from("books").delete().eq("id",book.id);
+  if(error){notify("Could not delete: "+error.message);return;}
+  books=books.filter(b=>b.id!==book.id);cacheBooks();renderBooks();notify("Book deleted from your library");
+}
 $("addBtn").addEventListener("click",()=>openAdd());
+$("signOutBtn").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)notify(error.message);});
 document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",closeModal));
 $("bookModal").addEventListener("click",e=>{if(e.target===$("bookModal"))closeModal();});
-$("bookForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const previous=books.find(b=>b.id===editingId);
-  const item={id:editingId||crypto.randomUUID(),isbn:$("isbn").value.trim(),title:$("title").value.trim(),author:$("author").value.trim(),genre:$("genre").value,status:$("status").value,cover:$("cover").value.trim(),created:previous?.created||Date.now()};
-  books=previous?books.map(b=>b.id===editingId?item:b):[...books,item];
-  saveBooks();closeModal();notify(previous?"Book updated":"Book added to BookNest");
-});
-$("bookGrid").addEventListener("click",e=>{
-  const card=e.target.closest("[data-id]");if(!card)return;
-  const book=books.find(b=>b.id===card.dataset.id);if(!book)return;
-  const action=prompt(book.title+"\nby "+(book.author||"Unknown author")+"\n\nType EDIT to edit, DELETE to remove, or CANCEL to close.","CANCEL");
-  if(action?.toUpperCase()==="EDIT")openAdd(book);
-  if(action?.toUpperCase()==="DELETE"&&confirm("Delete "+book.title+"?")){books=books.filter(b=>b.id!==book.id);saveBooks();notify("Book deleted");}
-});
+$("bookForm").addEventListener("submit",saveBook);
+$("bookGrid").addEventListener("click",e=>{const card=e.target.closest("[data-id]");if(!card)return;const book=books.find(b=>b.id===card.dataset.id);if(!book)return;const action=prompt(book.title+"\nby "+(book.author||"Unknown author")+"\n\nType EDIT to edit, DELETE to remove, or CANCEL to close.","CANCEL");if(action?.toUpperCase()==="EDIT")openAdd(book);if(action?.toUpperCase()==="DELETE")deleteBook(book);});
 $("search").addEventListener("input",renderBooks);$("sort").addEventListener("change",renderBooks);
-async function lookupISBN(value){
-  const isbn=value.replace(/[^0-9X]/gi,"");if(isbn.length<10)return;
-  try{
-    const response=await fetch("https://openlibrary.org/api/books?bibkeys=ISBN:"+encodeURIComponent(isbn)+"&format=json&jscmd=data");
-    const data=await response.json(),book=data["ISBN:"+isbn];
-    if(book){$("title").value=book.title||"";$("author").value=(book.authors||[]).map(a=>a.name).join(", ");$("cover").value=book.cover?.large||"https://covers.openlibrary.org/b/isbn/"+isbn+"-L.jpg";notify("Book details found");}
-    else $("cover").value="https://covers.openlibrary.org/b/isbn/"+isbn+"-L.jpg";
-  }catch(error){notify("ISBN lookup unavailable — enter details manually");}
-}
+async function lookupISBN(value){const isbn=value.replace(/[^0-9X]/gi,"");if(isbn.length<10)return;try{const response=await fetch("https://openlibrary.org/api/books?bibkeys=ISBN:"+encodeURIComponent(isbn)+"&format=json&jscmd=data");const data=await response.json(),book=data["ISBN:"+isbn];if(book){$("title").value=book.title||"";$("author").value=(book.authors||[]).map(a=>a.name).join(", ");$("cover").value=book.cover?.large||"https://covers.openlibrary.org/b/isbn/"+isbn+"-L.jpg";notify("Book details found");}else $("cover").value="https://covers.openlibrary.org/b/isbn/"+isbn+"-L.jpg";}catch(error){notify("ISBN lookup unavailable — enter details manually");}}
 $("isbn").addEventListener("change",e=>lookupISBN(e.target.value));
 $("scanBtn").addEventListener("click",()=>{openAdd();notify("Enter the ISBN printed below the barcode to look up a book.");});
-function setPageFromPath(){
-  const path=location.pathname;
-  if(path.endsWith("/books.html"))$("pageTitle").textContent="My books";
-  else if(path.endsWith("/reading.html")){$("pageTitle").textContent="Currently reading";$("shelfTitle").textContent="Reading now";}
-  else if(path.endsWith("/finished.html")){$("pageTitle").textContent="Finished books";$("shelfTitle").textContent="Finished books";}
-  else if(path.endsWith("/discover.html"))$("pageTitle").textContent="Discover books";
+function setPageFromPath(){const path=location.pathname;if(path.endsWith("/books.html"))$("pageTitle").textContent="My books";else if(path.endsWith("/reading.html")){$("pageTitle").textContent="Currently reading";$("shelfTitle").textContent="Reading now";}else if(path.endsWith("/finished.html")){$("pageTitle").textContent="Finished books";$("shelfTitle").textContent="Finished books";}else if(path.endsWith("/discover.html"))$("pageTitle").textContent="Discover books";}
+async function start(){
+  const cfg=window.BOOKNEST_CONFIG||{};
+  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){showAuth();setAuthMessage("BookNest connection settings are missing. Please check the Supabase configuration.");return;}
+  supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
+  setAuthMode("signin");showAuth();
+  $("authForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(busy)return;setAuthMessage("");setBusy(true);
+    const email=$("authEmail").value.trim(),password=$("authPassword").value;
+    try{
+      if(authMode==="signup"){
+        const {data,error}=await supabaseClient.auth.signUp({email,password});
+        if(error)throw error;
+        if(data.session){currentUser=data.user;await afterSignIn();}
+        else setAuthMessage("Account created. Check your email to confirm it, then sign in.");
+      }else{
+        const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        currentUser=data.user;await afterSignIn();
+      }
+    }catch(error){setAuthMessage(error.message||"Unable to authenticate. Please try again.");}
+    finally{setBusy(false);}
+  });
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    setTimeout(async()=>{
+      if(session?.user){currentUser=session.user;if($("bookApp").hidden){try{await afterSignIn();}catch(error){showAuth();setAuthMessage("Could not load your books: "+error.message);}}}
+      else{currentUser=null;books=[];renderBooks();showAuth();}
+    },0);
+  });
+  const {data:{session},error}=await supabaseClient.auth.getSession();
+  if(error){setAuthMessage(error.message);return;}
+  if(session?.user){currentUser=session.user;try{await afterSignIn();}catch(err){showAuth();setAuthMessage("Could not load your books: "+err.message);}}
 }
-renderBooks();setPageFromPath();
+async function afterSignIn(){await loadBooks();showApp();setPageFromPath();}
+start();
