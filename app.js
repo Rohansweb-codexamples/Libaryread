@@ -3,7 +3,26 @@ const KEY='booknest.familyLibrary.v1';
 const defaultData=()=>({people:[],books:[]});
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function load(){try{const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];for(const key of keys){const raw=localStorage.getItem(key);if(!raw)continue;const d=JSON.parse(raw);if(!d||typeof d!=='object')continue;const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);const people=source.map((p,i)=>typeof p==='string'?{id:'person-'+i+'-'+p.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:p.trim()}:{id:String(p?.id||p?.personId||'person-'+i+'-'+id()),name:String(p?.name||p?.displayName||p?.label||'').trim()}).filter(p=>p.name);const books=Array.isArray(d.books)?d.books:[];const fixed={people,books:books.map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}))};if(key!==KEY||JSON.stringify(fixed)!==JSON.stringify(d))localStorage.setItem(KEY,JSON.stringify(fixed));return fixed}}catch(e){}return defaultData()}
+function load(){
+ const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];
+ for(const key of keys){
+  try{
+   const raw=localStorage.getItem(key);if(!raw)continue;
+   const d=JSON.parse(raw);if(!d||typeof d!=='object')continue;
+   const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);
+   const people=source.map((p,i)=>{
+    const name=String(typeof p==='string'?p:(p?.name||p?.displayName||p?.label||'')).trim();
+    const fallback='person-'+i+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return {id:String(typeof p==='object'?(p?.id||p?.personId||fallback):fallback),name};
+   }).filter(p=>p.name);
+   const books=(Array.isArray(d.books)?d.books:[]).map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}));
+   const fixed={people,books};
+   if(key!==KEY||JSON.stringify(fixed)!==JSON.stringify(d))localStorage.setItem(KEY,JSON.stringify(fixed));
+   return fixed;
+  }catch(e){continue}
+ }
+ return defaultData();
+}
 let data=load();function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 function notify(el,msg){if(el)el.textContent=msg}
 function bookCard(b){const p=data.people.find(x=>x.id===b.personId);return '<article class="book-card"><div class="book-cover">'+esc(b.title)+'</div><h3>'+esc(b.title)+'</h3><p class="author">'+esc(b.author||'Author unknown')+'</p><div class="book-meta"><span>'+esc(p?.name||'Unassigned')+'</span><span class="status-pill">'+esc(b.status||'Want to read')+'</span></div><div class="card-actions"><button class="mini-button" data-edit="'+b.id+'">Edit details</button><button class="mini-button" data-remove="'+b.id+'">Remove</button></div></article>'}
