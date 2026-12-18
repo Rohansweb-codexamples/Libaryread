@@ -68,7 +68,13 @@
     bridge.setAttribute('aria-hidden', 'true');
     bridge.tabIndex = -1;
     bridge.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:0;border:0;opacity:0;pointer-events:none;';
-    bridge.addEventListener('load', announceBridge);
+    bridge.addEventListener('load', () => {
+      // A completed iframe load is itself proof that the Bridge document was served.
+      // Do not make sign-in depend on a postMessage READY event that can be lost
+      // during Google's cross-domain Apps Script redirect.
+      bridgeReady = true;
+      announceBridge();
+    });
     bridge.src = CONFIG.apiUrl + (CONFIG.apiUrl.includes('?') ? '&' : '?') + 'view=bridge';
   }
   window.addEventListener('message', event => {
