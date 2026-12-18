@@ -37,3 +37,28 @@
 body.winter-kiosk #people-setup-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-height:100vh!important;display:grid!important;place-items:center!important;z-index:99999!important;margin:0!important;transform:none!important}
 body.winter-kiosk #people-setup-modal.hidden{display:none!important}
 body.winter-kiosk #people-setup-modal .people-setup-panel{position:relative!important;inset:auto!important;transform:none!important;display:block!important;float:none!important;margin:auto!important}
+
+/* Shared server library and profile popups */
+.person-card{width:100%;text-align:left;cursor:pointer;font:inherit}
+.booknest-modal{position:fixed;inset:0;z-index:10000;background:rgba(12,35,29,.72);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}
+.booknest-modal.hidden{display:none!important}
+.booknest-modal-panel{position:relative;width:min(100%,620px);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px;box-shadow:0 25px 80px #071c1740}
+.booknest-modal-panel h2{font:500 32px 'Playfair Display',serif;color:var(--green);margin:0 0 20px}
+.modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:var(--green);font-size:30px;cursor:pointer}
+.profile-book-list{display:grid;gap:9px;margin-bottom:20px}
+.profile-book{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:#faf8f1}
+.profile-book strong{display:block;color:var(--green);font:500 16px 'Playfair Display',serif}
+.profile-book small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.server-add-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.server-add-form label{display:grid;gap:6px;font-size:11px;color:var(--muted)}
+.server-add-form input,.server-add-form select{height:43px;border:1px solid var(--line);background:white;padding:0 11px;color:var(--ink);min-width:0}
+.server-add-form label:nth-child(1),.server-add-form label:nth-child(2),.server-add-form .search-message,.server-add-form button{grid-column:1/-1}
+.server-leaderboard{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);padding:16px}
+.server-rank{display:grid;grid-template-columns:28px minmax(90px,130px) 1fr auto;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:10px;cursor:pointer;color:var(--ink)}
+.rank-number{font:italic 17px 'Playfair Display',serif;color:var(--burgundy)}
+.rank-name{font:500 15px 'Playfair Display',serif;color:var(--green)}
+.rank-bar-track{height:9px;border-radius:10px;background:#e9eee6;overflow:hidden}
+.rank-bar-fill{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#315c4c,#bd9455)}
+.server-rank strong{font-size:11px;color:var(--green);white-space:nowrap}
+.sync-status{font-size:10px;color:#62816b}
+@media(max-width:600px){.booknest-modal-panel{padding:25px 18px}.server-add-form{grid-template-columns:1fr}.server-add-form label{grid-column:1}.server-rank{grid-template-columns:22px 1fr auto;gap:8px}.rank-bar-track{grid-column:2/4;grid-row:2}}
