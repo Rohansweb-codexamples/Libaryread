@@ -245,10 +245,9 @@
     $('signOutBtn').addEventListener('click',async()=>{try{await api({action:'logout',token:token});}catch(e){}clearSession();showLanding();notify('Signed out.');});
     document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>{closeModal('bookModal');closeModal('progressModal');}));
     document.querySelectorAll('.modal-layer').forEach(layer=>layer.addEventListener('click',e=>{if(e.target===layer)closeModal(layer.id);}));
-    $('addBookTop').addEventListener('click',openBookModal); $('addBookButton').addEventListener('click',openBookModal); $('kioskAddBook').addEventListener('click',openBookModal);
+    $('addBookTop').addEventListener('click',openBookModal); $('addBookButton').addEventListener('click',openBookModal);
     $('bookForm').addEventListener('submit',saveBook); $('lookupIsbn').addEventListener('click',lookupISBN);
     $('progressForm').addEventListener('submit',saveProgress); $('progressBook').addEventListener('change',updateProgressCurrent);
-    $('kioskUpdate').addEventListener('click',()=>openProgressModal());
     $('manageGroupsBtn').addEventListener('click',()=>setPage('groups'));
     $('activeGroup').addEventListener('change',async()=>{activeGroup=$('activeGroup').value;try{await refreshDashboard();if(!$('page-leaderboard').classList.contains('active'))return;await loadLeaderboard();}catch(e){notify(e.message);}});
     $('searchBooks').addEventListener('input',renderBooks); $('bookFilter').addEventListener('change',renderBooks);
