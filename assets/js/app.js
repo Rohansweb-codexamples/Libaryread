@@ -55,59 +55,86 @@
     localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY);
   }
 
-  const bridge = $('apiBridge');
-  function announceBridge() {
-    if (!bridge.contentWindow) return;
-    bridge.contentWindow.postMessage({type:'BOOKNEST_HELLO'}, '*');
+  // Local-only mode: all accounts, books, groups and progress stay in this browser.
+  const LOCAL_KEY = 'booknest-local-data-v1';
+  function localData() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || {users:[],books:[],groups:[],memberships:[],logs:[]}; }
+    catch (_) { return {users:[],books:[],groups:[],memberships:[],logs:[]}; }
   }
-  function initBridge() {
-    if (!CONFIG.apiUrl) { message('The BookNest backend URL has not been configured.'); return; }
-    // Keep the iframe loaded but visually out of the way. A display:none/hidden
-    // iframe can be suspended by some browsers and prevent the API handshake.
-    bridge.hidden = false;
-    bridge.setAttribute('aria-hidden', 'true');
-    bridge.tabIndex = -1;
-    bridge.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:0;border:0;opacity:0;pointer-events:none;';
-    bridge.addEventListener('load', () => {
-      // A completed iframe load is itself proof that the Bridge document was served.
-      // Do not make sign-in depend on a postMessage READY event that can be lost
-      // during Google's cross-domain Apps Script redirect.
-      bridgeReady = true;
-      announceBridge();
-    });
-    bridge.src = CONFIG.apiUrl + (CONFIG.apiUrl.includes('?') ? '&' : '?') + 'view=bridge';
-  }
-  window.addEventListener('message', event => {
-    if (event.source !== bridge.contentWindow) return;
-    const data = event.data || {};
-    if (data.type === 'BOOKNEST_BRIDGE_READY') { bridgeReady = true; return; }
-    if (data.type === 'BOOKNEST_RESPONSE' && pending.has(data.id)) {
-      const item = pending.get(data.id); pending.delete(data.id); clearTimeout(item.timer); item.resolve(data.result);
+  function saveLocal(data) { localStorage.setItem(LOCAL_KEY, JSON.stringify(data)); }
+  function makeId() { return 'bn-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10); }
+  function localApi(r) {
+    const d = localData(), action = String(r.action || '');
+    const fail = error => { throw new Error(error); };
+    const current = () => {
+      const u = d.users.find(x => x.userId === (user && user.userId));
+      if (!u || !token || u.token !== token) return fail('Please sign in again.');
+      return u;
+    };
+    if (action === 'register') {
+      const firstName = String(r.firstName || '').trim();
+      if (firstName.length < 2) return fail('Enter a first name (at least 2 characters).');
+      if (!r.password || String(r.password).length < 6) return fail('Password must be at least 6 characters.');
+      if (d.users.some(x => x.firstName.toLowerCase() === firstName.toLowerCase())) return fail('That first name is already in use. Choose another.');
+      const u = {userId:makeId(),firstName:firstName,password:String(r.password),token:makeId()};
+      d.users.push(u); saveLocal(d);
+      return {ok:true,user:{userId:u.userId,firstName:u.firstName},token:u.token};
     }
-  });
-  function api(payload) {
-    return waitForBridge().then(() => new Promise((resolve, reject) => {
-      const id = 'bn-' + (++requestNumber) + '-' + Date.now();
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('The BookNest server did not respond. Check the Apps Script bridge setup.')); }, 20000);
-      pending.set(id, {resolve, reject, timer});
-      bridge.contentWindow.postMessage({type:'BOOKNEST_REQUEST', id:id, payload:payload}, location.origin);
-    })).then(result => {
-      if (!result || result.ok !== true) throw new Error(result?.error || 'The request could not be completed.');
-      return result;
-    });
+    if (action === 'login') {
+      const u = d.users.find(x => x.firstName.toLowerCase() === String(r.firstName || '').trim().toLowerCase() && x.password === String(r.password || ''));
+      if (!u) return fail('First name or password is incorrect.');
+      u.token = makeId(); saveLocal(d);
+      return {ok:true,user:{userId:u.userId,firstName:u.firstName},token:u.token};
+    }
+    if (action === 'logout') { const u=current(); u.token=''; saveLocal(d); return {ok:true}; }
+    const u = current();
+    const memberOf = groupId => d.memberships.some(m=>m.userId===u.userId && m.groupId===groupId);
+    if (action === 'myBooks') {
+      const list=d.books.filter(b=>b.groupId ? memberOf(b.groupId) && (!r.groupId || b.groupId===r.groupId) : b.ownerUserId===u.userId && !r.groupId);
+      return {ok:true,books:list};
+    }
+    if (action === 'myGroups') return {ok:true,groups:d.memberships.filter(m=>m.userId===u.userId).map(m=>{const g=d.groups.find(x=>x.groupId===m.groupId);return g?{...g,role:m.role}:null;}).filter(Boolean)};
+    if (action === 'dashboard') {
+      const list=d.books.filter(b=>b.groupId ? memberOf(b.groupId) && (!r.groupId || b.groupId===r.groupId) : b.ownerUserId===u.userId && !r.groupId);
+      return {ok:true,stats:{books:list.length,reading:list.filter(b=>b.status==='reading').length,finished:list.filter(b=>b.status==='finished').length,totalWordsRead:list.reduce((n,b)=>n+(Number(b.wordsRead)||0),0)}};
+    }
+    if (action === 'addBook') {
+      if (r.groupId && !memberOf(r.groupId)) return fail('Join this group before adding a book to it.');
+      const book={bookId:makeId(),ownerUserId:u.userId,groupId:r.groupId||'',title:String(r.title||'').trim(),author:r.author||'',isbn:r.isbn||'',totalWords:Number(r.totalWords)||0,coverUrl:r.coverUrl||'',wordsRead:0,status:'want'};
+      if (!book.title) return fail('Enter a book title.');
+      d.books.push(book); saveLocal(d); return {ok:true,book};
+    }
+    if (action === 'updateProgress') {
+      const b=d.books.find(x=>x.bookId===r.bookId && (x.ownerUserId===u.userId || (x.groupId && memberOf(x.groupId))));
+      if (!b) return fail('Book not found.');
+      const words=Math.floor(Number(r.wordsRead));
+      if (!Number.isFinite(words)||words<0) return fail('Enter a valid words-read total.');
+      if (b.totalWords>0 && words>b.totalWords) return fail('Words read cannot be greater than the book word count.');
+      if (words<(Number(b.wordsRead)||0)) return fail('Your total words read cannot go backwards.');
+      const wordsAdded=words-(Number(b.wordsRead)||0); b.wordsRead=words; b.status=b.totalWords>0&&words>=b.totalWords?'finished':words>0?'reading':'want';
+      d.logs.push({userId:u.userId,groupId:b.groupId,wordsAdded,loggedAt:new Date().toISOString()}); saveLocal(d);
+      return {ok:true,wordsAdded};
+    }
+    if (action === 'createGroup') {
+      const name=String(r.groupName||'').trim(); if(name.length<2)return fail('Enter a group name.');
+      let code; do {code=Math.random().toString(36).slice(2,8).toUpperCase();} while(d.groups.some(g=>g.groupCode===code));
+      const g={groupId:makeId(),groupName:name,groupCode:code}; d.groups.push(g); d.memberships.push({groupId:g.groupId,userId:u.userId,role:'admin'}); saveLocal(d); return {ok:true,group:g};
+    }
+    if (action === 'joinGroup') {
+      const g=d.groups.find(x=>x.groupCode===String(r.groupCode||'').trim().toUpperCase()); if(!g)return fail('Group code not found.');
+      if(!memberOf(g.groupId))d.memberships.push({groupId:g.groupId,userId:u.userId,role:'member'});
+      saveLocal(d); return {ok:true,group:g};
+    }
+    if (action === 'leaderboard') {
+      if(!r.groupId)return {ok:true,leaderboard:[]};
+      const rows=d.memberships.filter(m=>m.groupId===r.groupId).map(m=>{const person=d.users.find(x=>x.userId===m.userId);return {userId:m.userId,firstName:person?person.firstName:'Reader',wordsRead:d.logs.filter(l=>l.userId===m.userId&&l.groupId===r.groupId).reduce((n,l)=>n+(Number(l.wordsAdded)||0),0)};}).sort((a,b)=>b.wordsRead-a.wordsRead);
+      return {ok:true,leaderboard:rows};
+    }
+    return fail('This feature is not available in local mode yet.');
   }
-  function waitForBridge() {
-    if (bridgeReady) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const started = Date.now();
-      const check = () => {
-        if (bridgeReady) resolve();
-        else if (Date.now() - started > 18000) reject(new Error('The Apps Script connection is not ready. Check that Code.gs and Bridge.html have been installed and deployed.'));
-        else setTimeout(check, 150);
-      };
-      check();
-    });
-  }
+  function api(payload) { return Promise.resolve().then(() => localApi(payload)); }
+  function initBridge() { /* Backend intentionally disabled in local mode. */ }
+  function waitForBridge() { return Promise.resolve(); }
 
   function setPage(page) {
     document.querySelectorAll('.page-view').forEach(el => el.classList.toggle('active', el.id === 'page-' + page));
