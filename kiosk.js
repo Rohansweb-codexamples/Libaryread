@@ -32,11 +32,34 @@ function load(){
 let data=load(),person='',pending=null,rating=0,stream=null,frame=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const msg=t=>{const el=$('#search-message');if(el)el.textContent=t};
+function renderSetupPeople(){
+ const root=$('#setup-people-list');if(!root)return;
+ root.innerHTML=data.people.length?data.people.map(p=>'<div class="setup-person"><span class="person-avatar">'+esc(p.name.charAt(0).toUpperCase())+'</span><strong>'+esc(p.name)+'</strong><span class="setup-saved">Saved</span></div>').join(''):'<p class="setup-empty">No names added yet. Add your first reader above.</p>';
+ $('#finish-people-setup').disabled=data.people.length===0;
+}
+function initPeopleSetup(){
+ const modal=$('#people-setup-modal');
+ renderSetupPeople();
+ $('#kiosk-add-person-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=$('#kiosk-new-person'),name=input.value.trim();
+  if(!name)return;
+  if(data.people.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+   $('#setup-message').textContent=name+' is already on the list.';return;
+  }
+  data.people.push({id:makeId(),name});save();input.value='';$('#setup-message').textContent=name+' has been added.';renderSetupPeople();input.focus();
+ });
+ $('#finish-people-setup').addEventListener('click',()=>{
+  if(!data.people.length)return;
+  modal.classList.add('hidden');renderPeople();
+ });
+}
 function renderPeople(){
  const root=$('#kiosk-people');if(!root)return;
  root.innerHTML=data.people.length?data.people.map(p=>'<button type="button" class="person-choice winter-choice" data-person="'+esc(p.id)+'"><span class="person-avatar">'+esc(p.name.charAt(0).toUpperCase())+'</span><span>'+esc(p.name)+'</span><span class="choice-arrow">→</span></button>').join(''):'<p class="muted">No family names yet. Add people in <a class="text-link" href="admin.html">Family settings</a> on this same website and browser.</p>';
 }
 renderPeople();
+initPeopleSetup();
 $('#kiosk-people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;const p=data.people.find(x=>x.id===person);if(!p)return;$('#chosen-name').textContent=p.name;$('#chosen-avatar').textContent=p.name.charAt(0).toUpperCase();$('#name-step').classList.add('hidden');$('#book-step').classList.remove('hidden')});
 $('#change-person').onclick=()=>{$('#book-step').classList.add('hidden');$('#rating-step').classList.add('hidden');$('#name-step').classList.remove('hidden');person=''};
 async function search(q){
