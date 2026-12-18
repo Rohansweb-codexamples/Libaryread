@@ -49,3 +49,34 @@
 .selected-reader{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
 .selected-reader h1{margin:4px 0 0}
 @media(max-width:560px){.reader-name-list{grid-template-columns:1fr}.selected-reader{align-items:flex-start;flex-direction:column}}
+
+/* Seasonal Little Library kiosk */
+.kiosk-locked{min-height:100vh;background:#f5f0df;color:#31473b;overflow-x:hidden}
+.kiosk-brand{height:78px;display:flex;align-items:center;justify-content:center;gap:10px;color:#315b48;font:800 22px Manrope;letter-spacing:-.6px}
+.kiosk-brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#315b48;color:#fff;font-size:20px}
+.kiosk-brand small{font:800 9px 'DM Sans';letter-spacing:1.7px;color:#8c8065;margin:18px 0 0 5px}
+.kiosk-locked .utility-main{width:min(900px,calc(100% - 28px));margin:20px auto 50px}
+.kiosk-locked .utility-card{position:relative;background:#fffdf6;border:1px solid #e7ddc5;border-radius:28px;padding:clamp(24px,5vw,52px);box-shadow:0 20px 55px #55462b12}
+.kiosk-locked .utility-card:before{content:"";position:absolute;inset:9px;border:1px dashed #e8dcc2;border-radius:21px;pointer-events:none}
+.kiosk-locked h1{font:800 clamp(30px,5vw,48px) Manrope;color:#315b48;letter-spacing:-1.8px;line-height:1.08}
+.kiosk-locked #nameStep>p,.kiosk-locked #bookStep>p{color:#7b7868;font-size:15px;line-height:1.65}
+.kiosk-locked .reader-name-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kiosk-locked .reader-name-button{min-height:88px;border:1px solid #e8e0cd;border-radius:18px;background:#fff;color:#344b3d;font-size:17px;box-shadow:0 5px 15px #54442a0a;padding:16px}
+.kiosk-locked .reader-name-button:hover{border-color:#769b76;background:#f5f8ef;transform:translateY(-2px)}
+.kiosk-locked .reader-avatar{width:50px;height:50px;flex-basis:50px;border-radius:16px;background:#e6edda;color:#42674c}
+.kiosk-locked .reader-arrow{color:#73906b}
+.kiosk-locked .btn.primary{background:#315b48;border-color:#315b48;color:#fff}
+.kiosk-locked .btn.secondary{background:#f0eddf;border-color:#e4ddc9;color:#425743}
+.kiosk-locked .utility-card input{border-radius:13px;border-color:#e3ddcc;padding:15px;background:#fffefb}
+.kiosk-locked .catalogue-result{border-color:#e8e0cd;border-radius:16px;background:#fffef9}
+.kiosk-locked .catalogue-cover{background:#e9eddf;color:#47664c}
+.kiosk-locked .search-divider{color:#9a8c6c}
+.kiosk-locked .search-divider:before,.kiosk-locked .search-divider:after{background:#e9e1cf}
+.kiosk-locked #scannerVideo{border:5px solid #e6eadb;border-radius:18px}
+.season-winter{background:radial-gradient(ellipse at 8% 8%,#e1edf0,transparent 34%),linear-gradient(145deg,#f4f7f2,#e8f0e9 55%,#f7f1e5)}
+.season-winter .kiosk-brand-mark{background:#315b68}.season-winter .kiosk-locked .btn.primary{background:#315b68;border-color:#315b68}
+.season-spring{background:radial-gradient(ellipse at 90% 10%,#f7e8e8,transparent 32%),linear-gradient(145deg,#f7f4e8,#edf3e4)}
+.season-summer{background:radial-gradient(ellipse at 90% 5%,#f8e8bd,transparent 35%),linear-gradient(145deg,#fff8e8,#f1f0d9)}
+.season-autumn{background:radial-gradient(ellipse at 90% 5%,#f2dfc8,transparent 35%),linear-gradient(145deg,#f7eee2,#eee4d4)}
+.kiosk-locked .toast{background:#315b48}
+@media(max-width:560px){.kiosk-brand{height:68px}.kiosk-brand small{display:none}.kiosk-locked .utility-card{padding:25px 18px}.kiosk-locked .reader-name-list{grid-template-columns:1fr}}
