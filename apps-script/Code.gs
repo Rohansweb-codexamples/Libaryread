@@ -19,7 +19,7 @@ const BN = {
   VERSION: '1.0.0',
   DB_PROPERTY: 'BOOKNEST_DATABASE_ID',
   TOKEN_HOURS: 24 * 30,
-  ALLOWED_ORIGINS: ['https://rohansweb-codexamples.github.io','https://rohansweb.co.uk','https://www.rohansweb.co.uk'],
+  ALLOWED_ORIGINS: ['https://rohansweb-codexamples.github.io','https://rohansweb.co.uk','https://www.rohansweb.co.uk','https://home.rohansweb.co.uk'],
   SHEETS: {
     Users: ['userId','firstName','passwordSalt','passwordHash','createdAt','active'],
     Groups: ['groupId','groupName','groupCode','adminUserId','createdAt','active'],
