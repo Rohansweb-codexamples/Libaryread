@@ -13,6 +13,11 @@
   window.addEventListener('message', function (event) {
     if (event.source !== window.parent || allowed.indexOf(event.origin) === -1) return;
     const message = event.data || {};
+    // The parent can repeat the handshake after iframe navigation or reload.
+    if (message.type === 'BOOKNEST_HELLO') {
+      window.parent.postMessage({type:'BOOKNEST_BRIDGE_READY'}, event.origin);
+      return;
+    }
     if (message.type !== 'BOOKNEST_REQUEST' || !message.id || !message.payload) return;
     google.script.run
       .withSuccessHandler(function (result) {
