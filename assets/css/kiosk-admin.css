@@ -142,3 +142,49 @@
 .art-leaf{color:#c66d43}.art-leaf.l1{left:22%;top:34px;transform:rotate(-30deg)}.art-leaf.l2{right:24%;top:55px;color:#d99b42}.art-leaf.l3{right:39%;bottom:27px;color:#9c5d45}
 .art-pumpkin{position:absolute;right:22%;bottom:19px;width:76px;height:48px;border-radius:48%;background:#d77e43;box-shadow:inset 14px 0 #bd673b,inset -14px 0 #e89b53}
 @media(max-width:560px){.kiosk-brand{height:72px}.kiosk-brand small{display:none}.kiosk-season-art{height:145px}.kiosk-locked .utility-card{padding:26px 18px}.kiosk-locked .reader-name-list{grid-template-columns:1fr}.art-tree{right:14%;transform:scale(.8);transform-origin:bottom}}
+
+
+/* BookNest Christmas library — full winter kiosk redesign */
+body.kiosk-locked.season-winter{background:#f5eee1;color:#263b32}
+body.kiosk-locked.season-winter:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 12%,#d9e9e4 0,transparent 34%),radial-gradient(ellipse at 95% 30%,#f3d9c9 0,transparent 35%),linear-gradient(180deg,#f7f0e5,#fffaf1 62%,#e8eee4)}
+body.kiosk-locked.season-winter .kiosk-brand{height:78px;color:#214c3b}
+body.kiosk-locked.season-winter .kiosk-brand-mark{background:#bd3e3e;box-shadow:0 4px 0 #8f2e32;color:#fff}
+body.kiosk-locked.season-winter .kiosk-season-art{height:310px;width:min(1160px,calc(100% - 32px));margin:0 auto;border:5px solid #fff;border-radius:25px;overflow:hidden;background:linear-gradient(180deg,#8fb9d0 0%,#d6e8e8 60%,#f6f3e8 100%);box-shadow:0 12px 32px #34534322}
+body.kiosk-locked.season-winter .kiosk-season-art:before{left:-5%;right:-5%;bottom:-95px;height:180px;background:#f8fbf4;border-radius:50% 50% 0 0;box-shadow:0 -18px 0 #e5eee6}
+body.kiosk-locked.season-winter .kiosk-season-art:after{display:none}
+body.kiosk-locked.season-winter .kiosk-locked .utility-main{width:min(980px,calc(100% - 32px));margin:-32px auto 60px}
+body.kiosk-locked.season-winter .utility-card{background:#fffdf7;border:2px solid #e7d8c2;border-radius:25px;box-shadow:0 7px 0 #dfd0b8,0 20px 55px #344c351c;padding:clamp(25px,5vw,48px)}
+body.kiosk-locked.season-winter .utility-card:before{border:2px dashed #ead8bd}
+body.kiosk-locked.season-winter h1{color:#244d3a;font-family:Georgia,serif}
+body.kiosk-locked.season-winter .season-label{color:#b4423d}
+body.kiosk-locked.season-winter #nameStep>p,body.kiosk-locked.season-winter #bookStep>p{color:#68766b}
+body.kiosk-locked.season-winter .reader-name-button{background:#fffaf0;border:2px solid #e7d8c2;box-shadow:0 4px 0 #e7d8c2;color:#294b3a}
+body.kiosk-locked.season-winter .reader-avatar{background:#e5eee4;color:#285c43}
+body.kiosk-locked.season-winter .btn.primary{background:#b63d3e;box-shadow:0 4px 0 #8d2e34;color:#fff}
+body.kiosk-locked.season-winter .btn.secondary{background:#e7eee4;border-color:#cbd9c9;color:#31533e}
+body.kiosk-locked.season-winter .utility-card input{background:#fff;border-color:#d9dfd1}
+.xmas-scene{position:absolute;inset:0;z-index:2;overflow:hidden}
+.xmas-snow{position:absolute;inset:0;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#fff 1px,transparent 2px);background-size:70px 70px,39px 39px;background-position:0 0,19px 27px;opacity:.9}
+.xmas-title{position:absolute;z-index:5;left:5%;top:30px;color:#fff;text-shadow:0 2px 8px #34566b;font:700 clamp(23px,4vw,39px) Georgia,serif}
+.xmas-subtitle{display:block;margin-top:7px;font:800 10px 'DM Sans',sans-serif;letter-spacing:2px;color:#fff}
+.xmas-house{position:absolute;bottom:44px;width:190px;height:125px;background:#f3d6ad;border:5px solid #fff7e9;border-bottom:0;border-radius:7px 7px 0 0;box-shadow:0 8px 0 #b6c9c2}
+.xmas-house:before{content:"";position:absolute;left:-20px;top:-61px;width:220px;height:80px;background:#a94442;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 5px 0 #843638)}
+.xmas-house:after{content:"";position:absolute;left:76px;bottom:0;width:39px;height:66px;background:#8c5b48;border-radius:18px 18px 0 0;border:4px solid #f8e7cc}
+.xmas-house.house-one{left:24%;transform:scale(.88);transform-origin:bottom}
+.xmas-house.house-two{left:45%;width:165px;height:105px;background:#d9e5d0}
+.xmas-house.house-two:before{width:195px;left:-20px;background:#47785c}
+.xmas-window{position:absolute;z-index:2;top:26px;left:24px;width:32px;height:35px;background:#ffdf8a;border:5px solid #fff3d8;border-radius:4px;box-shadow:0 0 17px #ffe49b}
+.xmas-window.right{left:auto;right:24px}
+.xmas-tree{position:absolute;z-index:4;right:13%;bottom:33px;width:105px;height:205px}
+.xmas-tree:before{content:"";position:absolute;bottom:0;left:44px;width:18px;height:45px;background:#80533b}
+.xmas-tree i{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:85px solid #28634a}
+.xmas-tree i:nth-child(1){top:0;border-left-width:34px;border-right-width:34px;border-bottom-width:66px;border-bottom-color:#397d59}
+.xmas-tree i:nth-child(2){top:43px}.xmas-tree i:nth-child(3){top:91px;border-bottom-color:#1e563f}
+.xmas-tree b{position:absolute;z-index:2;top:-15px;left:43px;width:18px;height:18px;background:#ffd36b;transform:rotate(45deg);box-shadow:0 0 20px #ffe8a6}
+.xmas-tree em{position:absolute;z-index:3;left:24px;top:58px;width:57px;height:75px;border-radius:50%;border-left:3px solid #f5c85d;transform:rotate(-20deg)}
+.xmas-gift{position:absolute;z-index:5;bottom:36px;right:27%;width:48px;height:38px;background:#bd3f45;border:5px solid #f2ca72}
+.xmas-gift:before{content:"";position:absolute;left:15px;top:-7px;width:9px;height:35px;background:#f2ca72}
+.xmas-gift:after{content:"";position:absolute;left:9px;top:-17px;width:22px;height:12px;border:4px solid #f2ca72;border-radius:50%}
+.xmas-lights{position:absolute;z-index:4;left:0;right:0;top:0;height:23px;border-top:3px solid #405c51;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.xmas-lights:after{content:"";position:absolute;inset:5px 0 auto;height:9px;background:radial-gradient(circle,#ffe28a 0 4px,transparent 5px) 0 0/65px 12px repeat-x}
+@media(max-width:620px){body.kiosk-locked.season-winter .kiosk-season-art{height:220px}.xmas-house{transform:scale(.65);transform-origin:bottom}.xmas-house.house-one{left:17%}.xmas-house.house-two{left:42%}.xmas-tree{right:4%;transform:scale(.75);transform-origin:bottom}.xmas-title{top:18px}.xmas-gift{right:25%;transform:scale(.75)}}
