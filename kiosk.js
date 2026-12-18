@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const KEY='booknest.familyLibrary.v1';
-const READING_API='https://script.google.com/macros/s/AKfycby6wCSiFCbTXRTnTCo1bfyxdUITRv0T2dvqh1lfNcAYPdSVJvDijZGxLmXxa95UTbZ9/exec';
+const READING_API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
