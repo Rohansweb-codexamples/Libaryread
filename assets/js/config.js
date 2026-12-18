@@ -1,6 +1,4 @@
-// BookNest Supabase browser configuration.
-// The publishable/anon key is designed for browser use. Never add a service_role or secret key.
+// BookNest Apps Script Web App configuration.
 window.BOOKNEST_CONFIG = {
-  supabaseUrl: "https://pwliwccfhejzyvivswge.supabase.co",
-  supabaseAnonKey: "sb_publishable_hK2v2FY4B2QqBgQ-ohDzZA_lOxy2nem"
+  apiUrl: "https://script.google.com/macros/s/AKfycbz0swTSS_o-OwI30Nj1MMx-H8Y9pf0efcRQOupL2zWraWb_18SJ05a_fyco7y_LYP0y/exec"
 };
