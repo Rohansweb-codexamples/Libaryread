@@ -10,7 +10,7 @@ const escapeHTML = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"
 function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300);}
 function setAuthMessage(message){$("authMessage").textContent=message||"";}
 function setBusy(value){busy=value;$("authSubmit").disabled=value;$("authSubmit").textContent=value?(authMode==="signin"?"Signing in…":"Creating account…"):(authMode==="signin"?"Sign in":"Create account");}
-function showAuth(){ $("landingScreen").hidden=true;$("authScreen").hidden=false;$("bookApp").hidden=true; }
+function showAuth(){ $("landingScreen").hidden=true;$("authScreen").hidden=false;$("authScreen").classList.add("open");$("bookApp").hidden=true; }
 window.bookNestShowAuth = function(mode){
   setAuthMessage("");
   setAuthMode(mode === "signup" ? "signup" : "signin");
@@ -18,9 +18,10 @@ window.bookNestShowAuth = function(mode){
   $("authEmail").focus();
 };
 
-function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("bookApp").hidden=true; }
+
+function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("authScreen").classList.remove("open");$("bookApp").hidden=true; }
 function showApp(){ $("authScreen").hidden=true;$("bookApp").hidden=false;$("accountEmail").textContent=currentUser?.email||""; }
-function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authHeading").textContent=signup?"Create your BookNest account":"Welcome back";$("authIntro").textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";$("authSubmit").textContent=signup?"Create account":"Sign in";$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSwitchText").innerHTML=signup?'Already have an account? <button type="button" class="text-button" id="authSwitch">Sign in</button>':'New to BookNest? <button type="button" class="text-button" id="authSwitch">Create an account</button>'; $("authSwitch").addEventListener("click",()=>{setAuthMessage("");setAuthMode(signup?"signin":"signup");});}
+function setAuthMode(mode){authMode=mode;document.getElementById("modeSignIn")?.classList.toggle("active",mode==="signin");document.getElementById("modeSignUp")?.classList.toggle("active",mode==="signup");const signup=mode==="signup";$("authHeading").textContent=signup?"Create your BookNest account":"Welcome back";$("authIntro").textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";$("authSubmit").textContent=signup?"Create account":"Sign in";$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSwitchText").innerHTML=signup?'Already have an account? <button type="button" class="text-button" id="authSwitch">Sign in</button>':'New to BookNest? <button type="button" class="text-button" id="authSwitch">Create an account</button>'; $("authSwitch").addEventListener("click",()=>{setAuthMessage("");setAuthMode(signup?"signin":"signup");});}
 function statusLabel(status){return status==="reading"?"Reading now":status==="finished"?"Finished":"Want to read";}
 function renderBooks(){
   if(!$("bookGrid"))return;
@@ -95,10 +96,10 @@ async function start(){
   // so its buttons always respond even when Supabase is unavailable.
   setAuthMode("signin");
   showLanding();
-  $("authBack").addEventListener("click",()=>{
-    setAuthMessage("");
-    showLanding();
-  });
+  $("modeSignIn").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signin");});
+  $("modeSignUp").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signup");});
+  $("authClose").addEventListener("click",()=>{setAuthMessage("");showLanding();});
+  $("authBackdrop").addEventListener("click",()=>{setAuthMessage("");showLanding();});
 
   const cfg=window.BOOKNEST_CONFIG||{};
   if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){
