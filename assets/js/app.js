@@ -11,7 +11,7 @@ function renderBooks(){
   $("readingCount").textContent=books.filter(b=>b.status==="reading").length;
   $("finishedCount").textContent=books.filter(b=>b.status==="finished").length;
   const query=$("search").value.toLowerCase(), sort=$("sort").value;
-  let list=books.filter(b=>[b.title,b.author,b.isbn,b.genre].join(" ").toLowerCase().includes(query));
+  const view=new URLSearchParams(location.search).get("view")||"all";\n  let list=books.filter(b=>(view==="reading"?b.status==="reading":view==="finished"?b.status==="finished":true)&&[b.title,b.author,b.isbn,b.genre].join(" ").toLowerCase().includes(query));
   if(sort==="title") list.sort((a,b)=>a.title.localeCompare(b.title));
   else if(sort==="author") list.sort((a,b)=>(a.author||"").localeCompare(b.author||""));
   else list.sort((a,b)=>b.created-a.created);
