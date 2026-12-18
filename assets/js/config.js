@@ -1,7 +1,6 @@
-// BookNest Supabase settings. Add your project URL and anon/publishable key here after creating your Supabase project.
-// These two public client values are safe for browser use when Row Level Security is enabled.
-// NEVER put a Supabase service_role key in this file.
+// BookNest Supabase browser configuration.
+// The publishable/anon key is designed for browser use. Never add a service_role or secret key.
 window.BOOKNEST_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://pwliwccfhejzyvivswge.supabase.co",
+  supabaseAnonKey: "sb_publishable_hK2v2FY4B2QqBgQ-ohDzZA_lOxy2nem"
 };
