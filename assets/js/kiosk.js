@@ -39,6 +39,12 @@ window.addEventListener('storage',e=>{if(e.key===KEY)showReaders()});
 const m=new Date().getMonth(),season=(m===11||m===0)?'winter':m<=3?'spring':m<=7?'summer':'autumn';
 document.body.classList.add('season-'+season);
 $('seasonLabel').textContent=({winter:'WINTER STORIES · THE CHRISTMAS STORY HOUSE',spring:'SPRING STORIES · GROW A LOVE OF READING',summer:'SUMMER ADVENTURE LIBRARY',autumn:'COSY AUTUMN READING NOOK'})[season];
+$('seasonArt').innerHTML=({
+winter:'<div class="art-snow"></div><div class="art-tree"><i></i><i></i><i></i><b></b></div><div class="art-present p1"></div><div class="art-present p2"></div><div class="art-lantern"></div>',
+spring:'<div class="art-flower f1">✿</div><div class="art-flower f2">✿</div><div class="art-butterfly">✦</div><div class="art-hill"></div>',
+summer:'<div class="art-sun"></div><div class="art-cloud c1"></div><div class="art-cloud c2"></div><div class="art-hill"></div>',
+autumn:'<div class="art-leaf l1">✦</div><div class="art-leaf l2">✦</div><div class="art-leaf l3">✦</div><div class="art-pumpkin"></div>'
+})[season];
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='F5'||((e.ctrlKey||e.metaKey)&&['r','w','l'].includes(e.key.toLowerCase())))e.preventDefault()});
 })();
