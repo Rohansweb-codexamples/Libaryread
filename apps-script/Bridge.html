@@ -8,7 +8,8 @@
   const allowed = [
     'https://rohansweb-codexamples.github.io',
     'https://rohansweb.co.uk',
-    'https://www.rohansweb.co.uk'
+    'https://www.rohansweb.co.uk',
+    'https://home.rohansweb.co.uk'
   ];
   window.addEventListener('message', function (event) {
     if (event.source !== window.parent || allowed.indexOf(event.origin) === -1) return;
