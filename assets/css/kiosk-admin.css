@@ -152,7 +152,7 @@ body.kiosk-locked.season-winter .kiosk-brand-mark{background:#bd3e3e;box-shadow:
 body.kiosk-locked.season-winter .kiosk-season-art{height:310px;width:min(1160px,calc(100% - 32px));margin:0 auto;border:5px solid #fff;border-radius:25px;overflow:hidden;background:linear-gradient(180deg,#8fb9d0 0%,#d6e8e8 60%,#f6f3e8 100%);box-shadow:0 12px 32px #34534322}
 body.kiosk-locked.season-winter .kiosk-season-art:before{left:-5%;right:-5%;bottom:-95px;height:180px;background:#f8fbf4;border-radius:50% 50% 0 0;box-shadow:0 -18px 0 #e5eee6}
 body.kiosk-locked.season-winter .kiosk-season-art:after{display:none}
-body.kiosk-locked.season-winter .kiosk-locked .utility-main{width:min(980px,calc(100% - 32px));margin:-32px auto 60px}
+body.kiosk-locked.season-winter .utility-main{width:min(980px,calc(100% - 32px));margin:-32px auto 60px}
 body.kiosk-locked.season-winter .utility-card{background:#fffdf7;border:2px solid #e7d8c2;border-radius:25px;box-shadow:0 7px 0 #dfd0b8,0 20px 55px #344c351c;padding:clamp(25px,5vw,48px)}
 body.kiosk-locked.season-winter .utility-card:before{border:2px dashed #ead8bd}
 body.kiosk-locked.season-winter h1{color:#244d3a;font-family:Georgia,serif}
