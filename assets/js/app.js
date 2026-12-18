@@ -84,13 +84,35 @@ $("isbn").addEventListener("change",e=>lookupISBN(e.target.value));
 $("scanBtn").addEventListener("click",()=>{openAdd();notify("Enter the ISBN printed below the barcode to look up a book.");});
 function setPageFromPath(){const path=location.pathname;if(path.endsWith("/books.html"))$("pageTitle").textContent="My books";else if(path.endsWith("/reading.html")){$("pageTitle").textContent="Currently reading";$("shelfTitle").textContent="Reading now";}else if(path.endsWith("/finished.html")){$("pageTitle").textContent="Finished books";$("shelfTitle").textContent="Finished books";}else if(path.endsWith("/discover.html"))$("pageTitle").textContent="Discover books";}
 async function start(){
+  // Wire the public landing page before checking the network configuration,
+  // so its buttons always respond even when Supabase is unavailable.
+  setAuthMode("signin");
+  showLanding();
+  $("landingSignIn").addEventListener("click",()=>{
+    setAuthMessage("");
+    setAuthMode("signin");
+    showAuth();
+    $("authEmail").focus();
+  });
+  $("landingSignUp").addEventListener("click",()=>{
+    setAuthMessage("");
+    setAuthMode("signup");
+    showAuth();
+    $("authEmail").focus();
+  });
+  $("authBack").addEventListener("click",()=>{
+    setAuthMessage("");
+    showLanding();
+  });
+
   const cfg=window.BOOKNEST_CONFIG||{};
-  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){showAuth();setAuthMessage("BookNest connection settings are missing. Please check the Supabase configuration.");return;}
+  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){
+    $("landingSignIn").addEventListener("click",()=>setAuthMessage("BookNest sign-in is unavailable because its connection settings or Supabase library could not load."));
+    $("landingSignUp").addEventListener("click",()=>setAuthMessage("BookNest sign-up is unavailable because its connection settings or Supabase library could not load."));
+    return;
+  }
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-  setAuthMode("signin");showLanding();
-  $("landingSignIn").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signin");showAuth();$("authEmail").focus();});
-  $("landingSignUp").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signup");showAuth();$("authEmail").focus();});
-  $("authBack").addEventListener("click",()=>{setAuthMessage("");showLanding();});
+
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault();
     if(busy)return;
@@ -106,25 +128,24 @@ async function start(){
           options:{emailRedirectTo:window.location.origin}
         });
         if(error)throw error;
-        // Supabase deliberately hides duplicate-email details in some configurations.
         if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-          setAuthMessage("An account with this email already exists. Choose Sign in instead, or use password reset.");
+          setAuthMessage("An account with this email already exists. Choose Sign in instead.");
           return;
         }
         if(data.session && data.user){
           currentUser=data.user;
           await afterSignIn();
         }else{
-          setAuthMessage("Your sign-up request was accepted. Check your inbox (and spam folder) for the confirmation email, then sign in. If you already registered, switch to Sign in.");
+          setAuthMessage("Your account request was accepted. Check your inbox and spam folder for the confirmation email, then sign in.");
         }
       }else{
         const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
         if(error){
           const msg=(error.message||"").toLowerCase();
           if(msg.includes("invalid login credentials")||msg.includes("invalid email or password")){
-            throw new Error("That email and password don't match an account. Check them, or choose Create an account if you haven't registered yet.");
+            throw new Error("That email and password don't match an account. Check them, or choose Create an account.");
           }
-          if(msg.includes("email not confirmed"))throw new Error("Please confirm your email using the link we sent you before signing in.");
+          if(msg.includes("email not confirmed"))throw new Error("Please confirm your email using the link we sent before signing in.");
           throw error;
         }
         currentUser=data.user;
@@ -134,7 +155,7 @@ async function start(){
       console.error("BookNest authentication error:",error);
       let message=error?.message||"We couldn't complete that request. Please try again.";
       if(error?.name==="AuthRetryableFetchError"||/fetch failed|network|load failed/i.test(message)){
-        message="BookNest couldn't reach Supabase. Check your internet connection and Supabase project URL, then try again.";
+        message="BookNest couldn't reach Supabase. Check your connection and try again.";
       }else if(/password should be at least|weak password/i.test(message)){
         message="Choose a stronger password with at least 6 characters.";
       }else if(/user already registered/i.test(message)){
@@ -145,15 +166,35 @@ async function start(){
       setBusy(false);
     }
   });
+
+  // Ignore INITIAL_SESSION with no user. It is a normal startup event,
+  // not a sign-out, and must not replace the public homepage.
   supabaseClient.auth.onAuthStateChange((event,session)=>{
-    setTimeout(async()=>{
-      if(session?.user){currentUser=session.user;if($("bookApp").hidden){try{await afterSignIn();}catch(error){showAuth();setAuthMessage("Could not load your books: "+error.message);}}}
-      else{currentUser=null;books=[];renderBooks();showAuth();}
-    },0);
+    if(event==="INITIAL_SESSION")return;
+    if(event==="SIGNED_OUT"){
+      currentUser=null;
+      books=[];
+      renderBooks();
+      showLanding();
+      return;
+    }
+    if(session?.user && (event==="SIGNED_IN"||event==="TOKEN_REFRESHED")){
+      setTimeout(async()=>{
+        if($("bookApp").hidden){
+          currentUser=session.user;
+          try{await afterSignIn();}
+          catch(error){showAuth();setAuthMessage("Could not load your books: "+error.message);}
+        }
+      },0);
+    }
   });
+
   const {data:{session},error}=await supabaseClient.auth.getSession();
   if(error){setAuthMessage(error.message);return;}
-  if(session?.user){currentUser=session.user;try{await afterSignIn();}catch(err){showAuth();setAuthMessage("Could not load your books: "+err.message);}}
+  if(session?.user){
+    currentUser=session.user;
+    try{await afterSignIn();}
+    catch(err){showAuth();setAuthMessage("Could not load your books: "+err.message);}
+  }
 }
-async function afterSignIn(){await loadBooks();showApp();setPageFromPath();}
 start();
