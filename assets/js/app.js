@@ -10,7 +10,8 @@ const escapeHTML = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"
 function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300);}
 function setAuthMessage(message){$("authMessage").textContent=message||"";}
 function setBusy(value){busy=value;$("authSubmit").disabled=value;$("authSubmit").textContent=value?(authMode==="signin"?"Signing in…":"Creating account…"):(authMode==="signin"?"Sign in":"Create account");}
-function showAuth(){ $("authScreen").hidden=false;$("bookApp").hidden=true; }
+function showAuth(){ $("landingScreen").hidden=true;$("authScreen").hidden=false;$("bookApp").hidden=true; }
+function showLanding(){ $("landingScreen").hidden=false;$("authScreen").hidden=true;$("bookApp").hidden=true; }
 function showApp(){ $("authScreen").hidden=true;$("bookApp").hidden=false;$("accountEmail").textContent=currentUser?.email||""; }
 function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("authHeading").textContent=signup?"Create your BookNest account":"Welcome back";$("authIntro").textContent=signup?"Create an account to keep your books synced across devices.":"Sign in to open your bookshelf and sync your books.";$("authSubmit").textContent=signup?"Create account":"Sign in";$("authPassword").autocomplete=signup?"new-password":"current-password";$("authSwitchText").innerHTML=signup?'Already have an account? <button type="button" class="text-button" id="authSwitch">Sign in</button>':'New to BookNest? <button type="button" class="text-button" id="authSwitch">Create an account</button>'; $("authSwitch").addEventListener("click",()=>{setAuthMessage("");setAuthMode(signup?"signin":"signup");});}
 function statusLabel(status){return status==="reading"?"Reading now":status==="finished"?"Finished":"Want to read";}
@@ -86,7 +87,10 @@ async function start(){
   const cfg=window.BOOKNEST_CONFIG||{};
   if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase?.createClient){showAuth();setAuthMessage("BookNest connection settings are missing. Please check the Supabase configuration.");return;}
   supabaseClient=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-  setAuthMode("signin");showAuth();
+  setAuthMode("signin");showLanding();
+  $("landingSignIn").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signin");showAuth();$("authEmail").focus();});
+  $("landingSignUp").addEventListener("click",()=>{setAuthMessage("");setAuthMode("signup");showAuth();$("authEmail").focus();});
+  $("authBack").addEventListener("click",()=>{setAuthMessage("");showLanding();});
   $("authForm").addEventListener("submit",async e=>{
     e.preventDefault();
     if(busy)return;
