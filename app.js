@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const KEY='booknest.familyLibrary.v1';
 const defaultData=()=>({people:[],books:[]});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.people)&&Array.isArray(d.books))return d;}catch(e){}return defaultData()}
+function load(){try{const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];for(const key of keys){const raw=localStorage.getItem(key);if(!raw)continue;const d=JSON.parse(raw);if(!d||typeof d!=='object')continue;const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);const people=source.map((p,i)=>typeof p==='string'?{id:'person-'+i+'-'+p.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name:p.trim()}:{id:String(p?.id||p?.personId||'person-'+i+'-'+id()),name:String(p?.name||p?.displayName||p?.label||'').trim()}).filter(p=>p.name);const books=Array.isArray(d.books)?d.books:[];const fixed={people,books:books.map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}))};if(key!==KEY||JSON.stringify(fixed)!==JSON.stringify(d))localStorage.setItem(KEY,JSON.stringify(fixed));return fixed}}catch(e){}return defaultData()}
 let data=load();function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
