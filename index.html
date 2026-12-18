@@ -31,7 +31,7 @@
 <button class="nav-link" data-page="books"><span class="nav-symbol">▤</span><span>My books</span></button>
 <button class="nav-link" data-page="groups"><span class="nav-symbol">♧</span><span>Reading groups</span></button>
 <button class="nav-link" data-page="leaderboard"><span class="nav-symbol">♜</span><span>Leaderboard</span></button>
-<button class="nav-link" data-page="kiosk"><span class="nav-symbol">▦</span><span>Kiosk mode</span></button>
+<a class="nav-link" href="kiosk.html"><span class="nav-symbol">▦</span><span>Kiosk mode</span></a><a class="nav-link" href="admin.html"><span class="nav-symbol">⚙</span><span>Group admin</span></a>
 </nav><div class="sidebar-note"><strong>A little progress adds up.</strong><p>Every page you read is another step through a great story.</p></div>
 </aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR READING SPACE</div><h1 id="pageTitle">Good to see you</h1><p class="muted" id="pageSubtitle">Your reading journey, all in one place.</p></div><div class="actions"><span class="account-name" id="accountName"></span><button class="btn secondary" id="signOutBtn">Sign out</button></div></header>
@@ -49,7 +49,7 @@
 
 <section class="page-view" id="page-leaderboard"><div class="section-head"><div><h2>Reading leaderboard</h2><p class="muted">Compare the words everyone has read in your selected group.</p></div><div class="period-tabs"><button class="active" data-period="week">7 days</button><button data-period="month">30 days</button><button data-period="all">All time</button></div></div><div class="panel leaderboard-panel" id="leaderboardPanel"></div></section>
 
-<section class="page-view" id="page-kiosk"><div class="kiosk-intro"><div class="eyebrow">SHARED TABLET</div><h2>BookNest kiosk</h2><p>Quickly find a book, add a new title or record how many words someone has read. No borrowing or returns — just reading.</p></div><div class="group-actions"><article class="panel"><h3>Add a book</h3><p>Type the details in, or scan/type its ISBN to look it up.</p><button class="btn primary" id="kioskAddBook">＋ Add a book</button></article><article class="panel"><h3>Update reading</h3><p>Choose a book and enter the reader's new cumulative word count.</p><button class="btn secondary" id="kioskUpdate">Update progress</button></article></div><div class="panel kiosk-help"><strong>How progress works</strong><p>Enter the total number of words read so far, not just the words from today's session. BookNest records the difference automatically.</p></div></section>
+
 <footer>BookNest <span>·</span> Your stories live here.</footer></main></div>
 
 <div class="modal-layer" id="bookModal"><form class="modal" id="bookForm"><div class="modal-head"><div><div class="eyebrow">YOUR BOOKSHELF</div><h2>Add a book</h2></div><button type="button" class="icon-btn" data-close>×</button></div>
