@@ -32,3 +32,8 @@
 .setup-continue{width:100%;margin-top:20px;min-height:48px}
 .setup-continue:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:480px){.people-setup-form{flex-direction:column}.people-setup-form .button{width:100%}.people-setup-panel{padding:24px 18px}}
+
+/* Popup positioning fallback for all kiosk browsers */
+body.winter-kiosk #people-setup-modal{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-height:100vh!important;display:grid!important;place-items:center!important;z-index:99999!important;margin:0!important;transform:none!important}
+body.winter-kiosk #people-setup-modal.hidden{display:none!important}
+body.winter-kiosk #people-setup-modal .people-setup-panel{position:relative!important;inset:auto!important;transform:none!important;display:block!important;float:none!important;margin:auto!important}
