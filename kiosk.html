@@ -1,4 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e29"><title>BookNest — Add a book</title><link rel="stylesheet" href="styles.css?v=full-page-flow-1"></head><body class="winter-kiosk"><header class="site-header kiosk-header"><div class="brand"><span class="brand-mark">B</span><span>booknest<small>THE FAMILY LIBRARY</small></span></div></header><div id="people-setup-modal" class="people-setup-backdrop" style="position:fixed!important;inset:0!important;width:100vw;height:100vh;z-index:99999;display:grid;place-items:center;background:rgba(9,31,26,.82);padding:20px;box-sizing:border-box" role="dialog" aria-modal="true" aria-labelledby="people-setup-title">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102e29"><title>BookNest — Add a book</title><link rel="stylesheet" href="styles.css?v=full-page-flow-1"><style id="booknest-orange-kiosk">
+:root{--orange:#e87532;--orange-deep:#bd5423;--orange-light:#ffbd78;--forest:#263b32}
+body.winter-kiosk{background:#fff3e6!important;color:#382b22}
+.winter-kiosk .site-header,.winter-kiosk .kiosk-header{background:#fff8f0!important;border-bottom:3px solid #e87532!important}
+.winter-kiosk .brand-mark{background:#e87532!important;color:#fff!important;border-radius:14px!important}
+.winter-kiosk .brand{color:#3b2b20!important}
+.winter-kiosk .brand small{color:#9b5a31!important}
+.winter-kiosk .kiosk-shell{background:radial-gradient(ellipse at 15% 10%,#ffe0bf 0,transparent 42%),linear-gradient(135deg,#fff5eb,#f8d9bd)!important}
+.winter-kiosk .winter-card,.winter-kiosk .kiosk-card{background:#fffaf5!important;border:1px solid #efc5a2!important;border-radius:26px!important;box-shadow:0 18px 45px rgba(126,70,31,.13)!important}
+.winter-kiosk .eyebrow{color:#c75b25!important}
+.winter-kiosk .kiosk-intro h1 em{color:#df6d2d!important}
+.winter-kiosk .person-choice,.winter-kiosk .winter-choice{background:#fff7ef!important;border:2px solid #efc19a!important;color:#54331f!important;border-radius:20px!important;box-shadow:0 7px 0 #edc29f!important}
+.winter-kiosk .person-choice:hover,.winter-kiosk .winter-choice:hover{border-color:#e87532!important;transform:translateY(-2px)}
+.winter-kiosk .person-avatar{background:#e87532!important;color:#fff!important}
+.winter-kiosk .button.primary{background:#df6d2d!important;border-color:#df6d2d!important;color:#fff!important;border-radius:14px!important}
+.winter-kiosk .kiosk-method-card{border-radius:22px!important}
+.winter-kiosk .kiosk-method-card:first-child{background:#fff2e6!important;border-color:#e9a16d!important}
+.winter-kiosk .kiosk-method-card:nth-child(2){background:#f8dfca!important;border-color:#e9a16d!important}
+.winter-kiosk .winter-lights{display:none!important}
+</style></head><body class="winter-kiosk"><header class="site-header kiosk-header"><div class="brand"><span class="brand-mark">B</span><span>booknest<small>THE FAMILY LIBRARY</small></span></div></header><div id="people-setup-modal" class="people-setup-backdrop" style="position:fixed!important;inset:0!important;width:100vw;height:100vh;z-index:99999;display:grid;place-items:center;background:rgba(9,31,26,.82);padding:20px;box-sizing:border-box" role="dialog" aria-modal="true" aria-labelledby="people-setup-title">
  <div class="people-setup-panel" style="position:relative;width:min(540px,100%);max-height:88vh;overflow:auto;margin:auto;background:#fffdf7;border-radius:14px;padding:32px;box-sizing:border-box;box-shadow:0 28px 90px rgba(0,0,0,.4)">
   <p class="eyebrow">WELCOME TO BOOKNEST</p>
   <h2 id="people-setup-title">Who's in your reading family?</h2>
