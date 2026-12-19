@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102b24"><title>BookNest Christmas Reading Room</title><link rel="stylesheet" href="reading-page.css?v=1"></head>
 <body><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">B</span><span>booknest<small>CHRISTMAS READING ROOM</small></span></a><div class="top-actions"><span class="season-label">A little winter reading magic</span><a href="dashboard.html">Library home</a></div></header>
+<header class="topbar"><a class="brand" href="dashboard.html"><span class="brand-mark">B</span><span>booknest<small>CHRISTMAS READING ROOM</small></span></a><div class="top-actions"><span class="season-label">A little winter reading magic</span><button class="display-mode-button" id="display-mode">Display mode</button><a href="dashboard.html">Library home</a></div></header>
 <main class="room">
  <section class="welcome-row"><div><p class="eyebrow">THE FAMILY READING ROOM</p><h1>Stories by the <em>firelight.</em></h1><p class="subtitle">See what everyone is reading, celebrate finished books and find the family's favourites.</p></div><button class="add-main" id="open-add">＋ Add a book</button></section>
  <section class="dashboard-grid">
@@ -12,6 +12,7 @@
  </section>
  <footer><span>Made for cosy evenings and one more chapter.</span><span id="sync-label">Getting the family shelves ready…</span></footer>
 </main>
+<section class="display-screen hidden" id="display-screen" aria-label="Family reading display"><button id="close-display" class="display-close">Exit display</button><p class="eyebrow">BOOKNEST FAMILY LEADERBOARD</p><h1>Who has been reading the most?</h1><p class="display-subtitle">Books finished by each family member</p><div id="display-chart" class="display-chart"></div><div class="display-footer">A little reading goes a long way.</div></section>
 <div class="modal-backdrop hidden" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><section class="add-modal"><button class="close" id="close-add" aria-label="Close">×</button><div class="modal-snow">✦　❄　✦</div><p class="eyebrow">A NEW STORY FOR THE SHELF</p><h2 id="modal-title">Add a book</h2><p class="modal-intro">Search by title or scan the barcode. If it's not in the catalogue, you can add it yourself.</p>
  <label class="field-label">Who read this book?<select id="add-reader"></select></label>
  <div class="search-line"><input id="book-search" placeholder="Book title, author or ISBN"><button id="search-button">Find book</button></div>
