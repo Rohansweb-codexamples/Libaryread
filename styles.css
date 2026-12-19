@@ -433,3 +433,37 @@ body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section.hidden{
   flex-basis:auto!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
  }
 }
+
+
+/* Kiosk scrolling rule: keep the welcome, method and rating screens fixed.
+   Only the book-finding step may scroll when its content is taller than the screen. */
+html:has(body.winter-kiosk),body.winter-kiosk{
+  height:100%!important;min-height:100%!important;overflow:hidden!important;
+}
+body.winter-kiosk .kiosk-shell{
+  height:calc(100dvh - 82px)!important;min-height:0!important;
+  overflow:hidden!important;
+}
+body.winter-kiosk.book-flow-active .kiosk-shell{height:100dvh!important}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal.inline-flow{
+  overflow:hidden!important;
+}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal.inline-flow>section:not(.hidden){
+  overflow:hidden!important;overscroll-behavior:contain!important;
+}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal.inline-flow>#book-step:not(.hidden){
+  overflow-y:auto!important;overflow-x:hidden!important;
+  max-height:calc(100dvh - 36px)!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal.inline-flow>#book-step:not(.hidden) .search-results{
+  max-height:none!important;overflow:visible!important;
+}
+@media(max-width:620px){
+  body.winter-kiosk .kiosk-shell{height:calc(100dvh - 72px)!important}
+  body.winter-kiosk.book-flow-active .kiosk-shell{height:100dvh!important}
+  body.winter-kiosk.book-flow-active #kiosk-flow-modal.inline-flow>#book-step:not(.hidden){
+    max-height:calc(100dvh - 20px)!important;
+  }
+}
