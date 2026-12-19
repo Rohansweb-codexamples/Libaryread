@@ -403,3 +403,33 @@ body.winter-kiosk.book-flow-active #kiosk-flow-modal #book-method-step .kiosk-me
  body.winter-kiosk.book-flow-active #kiosk-flow-modal #book-method-step .kiosk-method-card{min-height:120px!important;padding:12px!important}
  body.winter-kiosk.book-flow-active #kiosk-flow-modal #book-method-step .kiosk-method-card .method-symbol{width:38px!important;height:38px!important}
 }
+
+
+/* The add-book dialog is portalled directly under body, so no page layout
+   or ancestor can offset it. Centre it against the actual viewport. */
+body.winter-kiosk.book-flow-active{overflow:hidden!important;height:100dvh!important;min-height:0!important}
+body.winter-kiosk.book-flow-active>.kiosk-header,
+body.winter-kiosk.book-flow-active>.kiosk-shell{visibility:hidden!important}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow{
+ position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;
+ margin:0!important;padding:18px!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;overflow:hidden!important;z-index:2147483647!important;
+ background:rgba(5,18,13,.88)!important;backdrop-filter:blur(10px)!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section:not(.hidden){
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;float:none!important;flex:0 1 900px!important;
+ width:min(900px,calc(100vw - 36px))!important;max-width:900px!important;
+ height:auto!important;min-height:0!important;max-height:calc(100dvh - 36px)!important;
+ overflow:auto!important;margin:0!important;align-self:center!important;
+ box-sizing:border-box!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section.hidden{display:none!important}
+@media(max-width:620px){
+ body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow{padding:10px!important}
+ body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section:not(.hidden){
+  flex-basis:auto!important;width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
+ }
+}
