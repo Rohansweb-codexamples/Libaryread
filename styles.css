@@ -62,3 +62,89 @@ body.winter-kiosk #people-setup-modal .people-setup-panel{position:relative!impo
 .server-rank strong{font-size:11px;color:var(--green);white-space:nowrap}
 .sync-status{font-size:10px;color:#62816b}
 @media(max-width:600px){.booknest-modal-panel{padding:25px 18px}.server-add-form{grid-template-columns:1fr}.server-add-form label{grid-column:1}.server-rank{grid-template-columns:22px 1fr auto;gap:8px}.rank-bar-track{grid-column:2/4;grid-row:2}}
+
+
+/* BOOKNEST CHRISTMAS KIOSK — warm festive treatment, scoped to kiosk only */
+body.winter-kiosk{
+  --cream:#241b19;--paper:#fff8eb;--green:#174333;--green2:#245d43;--sage:#e7e4cc;
+  --burgundy:#9b2938;--ink:#34251e;--muted:#806d5b;--line:#ead8b9;--gold:#d9a943;
+  min-height:100vh;color:#fff7e8;
+  background:
+    radial-gradient(ellipse at 50% 0%,#6c2b2b 0,transparent 42%),
+    radial-gradient(ellipse at 0% 70%,#244f3a 0,transparent 38%),
+    linear-gradient(145deg,#102c24,#1b3e30 55%,#38221f);
+  background-attachment:fixed;
+}
+body.winter-kiosk:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.18;
+  background-image:radial-gradient(circle at 12% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 16%,#f4d58c 0 1px,transparent 2px),radial-gradient(circle at 70% 72%,#fff 0 1px,transparent 2px),radial-gradient(circle at 25% 83%,#f4d58c 0 1px,transparent 2px);
+  background-size:170px 170px,220px 220px,190px 190px,250px 250px;
+}
+.winter-kiosk .kiosk-header{position:relative;z-index:2;background:linear-gradient(90deg,#102b22,#173d2d 55%,#4a2027)!important;border-bottom:1px solid #bd934d;box-shadow:0 5px 25px #080e0b55}
+.winter-kiosk .brand-mark{background:linear-gradient(145deg,#e5bd68,#fff0c7);color:#7b2832;box-shadow:0 0 18px #e7bd6855}
+.winter-kiosk .winter-shell{position:relative;z-index:1;max-width:1020px;padding-top:22px;padding-bottom:22px}
+.winter-kiosk .winter-lights{max-width:850px;height:56px;margin-bottom:5px}
+.winter-kiosk .winter-lights:before{border-color:#c4a36a}
+.winter-kiosk .winter-lights:after{filter:drop-shadow(0 0 8px #f4d58c);animation:booknest-lights 1.7s ease-in-out infinite alternate}
+.winter-kiosk .kiosk-intro{margin-bottom:24px}
+.winter-kiosk .kiosk-intro .eyebrow{color:#f0cf82;text-shadow:0 1px 12px #f0cf8244}
+.winter-kiosk .kiosk-intro h1{color:#fff3d9;text-shadow:0 3px 22px #0005}
+.winter-kiosk .kiosk-intro h1 em{color:#f0c978}
+.winter-kiosk .kiosk-intro .muted{color:#e2d3b9}
+.winter-kiosk .winter-card{
+  background:linear-gradient(145deg,#fffaf0,#f7ecd9);
+  border:2px solid #d5ad61;border-radius:26px;
+  box-shadow:0 25px 75px #080f0b88,0 0 0 7px #e4bd6830,inset 0 1px #fff;
+  padding:clamp(25px,4vw,42px);
+}
+.winter-kiosk .winter-card:after{content:"✦";color:#d9b76e;opacity:.65;right:25px;top:18px}
+.winter-kiosk .step-label{color:#174333}
+.winter-kiosk .step-label span{color:#a02d3b}
+.winter-kiosk .step-hint{color:#806d5b}
+.winter-kiosk .winter-choice{background:#fffdf7;border:1px solid #e5d5b9;border-radius:15px;box-shadow:0 4px 12px #4a2c1710;transition:transform .18s,box-shadow .18s,border-color .18s}
+.winter-kiosk .winter-choice:hover{background:#fff8e9;border-color:#c99a49;transform:translateY(-2px);box-shadow:0 8px 20px #4a2c1720}
+.winter-kiosk .winter-choice .person-avatar,.winter-kiosk .chosen-avatar{background:linear-gradient(145deg,#1b573d,#102e24);border:2px solid #d9b76e;color:#fff3d9}
+.winter-kiosk .choice-arrow{color:#a02d3b}
+.winter-kiosk .chosen-person{border-color:#ead8b9}
+.winter-kiosk .chosen-person strong,.winter-kiosk .rating-book{color:#174333}
+.winter-kiosk .chosen-person small{color:#8b765f}
+.winter-kiosk .primary{background:linear-gradient(135deg,#1d563d,#103426);border-radius:999px;box-shadow:0 4px 12px #17433328}
+.winter-kiosk .primary:hover{background:linear-gradient(135deg,#286b4b,#174333)}
+.winter-kiosk .secondary{background:#f2e4c9;color:#6e2c32;border:1px solid #e2c88f;border-radius:999px}
+.winter-kiosk .search-field{border:1px solid #e1cfad;border-radius:13px;background:#fffdf8;min-height:52px}
+.winter-kiosk .search-field input{color:#34251e}
+.winter-kiosk .search-result{border:1px solid #ead8b9;border-radius:13px;background:#fffdf8}
+.winter-kiosk .search-result strong{color:#174333}
+.winter-kiosk .scanner-wrap{border-radius:16px;background:#e8eee3}
+.winter-kiosk .manual-entry{border-color:#ead8b9}
+.winter-kiosk .text-link{color:#982f3c}
+.winter-kiosk .rating-step .status-label{color:#765e48}
+.winter-kiosk .status-label select{border:1px solid #e1cfad;border-radius:10px;background:#fffdf8;color:#174333}
+.winter-kiosk .star-rating button.chosen{color:#d49b32;text-shadow:0 0 12px #e7bd6866}
+.winter-kiosk .rating-label{color:#9b6b28}
+.winter-kiosk .kiosk-success{background:#fff8eb;border:1px solid #e5c987;border-radius:20px;padding:42px 18px}
+.winter-kiosk .kiosk-success h2{color:#174333}
+.winter-kiosk .kiosk-success p{color:#806d5b}
+.winter-kiosk .success-snow{color:#c18b35}
+.winter-kiosk .kiosk-footnote{color:#e8d8b9}
+.winter-kiosk #people-setup-modal{background:rgba(7,24,18,.82)!important;backdrop-filter:blur(10px)}
+.winter-kiosk #people-setup-modal .people-setup-panel{
+  background:linear-gradient(145deg,#fffaf0,#f4e7d0)!important;
+  border:2px solid #d6ad60;border-radius:28px!important;
+  box-shadow:0 30px 100px #0009,0 0 0 8px #e2bd6930!important;
+  color:#34251e;padding:clamp(25px,5vw,42px)!important;
+}
+.winter-kiosk #people-setup-modal .eyebrow{color:#9b2938}
+.winter-kiosk #people-setup-modal h2{color:#174333}
+.winter-kiosk #people-setup-modal .muted{color:#806d5b}
+.winter-kiosk #people-setup-modal input{border:1px solid #dfc99f;border-radius:12px;background:#fffdf8}
+.winter-kiosk #people-setup-modal .setup-person{background:#f5eddd;border:1px solid #e6d5b5;border-radius:12px}
+.winter-kiosk #people-setup-modal .setup-person .person-avatar{background:#174333;border:1px solid #d6ad60}
+.winter-kiosk #people-setup-modal .setup-continue{min-height:50px;border-radius:999px}
+@media(max-height:780px) and (min-width:700px){
+  .winter-kiosk .winter-shell{padding-top:10px}
+  .winter-kiosk .winter-lights{height:38px}
+  .winter-kiosk .kiosk-intro{margin-bottom:14px}
+  .winter-kiosk .kiosk-intro h1{font-size:40px}
+  .winter-kiosk .kiosk-card{padding-top:22px;padding-bottom:22px}
+}
