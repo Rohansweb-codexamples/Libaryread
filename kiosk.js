@@ -2,6 +2,9 @@
 const KEY='booknest.familyLibrary.v1';
 const READING_API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s);
+// Move the wizard out of the page shell so viewport centring is measured from the screen, not the shell's content column.
+const flowModal=document.querySelector('#kiosk-flow-modal');
+if(flowModal)document.body.appendChild(flowModal);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function normalise(raw){
