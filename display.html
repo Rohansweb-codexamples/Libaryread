@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21105c"><title>BookNest — Reading Champions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap');
+:root{--ink:#fff;--gold:#ffe58a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 8% 10%,#ff8c54 0,transparent 29%),radial-gradient(ellipse at 92% 15%,#e94e9c 0,transparent 28%),radial-gradient(ellipse at 50% 100%,#27c4ba 0,transparent 38%),linear-gradient(135deg,#24105e,#51208a 52%,#172a6a);padding:clamp(16px,3vw,42px)}
+body:before,body:after{content:"";position:fixed;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.25}
+body:before{width:300px;height:300px;border:2px solid #fff;top:-140px;right:18%}body:after{width:420px;height:420px;border:1px solid #fff;bottom:-260px;left:-140px}
+.page{width:min(1500px,100%);margin:auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:clamp(20px,4vh,44px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.4px}.logo{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#fff3b2,#ffb34d);color:#4b236f;font:700 27px Fredoka;box-shadow:0 7px 0 #9e4b75,0 12px 25px #10072c66}.brand small{display:block;font-size:10px;letter-spacing:2.5px;opacity:.78;margin-top:3px}
+.tools{display:flex;align-items:center;gap:10px}.tools button{border:1px solid #ffffff55;background:#ffffff1c;color:white;border-radius:14px;padding:11px 15px;font-weight:800;backdrop-filter:blur(8px)}#updated{font-size:12px;opacity:.8}
+.hero{text-align:center;margin:0 auto clamp(24px,5vh,52px);max-width:1000px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#ffe99b;margin:0 0 13px}.hero h1{font:700 clamp(42px,7vw,88px)/.98 Fredoka;margin:0;text-shadow:0 7px 0 #30115c66,0 15px 35px #14092e66}.hero h1 span{color:#ffe58a}.sub{font-size:clamp(14px,2vw,19px);opacity:.88;margin:18px 0 0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);align-items:end;width:min(1000px,100%);margin:0 auto 28px}
+.champion{position:relative;text-align:center;padding:clamp(17px,3vw,30px) 12px 20px;border:1px solid #ffffff55;border-radius:28px;background:linear-gradient(150deg,#ffffff35,#ffffff0d);box-shadow:0 18px 40px #14072c55,inset 0 1px 0 #ffffff55;backdrop-filter:blur(13px);min-width:0;overflow:hidden}
+.champion:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--shine,#ffdb78)}
+.champion.first{min-height:clamp(250px,38vh,380px);background:linear-gradient(150deg,#ffdc7c55,#ffffff16);border-color:#ffe58a99}
+.champion.second{min-height:clamp(210px,31vh,320px)}.champion.third{min-height:clamp(190px,27vh,285px)}
+.medal{width:clamp(48px,7vw,76px);height:clamp(48px,7vw,76px);border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;font:700 clamp(25px,4vw,39px) Fredoka;color:#4a236b;background:linear-gradient(145deg,#fff4bd,#ffb84f);box-shadow:0 7px 0 #b66a52,0 12px 25px #170a3566}
+.second .medal{background:linear-gradient(145deg,#f6ffff,#a9d7e8);box-shadow:0 7px 0 #527da4,0 12px 25px #170a3566}.third .medal{background:linear-gradient(145deg,#ffe0c3,#d99065);box-shadow:0 7px 0 #8d4e57,0 12px 25px #170a3566}
+.rank{font-size:10px;letter-spacing:2.5px;font-weight:900;opacity:.78}.name{font:700 clamp(20px,3vw,34px) Fredoka;margin:8px 0 5px;overflow-wrap:anywhere}.count{font:700 clamp(28px,4.5vw,52px) Fredoka;color:#ffe58a}.count-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+.track{height:12px;border-radius:30px;background:#100a3d55;margin:18px 4px 0;overflow:hidden}.fill{height:100%;width:0;border-radius:30px;background:linear-gradient(90deg,#45e4ce,#ffe58a,#ff8caa);box-shadow:0 0 16px #ffe58a88;transition:width .8s ease}
+.rest{width:min(1000px,100%);margin:0 auto;background:#160b4c55;border:1px solid #ffffff35;border-radius:24px;padding:17px clamp(14px,3vw,26px);backdrop-filter:blur(12px)}
+.rest h2{font:600 17px Fredoka;margin:0 0 12px;color:#ffe58a}.row{display:grid;grid-template-columns:minmax(90px,180px) 1fr 48px;gap:13px;align-items:center;padding:9px 0}.row-name{font-weight:800;overflow-wrap:anywhere}.bar{height:13px;background:#ffffff1c;border-radius:30px;overflow:hidden}.bar span{display:block;height:100%;border-radius:30px;background:linear-gradient(90deg,#fb8e69,#f5d56c,#5de0d1);box-shadow:0 0 15px #f9ca7a66}.row-count{text-align:right;font-weight:900;color:#ffe58a}
+.empty{margin:30px auto;padding:28px;border:1px dashed #ffffff77;border-radius:24px;text-align:center;background:#ffffff12;max-width:700px;font-size:18px}
+.bottom{text-align:center;margin:24px 0 0;font-size:12px;opacity:.72}.bottom strong{color:#ffe58a}
+@media(max-width:620px){body{padding:15px}.top{align-items:flex-start}.tools{flex-direction:column;align-items:flex-end}#updated{font-size:10px}.podium{gap:7px}.champion{padding:16px 7px;border-radius:19px}.champion.first{min-height:230px}.champion.second{min-height:200px}.champion.third{min-height:180px}.name{font-size:18px}.count{font-size:27px}.rank{font-size:8px;letter-spacing:1px}.count-label{font-size:9px}.row{grid-template-columns:78px 1fr 32px;gap:8px;font-size:12px}.hero h1{font-size:clamp(39px,12vw,64px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main class="page">
+<header class="top"><div class="brand"><span class="logo">B</span><span>BOOKNEST<small>FAMILY READING CHAMPIONS</small></span></div><div class="tools"><span id="updated">Loading family books…</span><button id="refresh">Refresh</button><button id="fullscreen">Full screen</button></div></header>
+<section class="hero"><p class="eyebrow">THE BIG FAMILY BOOK-OFF</p><h1>Who has read <span>the most?</span></h1><p class="sub">Every finished story earns a place on the leaderboard.</p></section>
+<section id="podium" class="podium" aria-label="Top three readers"></section>
+<section class="rest"><h2>THE FAMILY LEADERBOARD</h2><div id="ranking"></div></section>
+<p class="bottom">Keep turning pages. <strong>Every book counts.</strong></p>
+</main>
+<script>
+(()=>{'use strict';
+const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec',KEY='booknest.familyLibrary.v1';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defaults=['Rohan','Peter','Callum','Sabrina'];
+function localData(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return{people:Array.isArray(d.people)?d.people:defaults.map(n=>({id:'family-'+n.toLowerCase(),name:n})),books:Array.isArray(d.books)?d.books:[]}}catch(e){return{people:defaults.map(n=>({id:'family-'+n.toLowerCase(),name:n})),books:[]}}}
+function countRows(data){return data.people.map(p=>({name:p.name,count:data.books.filter(b=>String(b.status||'').toLowerCase()==='finished'&&(b.personId===p.id||String(b.readerName||'').toLowerCase()===p.name.toLowerCase())).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name))}
+function draw(data){const rows=countRows(data),max=Math.max(1,...rows.map(x=>x.count));const podium=$('#podium');if(!rows.length){podium.innerHTML='<div class="empty">Your family leaderboard will appear here when readers are added.</div>';$('#ranking').innerHTML='';return}
+const order=rows.slice(0,3);const slots=[order[1],order[0],order[2]],classes=['second','first','third'],medals=['2','1','3'],labels=['2ND PLACE','CHAMPION','3RD PLACE'];
+podium.innerHTML=slots.map((p,i)=>p?'<article class="champion '+classes[i]+'"><div class="medal">'+medals[i]+'</div><div class="rank">'+labels[i]+'</div><div class="name">'+esc(p.name)+'</div><div class="count">'+p.count+'</div><div class="count-label">'+(p.count===1?'book finished':'books finished')+'</div><div class="track"><div class="fill" style="width:'+(p.count/max*100)+'%"></div></div></article>':'<article class="champion '+classes[i]+'"><div class="medal">—</div><div class="rank">AWAITING READER</div><div class="name">Your next champion</div><div class="count">0</div><div class="count-label">books finished</div></article>').join('');
+$('#ranking').innerHTML=rows.map((p,i)=>'<div class="row"><span class="row-name">'+(i+1)+'. '+esc(p.name)+'</span><div class="bar"><span style="width:'+(p.count/max*100)+'%"></span></div><strong class="row-count">'+p.count+'</strong></div>').join('')}
+function jsonp(){return new Promise((resolve,reject)=>{const cb='bndisplay'+Date.now()+Math.random().toString(36).slice(2),s=document.createElement('script'),timer=setTimeout(()=>{clean();reject(Error('timeout'))},10000);function clean(){clearTimeout(timer);delete window[cb];s.remove()}window[cb]=v=>{clean();resolve(v)};s.onerror=()=>{clean();reject(Error('network'))};s.src=API+'?action=list&callback='+cb+'&_='+Date.now();document.head.appendChild(s)})}
+function mapRows(rows,base){const people=base.people.slice();const books=rows.map((b,i)=>{const name=String(b.person??b.reader??b.member??b['Family Member']??'').trim();let p=people.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!p&&name){p={id:'family-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name};people.push(p)}return{id:String(b.id??b.ID??'server-'+i),title:String(b.title??b['Book Title']??'Untitled'),personId:p?.id||'',readerName:name,status:String(b.status??b['Reading Status']??'Finished')}});return{people,books}}
+async function refresh(){const fallback=localData();draw(fallback);$('#updated').textContent='Updating family books…';try{const result=await jsonp(),rows=result?.books||result?.data?.books||result?.records;if(!Array.isArray(rows))throw Error('invalid response');const data=mapRows(rows,fallback);draw(data);$('#updated').textContent='Live family archive · '+rows.length+' books'}catch(e){$('#updated').textContent='Showing books saved on this device'}}
+$('#refresh').onclick=refresh;$('#fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{})};window.addEventListener('storage',e=>{if(e.key===KEY)draw(localData())});refresh();setInterval(refresh,30000);
+})();
+</script></body></html>
