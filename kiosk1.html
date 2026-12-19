@@ -147,12 +147,29 @@ const KEY='booknest.familyLibrary.v1';
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);return {people,books:Array.isArray(d.books)?d.books:[],topTen:Array.isArray(d.topTen)?d.topTen:[]}}catch{return {people:[],books:[]}}}
+function load(){
+ const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];
+ for(const key of keys){
+  try{
+   const raw=localStorage.getItem(key);if(!raw)continue;
+   const d=JSON.parse(raw);if(!d||typeof d!=='object')continue;
+   const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);
+   const people=source.map((p,i)=>{
+    const name=String(typeof p==='string'?p:(p?.name||p?.displayName||p?.label||'')).trim();
+    const fallback='person-'+i+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    return {id:String(typeof p==='object'?(p?.id||p?.personId||fallback):fallback),name};
+   }).filter(p=>p.name);
+   const books=(Array.isArray(d.books)?d.books:[]).map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}));
+   if(people.length)return {people,books,topTen:Array.isArray(d.topTen)?d.topTen:[]};
+  }catch{}
+ }
+ return {people:['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name})),books:[],topTen:[]};
+}
 let data=load(),person=null,pending=null,stars=0,status='Reading',stream=null,raf=0;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(data));
 function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();}
 function readerBits(){const p=data.people.find(x=>x.id===person);if(!p)return;['method','picker'].forEach(prefix=>{$('#'+prefix+'-reader').textContent=p.name;$('#'+prefix+'-avatar').textContent=p.name[0].toUpperCase()})}
-function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('') :'<p class="lead">No family members have been set up yet. Please add names in the dashboard.</p>'}
+function renderPeople(){if(!data.people.length)data.people=['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name}));$('#people').innerHTML=data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('');}
 
 $('#see-books').onclick=()=>{if(!person){$('#search-status').textContent='Choose your name first.';return}renderMyBooks();show('books')};
 $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;readerBits();show('method')});
@@ -177,6 +194,6 @@ $('#save').onclick=()=>{if(!pending||!person)return;const p=data.people.find(x=>
 $('#another').onclick=()=>{status='Reading';document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x.dataset.status==='Reading'));$('#query').value='';$('#results').innerHTML='';$('#search-status').textContent='';show('method')};
 async function startCamera(){stopCamera();$('#camera-area').hidden=false;if(!('BarcodeDetector'in window)){ $('#camera-status').textContent='Barcode scanning is not supported in this browser. Enter the ISBN in search instead.';return}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#video');v.srcObject=stream;await v.play();$('#camera-status').textContent='Point the camera at the barcode.';const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);if(codes.length){const code=codes[0].rawValue;stopCamera();$('#query').value=code;search(code);return}}catch{}raf=requestAnimationFrame(tick)};tick()}catch{$('#camera-status').textContent='Camera permission was blocked. Type the ISBN instead.'}}
 function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#video');if(v)v.srcObject=null;const a=$('#camera-area');if(a)a.hidden=true}
-window.addEventListener('pagehide',stopCamera);renderPeople();
+window.addEventListener('pagehide',stopCamera);window.addEventListener('storage',e=>{if(e.key===KEY||e.key==='booknest.familyLibrary'){data=load();renderPeople()}});window.addEventListener('pageshow',()=>{data=load();renderPeople()});renderPeople();
 })();
 </script></body></html>
