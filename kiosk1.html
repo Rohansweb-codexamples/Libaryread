@@ -130,6 +130,13 @@ h1,h2{color:#254c3c}h1 em{color:#c66b43}
   .backline .action{padding:11px 12px;font-size:13px}
   .search-row .action{padding:12px 14px}
 }
+
+/* Keep the family choices visible independently of JavaScript and local storage. */
+#home{justify-content:center!important;align-items:flex-start!important;gap:clamp(10px,2vh,18px)!important;overflow-y:auto!important}
+#home #people.people-grid{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;width:min(100%,920px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:12px 0 0!important;min-height:190px!important}
+#home #people .person{display:flex!important;visibility:visible!important;opacity:1!important;min-height:82px!important;background:linear-gradient(145deg,#fffdf7,#f0e4d3)!important;color:#173c31!important;border:2px solid #d99a65!important;border-radius:20px!important;padding:14px 18px!important;box-shadow:0 7px 0 #e8c5a6,0 12px 22px #66523a18!important}
+#home #people .person strong{display:block!important;color:#173c31!important;font-size:clamp(18px,2vw,23px)!important}
+@media(max-width:760px){#home #people.people-grid{grid-template-columns:1fr!important;gap:10px!important}#home #people .person{min-height:64px!important}}
 </style></head>
 <body><div id="app">
 <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v15.5M8 7h8M8 11h8"/></svg></span><span>booknest<small>THE FAMILY LIBRARY</small></span></div><div class="top-note">A cosy place for every story</div></header>
@@ -147,10 +154,10 @@ const KEY='booknest.familyLibrary.v1';
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function load(){let d={};for(const key of [KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest']){try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'){d=parsed;break}}}catch{}}let people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);if(!people.length)people=['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name}));const result={people,books:Array.isArray(d.books)?d.books:[],topTen:Array.isArray(d.topTen)?d.topTen:[]};try{localStorage.setItem(KEY,JSON.stringify(result))}catch{}return result}
+function load(){let d={};for(const key of [KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest']){try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'){d=parsed;break}}}catch{}}const people=['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name}));const result={people,books:Array.isArray(d.books)?d.books:[],topTen:Array.isArray(d.topTen)?d.topTen:[]};try{localStorage.setItem(KEY,JSON.stringify(result))}catch{}return result}
 let data=load(),person=null,pending=null,stars=0,status='Reading',stream=null,raf=0;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(data));
-function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();}
+function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));}
 function readerBits(){const p=data.people.find(x=>x.id===person);if(!p)return;['method','picker'].forEach(prefix=>{$('#'+prefix+'-reader').textContent=p.name;$('#'+prefix+'-avatar').textContent=p.name[0].toUpperCase()})}
 function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('') :'<p class="lead">No family members have been set up yet. Please add names in the dashboard.</p>'}
 
@@ -177,6 +184,6 @@ $('#save').onclick=()=>{if(!pending||!person)return;const p=data.people.find(x=>
 $('#another').onclick=()=>{status='Reading';document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x.dataset.status==='Reading'));$('#query').value='';$('#results').innerHTML='';$('#search-status').textContent='';show('method')};
 async function startCamera(){stopCamera();$('#camera-area').hidden=false;if(!('BarcodeDetector'in window)){ $('#camera-status').textContent='Barcode scanning is not supported in this browser. Enter the ISBN in search instead.';return}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#video');v.srcObject=stream;await v.play();$('#camera-status').textContent='Point the camera at the barcode.';const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);if(codes.length){const code=codes[0].rawValue;stopCamera();$('#query').value=code;search(code);return}}catch{}raf=requestAnimationFrame(tick)};tick()}catch{$('#camera-status').textContent='Camera permission was blocked. Type the ISBN instead.'}}
 function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#video');if(v)v.srcObject=null;const a=$('#camera-area');if(a)a.hidden=true}
-window.addEventListener('pagehide',stopCamera);renderPeople();
+window.addEventListener('pagehide',stopCamera);
 })();
 </script></body></html>
