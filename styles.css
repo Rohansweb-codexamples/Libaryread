@@ -148,3 +148,48 @@ body.winter-kiosk:before{
   .winter-kiosk .kiosk-intro h1{font-size:40px}
   .winter-kiosk .kiosk-card{padding-top:22px;padding-bottom:22px}
 }
+
+
+/* BOOKNEST CHRISTMAS THEME — shared across the entire website */
+body:not(.winter-kiosk){
+  --cream:#f4ead8;--paper:#fff9ee;--green:#174333;--green2:#245d43;--sage:#e4e8d8;
+  --burgundy:#8f2938;--ink:#34251e;--muted:#806d5b;--line:#e8d7bb;--gold:#d7aa55;
+  background:
+    radial-gradient(ellipse at 8% 0%,#fff5df 0,transparent 32%),
+    radial-gradient(ellipse at 96% 18%,#e7d9bd 0,transparent 34%),
+    linear-gradient(145deg,#f4ead8,#e9e3d2 52%,#efe0ce);
+  background-attachment:fixed;
+}
+body:not(.winter-kiosk):before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;
+  background-image:radial-gradient(circle at 12% 22%,#fff 0 1px,transparent 2px),radial-gradient(circle at 82% 16%,#bd9455 0 1px,transparent 2px),radial-gradient(circle at 70% 72%,#fff 0 1px,transparent 2px);
+  background-size:170px 170px,220px 220px,190px 190px;
+}
+body:not(.winter-kiosk) .site-header{background:linear-gradient(90deg,#102e24,#174333 62%,#552832);border-bottom:2px solid #c69b50;box-shadow:0 5px 24px #15291d22}
+body:not(.winter-kiosk) .brand{color:#fff5df}
+body:not(.winter-kiosk) .brand small{color:#e5d4b0}
+body:not(.winter-kiosk) .brand-mark{background:linear-gradient(145deg,#e5bd68,#fff0c7);color:#7b2832;box-shadow:0 0 16px #e7bd6855}
+body:not(.winter-kiosk) .site-header nav{color:#f0e5d0}
+body:not(.winter-kiosk) .site-header nav a:hover,body:not(.winter-kiosk) .site-header nav .active{color:#f4d184}
+body:not(.winter-kiosk) .nav-cta{border-color:#d6b66f;color:#fff4d8!important;border-radius:999px}
+body:not(.winter-kiosk) .welcome{position:relative}
+body:not(.winter-kiosk) .welcome h1,body:not(.winter-kiosk) .page-heading h1{color:#174333}
+body:not(.winter-kiosk) .welcome h1 em,body:not(.winter-kiosk) .page-heading h1 em{color:#962f3d}
+body:not(.winter-kiosk) .eyebrow{color:#9b3540}
+body:not(.winter-kiosk) .button{border-radius:999px}
+body:not(.winter-kiosk) .primary{background:linear-gradient(135deg,#1d563d,#103426);box-shadow:0 4px 12px #17433324}
+body:not(.winter-kiosk) .primary:hover{background:linear-gradient(135deg,#286b4b,#174333)}
+body:not(.winter-kiosk) .secondary{background:#f1e3c8;color:#6e2c32;border:1px solid #dfc58e}
+body:not(.winter-kiosk) .feature-strip{background:linear-gradient(120deg,#e4e7d8,#efe2ca);border-top:1px solid #d7c49f;border-bottom:1px solid #d7c49f}
+body:not(.winter-kiosk) .stat-card,body:not(.winter-kiosk) .empty-state{background:#f8efdf;border:1px solid #e5d2ae;border-radius:18px;border-left:4px solid #bd9455}
+body:not(.winter-kiosk) .person-card,body:not(.winter-kiosk) .book-card,body:not(.winter-kiosk) .settings-card,body:not(.winter-kiosk) .server-leaderboard{
+  background:linear-gradient(145deg,#fffaf0,#f7ecd9);border:1px solid #e4cfaa;border-radius:18px;box-shadow:0 12px 30px #51351b12
+}
+body:not(.winter-kiosk) .book-cover{border-radius:8px 8px 3px 3px}
+body:not(.winter-kiosk) .booknest-modal{background:rgba(7,24,18,.78);backdrop-filter:blur(9px)}
+body:not(.winter-kiosk) .booknest-modal-panel{background:linear-gradient(145deg,#fffaf0,#f4e7d0);border:2px solid #d6ad60;border-radius:26px;box-shadow:0 30px 100px #0007,0 0 0 7px #e2bd6930}
+body:not(.winter-kiosk) .booknest-modal-panel h2{color:#174333}
+body:not(.winter-kiosk) .profile-book,body:not(.winter-kiosk) .server-add-form input,body:not(.winter-kiosk) .server-add-form select{background:#fffdf7;border:1px solid #e5d5b9;border-radius:10px}
+body:not(.winter-kiosk) .site-footer{color:#806d5b}
+body:not(.winter-kiosk) .site-footer a{color:#982f3c}
+@media(max-width:760px){body:not(.winter-kiosk) .site-header{background:linear-gradient(90deg,#102e24,#174333 62%,#552832)}}
