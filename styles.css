@@ -238,3 +238,50 @@ body.winter-kiosk .winter-lights span:nth-child(3n+2){background:#e45d62;box-sha
 body.winter-kiosk .winter-lights span:nth-child(3n){background:#8ed2a2;box-shadow:0 0 7px 3px #8ed2a299,0 0 19px 6px #8ed2a255;animation-delay:.7s}
 @keyframes booknest-bulb-glow{from{opacity:.65;filter:brightness(.85)}to{opacity:1;filter:brightness(1.5)}}
 @media(max-width:620px){body.winter-kiosk .kiosk-method-modal{padding:12px}body.winter-kiosk .kiosk-method-panel{max-height:calc(100dvh - 24px);padding:22px 16px;border-radius:22px}body.winter-kiosk .kiosk-method-options{grid-template-columns:1fr}body.winter-kiosk .kiosk-method-card{min-height:145px;padding:17px}}
+
+
+/* The entire add-a-book journey is one true modal, outside the clipped page card */
+body.winter-kiosk .kiosk-flow-modal{
+  position:fixed!important;inset:0!important;z-index:100000!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100vw;height:100vh;height:100dvh;min-height:100vh;
+  padding:22px;background:rgba(5,18,13,.82);
+  backdrop-filter:blur(12px);overflow-y:auto;
+}
+body.winter-kiosk .kiosk-flow-modal.hidden{display:none!important}
+body.winter-kiosk .kiosk-flow-modal>section{
+  width:min(780px,100%);max-height:calc(100dvh - 44px);overflow:auto;
+  margin:auto;padding:clamp(24px,4vw,42px);
+  border:2px solid #d8b15e;border-radius:28px;
+  background:linear-gradient(145deg,#fffaf0,#f3e4ca);
+  box-shadow:0 30px 100px #000b,0 0 0 8px #e4bd6840;
+}
+body.winter-kiosk .kiosk-flow-modal #book-step,
+body.winter-kiosk .kiosk-flow-modal #rating-step{color:#34251e}
+body.winter-kiosk .kiosk-flow-modal #book-step .chosen-person{margin-bottom:20px}
+body.winter-kiosk .kiosk-flow-modal #book-step .search-field{margin-top:12px}
+body.winter-kiosk .kiosk-flow-modal #rating-step{text-align:center}
+body.winter-kiosk .kiosk-flow-modal #rating-step .status-choice-wrap{margin:20px auto}
+body.winter-kiosk .kiosk-flow-modal #kiosk-success{width:min(620px,100%)}
+body.winter-kiosk .kiosk-flow-modal #book-method-step{width:min(780px,100%)}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-panel{
+  width:100%;max-height:none;overflow:visible;margin:0;padding:0;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-heading{text-align:center;margin-bottom:24px}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-heading h2{font:500 clamp(27px,4vw,38px)/1.12 'Playfair Display',serif;color:#174333;margin:0 0 10px}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-heading p:last-child{color:#806d5b}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-options{margin-top:18px}
+body.winter-kiosk .kiosk-flow-modal .kiosk-method-card{min-height:190px}
+body.winter-kiosk .kiosk-flow-modal .step-label{color:#174333}
+body.winter-kiosk .kiosk-flow-modal .rating-actions{margin-top:24px}
+body.winter-kiosk .kiosk-flow-modal .status-choice-wrap{display:grid;gap:10px;justify-items:center}
+body.winter-kiosk .kiosk-flow-modal .reading-status-choices{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+body.winter-kiosk .kiosk-flow-modal .status-choice{border:1px solid #d9bd82;background:#fffdf7;color:#174333;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
+body.winter-kiosk .kiosk-flow-modal .status-choice.selected{background:#174333;color:#fff8e9;border-color:#d7aa55}
+@media(max-width:620px){
+ body.winter-kiosk .kiosk-flow-modal{padding:10px}
+ body.winter-kiosk .kiosk-flow-modal>section{max-height:calc(100dvh - 20px);padding:22px 16px;border-radius:20px}
+ body.winter-kiosk .kiosk-flow-modal .kiosk-method-options{grid-template-columns:1fr}
+ body.winter-kiosk .kiosk-flow-modal .kiosk-method-card{min-height:130px}
+}
