@@ -22,15 +22,70 @@
 [hidden]{display:none!important}
 @media(max-width:760px){#app{grid-template-columns:78px minmax(0,1fr)}.topbar{padding:22px 10px;border-right-width:3px;align-items:center}.brand{border:0;padding:0;flex-direction:column;gap:7px;font-size:0}.brand small{display:none}.brand-mark{width:48px;height:48px}.top-note,.rail-title,.rail-step span,.rail-foot{display:none}.rail-steps{margin-top:50px}.rail-step b{width:38px;height:38px}.screen{padding:24px 18px}.people-grid{grid-template-columns:1fr}.person{min-height:72px}.panel-head{align-items:flex-start;flex-direction:column}.method-grid{gap:10px}.method{padding:18px}.method strong{font-size:23px}.method p{font-size:12px}.manual-grid{grid-template-columns:1fr}.search-row{gap:7px}.search-row input{padding:12px}.search-row .action{padding:12px}}
 @media(max-height:620px){.screen{padding:16px 24px}.topbar{padding-top:18px;padding-bottom:18px}.rail-title{margin-top:28px}.method-grid{gap:10px}.method{padding:16px}.method-icon{width:42px;height:42px}.method strong{font-size:22px}.person{min-height:68px}.avatar{width:40px;height:40px}}
+
+/* Cozy Christmas clay-bookshop redesign */
+:root{--forest:#244b3d;--forest2:#35634e;--orange:#c76d42;--orange2:#e6a06c;--paper:#fff8ec;--paper2:#f2e6d4;--ink:#3d4037;--muted:#877c6d;--gold:#e0bd70}
+body{background:#e8e0d1;background-image:radial-gradient(ellipse at 12% 8%,#fff9ed 0,transparent 32%),radial-gradient(ellipse at 90% 88%,#d5e2d3 0,transparent 34%)}
+#app{background:linear-gradient(135deg,#fff9ef,#f1e5d4)}
+.topbar{background:linear-gradient(160deg,#285542,#183c30);border-right:0;box-shadow:8px 0 24px #173c3120;position:relative;overflow:hidden}
+.topbar:after{content:"";position:absolute;inset:auto -30px -35px -30px;height:150px;background:radial-gradient(ellipse,#e3bd7730,transparent 68%);pointer-events:none}
+.brand-mark{border-radius:17px;background:linear-gradient(145deg,#e6c77e,#bd8950);color:#294c3d;border:0;box-shadow:inset 3px 3px 6px #fff8, inset -4px -5px 7px #76512b55,0 7px 0 #102d24}
+.screen{padding:clamp(22px,4vw,58px);position:relative}
+.screen:before{content:"";position:absolute;top:12px;left:8%;right:8%;height:13px;background:radial-gradient(circle at 7% 50%,#e6b45f 0 4px,transparent 5px),radial-gradient(circle at 21% 50%,#c96d55 0 4px,transparent 5px),radial-gradient(circle at 35% 50%,#e6b45f 0 4px,transparent 5px),radial-gradient(circle at 50% 50%,#8eaf86 0 4px,transparent 5px),radial-gradient(circle at 65% 50%,#e6b45f 0 4px,transparent 5px),radial-gradient(circle at 79% 50%,#c96d55 0 4px,transparent 5px),radial-gradient(circle at 93% 50%,#e6b45f 0 4px,transparent 5px);filter:drop-shadow(0 0 5px #e9bd68);pointer-events:none}
+.eyebrow{color:#a75c3b;letter-spacing:2.5px}
+h1,h2{color:#254c3c}h1 em{color:#c66b43}
+.home{justify-content:center;gap:15px}
+.home .lead{color:#7d7467}
+.people-grid{gap:16px;margin-top:10px}
+.person{border:0;border-radius:25px;min-height:98px;padding:17px 20px;background:linear-gradient(145deg,#fffdf7,#f0e4d3);box-shadow:9px 10px 20px #66523a20,-5px -5px 12px #fff9,inset 1px 1px 0 #fff;transition:transform .2s,box-shadow .2s}
+.person:hover{transform:translateY(-4px);box-shadow:10px 15px 24px #66523a2b,-5px -5px 12px #fff9}
+.person .avatar{border-radius:18px;background:linear-gradient(145deg,#47765b,#204b39);box-shadow:inset 3px 3px 6px #ffffff45,inset -4px -5px 7px #102e2455,0 5px 0 #173c30;color:#ffe7ae}
+.person strong{font-size:22px}
+.see-books-link{align-self:flex-start;border:0;background:transparent;color:#a95d3d;font-weight:800;font-size:15px;padding:12px 2px;text-decoration:underline;text-underline-offset:5px}
+.see-books-link span{font-size:20px;margin-left:8px}
+.action{border-radius:17px;padding:14px 22px;background:linear-gradient(145deg,#376a50,#1d4937);box-shadow:0 6px 0 #143627,0 10px 18px #183e3028,inset 1px 1px 0 #ffffff55;color:#fff8e9;transition:transform .15s,box-shadow .15s}
+.action:active{transform:translateY(4px);box-shadow:0 2px 0 #143627}
+.action.orange{background:linear-gradient(145deg,#e18b58,#b95b36);box-shadow:0 6px 0 #91452b,0 10px 18px #a34d2b25}
+.action.outline,.action.light{background:linear-gradient(145deg,#fffdf8,#eee2d0);color:#345541;border:1px solid #e5d5be;box-shadow:0 5px 0 #d5c3aa,0 8px 14px #66523a18}
+.panel{gap:18px}
+.panel-head{border:0;padding-bottom:13px}
+.panel-head h2{font-size:clamp(34px,4vw,52px)}
+.method-grid{gap:20px}
+.method{border-radius:28px;padding:clamp(22px,3vw,42px);box-shadow:0 9px 0 #153b2c,0 18px 30px #173c3128,inset 2px 2px 0 #ffffff42;background:linear-gradient(145deg,#3c7454,#204b38)}
+.method:nth-child(2){background:linear-gradient(145deg,#e28c5c,#b75a36);box-shadow:0 9px 0 #8e432a,0 18px 30px #9b4c3028,inset 2px 2px 0 #ffffff55}
+.method-icon{border:0;border-radius:20px;background:linear-gradient(145deg,#f4d99b,#c89a56);color:#3b563e;box-shadow:inset 2px 2px 5px #fff9,inset -4px -5px 6px #79552c44,0 6px 0 #173a2c}
+.search-row input,.manual-grid input,.field-label select{border:1px solid #e2d4c0;border-radius:16px;background:#fffdf8;box-shadow:inset 3px 3px 7px #66523a10,0 3px 0 #e4d6c1;padding:15px}
+.result{border:0;border-radius:18px;background:linear-gradient(145deg,#fffdf8,#f0e6d8);box-shadow:5px 6px 12px #66523a18,-3px -3px 8px #fff; padding:13px 15px}
+.result .action{border-radius:13px;padding:10px 15px}
+.manual{border:0;background:#f5eadb;border-radius:16px;padding:14px 17px}
+.stars button{filter:drop-shadow(1px 3px 2px #775c2830)}
+.status-buttons button{border-radius:16px;box-shadow:0 4px 0 #dfd1bc}
+.status-buttons button.selected{background:linear-gradient(145deg,#3c7454,#204b38);border:0;box-shadow:0 4px 0 #173b2c}
+.success{gap:20px}
+.success h2{font-size:clamp(38px,5vw,64px)}
+.my-books{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:13px;padding:4px 6px 10px}
+.my-book{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;position:relative;padding:12px;border-radius:21px;background:linear-gradient(145deg,#fffdf8,#f0e5d5);box-shadow:6px 7px 15px #66523a1c,-3px -3px 8px #fff}
+.mini-cover{height:102px;border-radius:10px;background:linear-gradient(145deg,#47765b,#1f4938);color:#fff1d4;display:flex;flex-direction:column;justify-content:space-between;padding:9px 7px;box-shadow:inset 3px 2px 5px #ffffff45,inset -5px -5px 8px #102e2455,4px 5px 8px #493a2a35;border-left:5px solid #d0a765;overflow:hidden}
+.my-book:nth-child(4n+2) .mini-cover{background:linear-gradient(145deg,#d78b5d,#a84f36)}
+.my-book:nth-child(4n+3) .mini-cover{background:linear-gradient(145deg,#d9bd79,#a77b3f);color:#3d4935}
+.mini-cover span{font-size:7px;letter-spacing:1px}.mini-cover strong{font:600 12px/1.1 'Playfair Display';overflow:hidden}.mini-cover small{font-size:7px;overflow:hidden}
+.my-book-info{min-width:0;display:flex;flex-direction:column;gap:5px}.my-book-info>strong{font:600 16px 'Playfair Display';color:#294c3c;overflow-wrap:anywhere}.my-book-info small{color:#887b6b;font-size:11px}.book-rating{color:#b17c35;font-size:10px}
+.favourite{grid-column:1/-1;border:1px solid #e4d4bd;border-radius:13px;background:#f7eddf;color:#9b583d;padding:9px;font-size:11px;font-weight:800;box-shadow:0 3px 0 #e0cfb7}
+.favourite.chosen{background:#e7eee2;color:#315a42;border-color:#c7d8c4}
+.top-count{font-size:12px;color:#947047;font-weight:800}
+.books-empty{grid-column:1/-1;text-align:center;margin:auto;padding:30px;color:#6e776b}.books-empty h3{font:600 28px 'Playfair Display';color:#294c3c;margin:12px}.empty-cup{font-size:38px;color:#c18c48}
+@media(max-width:760px){.screen:before{left:5%;right:5%}.my-books{grid-template-columns:1fr}.my-book{grid-template-columns:72px minmax(0,1fr)}.people-grid{grid-template-columns:1fr}.person{border-radius:22px}}
+@media(max-height:650px){.screen{padding-top:24px;padding-bottom:16px}.screen:before{top:6px}.home h1{font-size:clamp(36px,4vw,56px)}.person{min-height:75px}.my-book{padding:8px}.mini-cover{height:80px}}
 </style></head>
 <body><div id="app">
 <header class="topbar"><div class="brand"><span class="brand-mark">B</span><span>booknest<small>THE FAMILY LIBRARY</small></span></div><div class="top-note">A cosy place for every story</div></header>
-<section id="home" class="screen home active"><p class="eyebrow">WELCOME TO THE WINTER BOOK NOOK</p><h1>Whose bookshelf<br><em>are we adding to?</em></h1><p class="lead">Choose your name to get started.</p><div id="people" class="people-grid"></div><button id="manage-family" class="action outline">Manage family names</button></section>
+<section id="home" class="screen home active"><p class="eyebrow">WELCOME TO THE WINTER BOOK NOOK</p><h1>Whose bookshelf<br><em>are we adding to?</em></h1><p class="lead">Choose your name to get started.</p><div id="people" class="people-grid"></div><button id="see-books" class="see-books-link">See my books <span>→</span></button></section>
+<section id="books" class="screen"><div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR LITTLE LIBRARY</p><h2>My books</h2><p class="lead">Choose up to ten favourites for your very own best-books shelf.</p></div><div class="reader"><span class="avatar" id="books-avatar">R</span><strong id="books-reader"></strong></div></div><div id="my-books" class="my-books"></div><div class="backline"><span id="top-count" class="top-count">0 of 10 favourites chosen</span><button class="action" data-go="home">← Back to names</button></div></div></section>
 <section id="method" class="screen"><div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR BOOKSHELF</p><h2>How would you like to add a book?</h2></div><div class="reader"><span class="avatar" id="method-avatar">R</span><strong id="method-reader"></strong></div></div><div class="method-grid"><button id="enter-book" class="method"><span class="method-icon">Aa</span><strong>Enter a book</strong><p>Search by title, author or ISBN, then choose your book.</p><span>SEARCH THE CATALOGUE →</span></button><button id="scan-book" class="method"><span class="method-icon">▥</span><strong>Scan a barcode</strong><p>Use your camera to read the barcode on the back of your book.</p><span>OPEN THE CAMERA →</span></button></div><div class="backline"><button class="action outline" data-go="home">← Change reader</button></div></div></section>
 <section id="picker" class="screen"><div class="panel"><div class="panel-head"><div><p class="eyebrow">FIND YOUR STORY</p><h2>Choose your book</h2></div><div class="reader"><span class="avatar" id="picker-avatar">R</span><strong id="picker-reader"></strong></div></div><div class="search-row"><input id="query" type="search" placeholder="Search title, author or ISBN" autocomplete="off"><button id="search" class="action">Search</button></div><p id="search-status" class="search-status" aria-live="polite"></p><div id="results" class="results" aria-live="polite"></div><div id="camera-area" hidden><video id="video" class="camera" playsinline></video><p id="camera-status" class="search-status">Point the camera at the barcode.</p><button id="stop-camera" class="action outline">Stop camera</button></div><details class="manual"><summary>Can't find your book? Enter it manually</summary><form id="manual-form"><div class="manual-grid"><input name="title" required placeholder="Book title"><input name="author" placeholder="Author"><input name="isbn" placeholder="ISBN / barcode"></div><button class="action" type="submit">Continue to rating</button></form></details><div class="backline"><button class="action outline" data-go="method">← Back</button><button id="picker-scan" class="action outline">Scan barcode</button></div></div></section>
 <section id="rating" class="screen"><div class="panel rating-panel"><p class="eyebrow">ONE LAST THING</p><h2>How much did you enjoy it?</h2><div id="rating-title" class="book-title"></div><p class="lead" style="color:#827b6e">Tap the stars to rate your book.</p><div id="stars" class="stars"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></div><p id="rating-label" class="rating-label">Choose your stars</p><label class="field-label">Book type<select id="category"><option>Reading Scheme</option><option>Free Reader</option></select></label><div><p style="font-weight:700;color:#6d624f">Have you read it?</p><div class="status-buttons"><button class="selected" data-status="Reading">I've read some</button><button data-status="Finished">I've finished it</button></div></div><div class="rating-actions"><button id="save" class="action">Add to my bookshelf</button><button class="action outline" data-go="picker">Back to book</button></div></div></section>
 <section id="success" class="screen success"><p class="eyebrow">ADDED TO YOUR BOOKSHELF</p><h2>A new story has found its home.</h2><p id="success-text"></p><div class="rating-actions"><button id="another" class="action gold">Add another book</button><button class="action outline" data-go="home">Finish</button></div></section>
-<section id="family" class="screen"><div class="setup"><p class="eyebrow">BOOKNEST FAMILY</p><h2>Manage family names</h2><p>Add the people who use this kiosk. Names are saved on this device.</p><form id="family-form"><input id="family-name" class="setup-input" maxlength="32" required placeholder="Family member name"><button class="action" style="width:100%;margin-top:9px">Add name</button></form><div id="family-list" class="setup-list"></div><div class="backline"><button class="action outline" data-go="home">Done</button></div></div></section>
+
 </div>
 <script>
 (()=>{'use strict';
@@ -38,13 +93,14 @@ const KEY='booknest.familyLibrary.v1';
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);return {people,books:Array.isArray(d.books)?d.books:[]}}catch{return {people:[],books:[]}}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);return {people,books:Array.isArray(d.books)?d.books:[],topTen:Array.isArray(d.topTen)?d.topTen:[]}}catch{return {people:[],books:[]}}}
 let data=load(),person=null,pending=null,stars=0,status='Reading',stream=null,raf=0;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(data));
 function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();}
 function readerBits(){const p=data.people.find(x=>x.id===person);if(!p)return;['method','picker'].forEach(prefix=>{$('#'+prefix+'-reader').textContent=p.name;$('#'+prefix+'-avatar').textContent=p.name[0].toUpperCase()})}
-function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join(''):'<p class="lead">Add your family names to get started.</p>'}
+function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('') :'<p class="lead">No family members have been set up yet. Please add names in the dashboard.</p>'}
 
+$('#see-books').onclick=()=>{if(!person){$('#search-status').textContent='Choose your name first.';return}renderMyBooks();show('books')};
 $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;readerBits();show('method')});
 
 
@@ -58,6 +114,8 @@ async function search(q){if(!q){$('#search-status').textContent='Enter a title, 
 $('#results').addEventListener('click',e=>{const b=e.target.closest('[data-result]');if(!b)return;const d=$('#results')._docs[Number(b.dataset.result)];rate({title:d.title||'Untitled',author:(d.author_name||[]).join(', '),isbn:(d.isbn||[])[0]||''})});
 $('#manual-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget);rate({title:f.get('title').trim(),author:f.get('author').trim(),isbn:f.get('isbn').trim()})};
 function rate(book){pending=book;stars=0;$('#rating-title').textContent=book.title;drawStars();show('rating')}
+function renderMyBooks(){const p=data.people.find(x=>x.id===person);$('#books-reader').textContent=p?p.name:'';$('#books-avatar').textContent=p?p.name[0].toUpperCase():'B';const mine=data.books.filter(b=>String(b.personId||b.person_id)===String(person));const picks=data.topTen.filter(x=>mine.some(b=>b.id===x));data.topTen=picks;$('#top-count').textContent=picks.length+' of 10 favourites chosen';$('#my-books').innerHTML=mine.length?mine.map(b=>'<article class="my-book"><div class="mini-cover"><span>BOOKNEST</span><strong>'+esc(b.title)+'</strong><small>'+esc(b.author||'A lovely story')+'</small></div><div class="my-book-info"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author||'Author unknown')+'</small><span class="book-rating">'+(b.rating?'★'.repeat(Math.min(5,Number(b.rating))):'Not rated')+' · '+esc(b.status||'Reading')+'</span></div><button class="favourite '+(picks.includes(b.id)?'chosen':'')+'" data-favourite="'+esc(b.id)+'">'+(picks.includes(b.id)?'★ In my top ten':'☆ Add to top ten')+'</button></article>').join(''):'<div class="books-empty"><span class="empty-cup">✦</span><h3>Your shelf is waiting</h3><p>Add your first book and it will appear here.</p><button class="action" id="empty-add">Add a book</button></div>';const add=$('#empty-add');if(add)add.onclick=()=>show('method')}
+$('#my-books').addEventListener('click',e=>{const b=e.target.closest('[data-favourite]');if(!b)return;const bid=b.dataset.favourite;const i=data.topTen.indexOf(bid);if(i>=0)data.topTen.splice(i,1);else if(data.topTen.length<10)data.topTen.push(bid);else{$('#top-count').textContent='Your top ten is full — remove one first.';return}saveLocal();renderMyBooks()});
 function drawStars(){document.querySelectorAll('[data-star]').forEach(b=>b.classList.toggle('on',Number(b.dataset.star)<=stars));$('#rating-label').textContent=stars?['',"Didn't enjoy it",'It was okay','Good read','Really good','Loved it!'][stars]:'Choose your stars'}
 $('#stars').onclick=e=>{const b=e.target.closest('[data-star]');if(!b)return;stars=Number(b.dataset.star);drawStars()};
 document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{status=b.dataset.status;document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x===b))});
@@ -65,6 +123,6 @@ $('#save').onclick=()=>{if(!pending||!person)return;const p=data.people.find(x=>
 $('#another').onclick=()=>{status='Reading';document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x.dataset.status==='Reading'));$('#query').value='';$('#results').innerHTML='';$('#search-status').textContent='';show('method')};
 async function startCamera(){stopCamera();$('#camera-area').hidden=false;if(!('BarcodeDetector'in window)){ $('#camera-status').textContent='Barcode scanning is not supported in this browser. Enter the ISBN in search instead.';return}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#video');v.srcObject=stream;await v.play();$('#camera-status').textContent='Point the camera at the barcode.';const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);if(codes.length){const code=codes[0].rawValue;stopCamera();$('#query').value=code;search(code);return}}catch{}raf=requestAnimationFrame(tick)};tick()}catch{$('#camera-status').textContent='Camera permission was blocked. Type the ISBN instead.'}}
 function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#video');if(v)v.srcObject=null;const a=$('#camera-area');if(a)a.hidden=true}
-window.addEventListener('pagehide',stopCamera);renderPeople();if(!data.people.length)show('family');
+window.addEventListener('pagehide',stopCamera);renderPeople();
 })();
 </script></body></html>
