@@ -34,6 +34,7 @@ function load(){
  return normalise({people:[],books:[]});
 }
 let data=load(),person='',pending=null,rating=0,readingStatus='Reading',stream=null,frame=null;
+if(!data.people.length){data.people=['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name}));save();}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const msg=t=>{const el=$('#search-message');if(el)el.textContent=t};
 function renderSetupPeople(){
@@ -63,7 +64,7 @@ function renderPeople(){
  root.innerHTML=data.people.length?data.people.map(p=>'<button type="button" class="person-choice winter-choice" data-person="'+esc(p.id)+'"><span class="person-avatar">'+esc(p.name.charAt(0).toUpperCase())+'</span><span>'+esc(p.name)+'</span><span class="choice-arrow">→</span></button>').join(''):'<p class="muted">No family names yet. Add people in <a class="text-link" href="admin.html">Family settings</a> on this same website and browser.</p>';
 }
 renderPeople();
-initPeopleSetup();
+const setupModal=$('#people-setup-modal');if(setupModal)setupModal.classList.add('hidden');
 $('#kiosk-people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;const p=data.people.find(x=>x.id===person);if(!p)return;$('#chosen-name').textContent=p.name;$('#chosen-avatar').textContent=p.name.charAt(0).toUpperCase();$('#method-name').textContent=p.name;$('#method-avatar').textContent=p.name.charAt(0).toUpperCase();$('#name-step').classList.add('hidden');$('#kiosk-flow-modal').classList.remove('hidden');$('#kiosk-flow-modal').classList.add('inline-flow');$('#book-method-step').classList.remove('hidden');document.body.classList.add('book-flow-active');document.body.classList.remove('method-popup-open')});
 $('#change-person').onclick=()=>{$('#book-step').classList.add('hidden');$('#book-method-step').classList.add('hidden');$('#rating-step').classList.add('hidden');$('#kiosk-success').classList.add('hidden');$('#kiosk-flow-modal').classList.add('hidden');$('#kiosk-flow-modal').classList.remove('inline-flow');document.body.classList.remove('book-flow-active');$('#name-step').classList.remove('hidden');person=''};
 $('#method-change-person').onclick=$('#change-person').onclick;
