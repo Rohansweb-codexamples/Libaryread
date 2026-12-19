@@ -133,7 +133,7 @@ h1,h2{color:#254c3c}h1 em{color:#c66b43}
 </style></head>
 <body><div id="app">
 <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v15.5M8 7h8M8 11h8"/></svg></span><span>booknest<small>THE FAMILY LIBRARY</small></span></div><div class="top-note">A cosy place for every story</div></header>
-<section id="home" class="screen home active"><p class="eyebrow">WELCOME TO THE WINTER BOOK NOOK</p><h1>Whose bookshelf<br><em>are we adding to?</em></h1><p class="lead">Choose your name to get started.</p><div id="people" class="people-grid"><button class="person" data-person="family-rohan"><span class="avatar">R</span><strong>Rohan</strong></button><button class="person" data-person="family-peter"><span class="avatar">P</span><strong>Peter</strong></button><button class="person" data-person="family-callum"><span class="avatar">C</span><strong>Callum</strong></button><button class="person" data-person="family-sabrina"><span class="avatar">S</span><strong>Sabrina</strong></button></div></section>
+<section id="home" class="screen home active"><p class="eyebrow">WELCOME TO THE WINTER BOOK NOOK</p><h1>Whose bookshelf<br><em>are we adding to?</em></h1><p class="lead">Choose your name to get started.</p><div id="people" class="people-grid"></div></section>
 <section id="books" class="screen"><div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR LITTLE LIBRARY</p><h2>My books</h2><p class="lead">Choose up to ten favourites for your very own best-books shelf.</p></div><div class="reader"><span class="avatar" id="books-avatar">R</span><strong id="books-reader"></strong></div></div><div id="my-books" class="my-books"></div><div class="backline"><span id="top-count" class="top-count">0 of 10 favourites chosen</span><button class="action" data-go="home"><span class="btn-icon" aria-hidden="true">‹</span> Back to names</button></div></div></section>
 <section id="method" class="screen"><button id="see-books" class="see-books-link">My bookshelf <span>→</span></button><div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR BOOKSHELF</p><h2>How would you like to add a book?</h2></div><div class="reader"><span class="avatar" id="method-avatar">R</span><strong id="method-reader"></strong></div></div><div class="method-grid"><button id="enter-book" class="method"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19 9 5h2l5 14M6 14h8M15 19l3.2-9h1.3l3.2 9M16.2 16h5"/></svg></span><strong>Enter a book</strong><p>Search by title, author or ISBN, then choose your book.</p><span>SEARCH THE CATALOGUE <b aria-hidden="true">›</b></span></button><button id="scan-book" class="method"><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14M3 5h18M3 19h18"/></svg></span><strong>Scan a barcode</strong><p>Use your camera to read the barcode on the back of your book.</p><span>OPEN THE CAMERA <b aria-hidden="true">›</b></span></button></div><div class="backline"><button class="action outline" data-go="home"><span class="btn-icon" aria-hidden="true">‹</span> Change reader</button></div></div></section>
 <section id="picker" class="screen"><div class="panel"><div class="panel-head"><div><p class="eyebrow">FIND YOUR STORY</p><h2>Choose your book</h2></div><div class="reader"><span class="avatar" id="picker-avatar">R</span><strong id="picker-reader"></strong></div></div><div class="search-row"><input id="query" type="search" placeholder="Search title, author or ISBN" autocomplete="off"><button id="search" class="action">Search</button></div><p id="search-status" class="search-status" aria-live="polite"></p><div id="results" class="results" aria-live="polite"></div><div id="camera-area" hidden><video id="video" class="camera" playsinline></video><p id="camera-status" class="search-status">Point the camera at the barcode.</p><button id="stop-camera" class="action outline">Stop camera</button></div><div class="backline"><button class="action outline" data-go="method"><span class="btn-icon" aria-hidden="true">‹</span> Back</button><button id="picker-scan" class="action outline">Scan barcode</button></div></div></section>
@@ -147,29 +147,12 @@ const KEY='booknest.familyLibrary.v1';
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function load(){
- const keys=[KEY,'booknest.familyLibrary','booknestData','familyLibrary','booknest'];
- for(const key of keys){
-  try{
-   const raw=localStorage.getItem(key);if(!raw)continue;
-   const d=JSON.parse(raw);if(!d||typeof d!=='object')continue;
-   const source=Array.isArray(d.people)?d.people:(Array.isArray(d.members)?d.members:[]);
-   const people=source.map((p,i)=>{
-    const name=String(typeof p==='string'?p:(p?.name||p?.displayName||p?.label||'')).trim();
-    const fallback='person-'+i+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-    return {id:String(typeof p==='object'?(p?.id||p?.personId||fallback):fallback),name};
-   }).filter(p=>p.name);
-   const books=(Array.isArray(d.books)?d.books:[]).map(b=>({...b,personId:String(b?.personId||b?.person_id||'')}));
-   if(people.length)return {people,books,topTen:Array.isArray(d.topTen)?d.topTen:[]};
-  }catch{}
- }
- return {people:['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name})),books:[],topTen:[]};
-}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);return {people,books:Array.isArray(d.books)?d.books:[],topTen:Array.isArray(d.topTen)?d.topTen:[]}}catch{return {people:[],books:[]}}}
 let data=load(),person=null,pending=null,stars=0,status='Reading',stream=null,raf=0;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(data));
 function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();}
 function readerBits(){const p=data.people.find(x=>x.id===person);if(!p)return;['method','picker'].forEach(prefix=>{$('#'+prefix+'-reader').textContent=p.name;$('#'+prefix+'-avatar').textContent=p.name[0].toUpperCase()})}
-function renderPeople(){const root=$('#people');if(!root)return;if(!Array.isArray(data.people)||!data.people.length)data.people=['Rohan','Peter','Callum','Sabrina'].map(name=>({id:'family-'+name.toLowerCase(),name}));root.innerHTML=data.people.map(p=>'<button type="button" class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('');}
+function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join('') :'<p class="lead">No family members have been set up yet. Please add names in the dashboard.</p>'}
 
 $('#see-books').onclick=()=>{if(!person){$('#search-status').textContent='Choose your name first.';return}renderMyBooks();show('books')};
 $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;readerBits();show('method')});
@@ -194,6 +177,6 @@ $('#save').onclick=()=>{if(!pending||!person)return;const p=data.people.find(x=>
 $('#another').onclick=()=>{status='Reading';document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('selected',x.dataset.status==='Reading'));$('#query').value='';$('#results').innerHTML='';$('#search-status').textContent='';show('method')};
 async function startCamera(){stopCamera();$('#camera-area').hidden=false;if(!('BarcodeDetector'in window)){ $('#camera-status').textContent='Barcode scanning is not supported in this browser. Enter the ISBN in search instead.';return}try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$('#video');v.srcObject=stream;await v.play();$('#camera-status').textContent='Point the camera at the barcode.';const tick=async()=>{if(!stream)return;try{const codes=await detector.detect(v);if(codes.length){const code=codes[0].rawValue;stopCamera();$('#query').value=code;search(code);return}}catch{}raf=requestAnimationFrame(tick)};tick()}catch{$('#camera-status').textContent='Camera permission was blocked. Type the ISBN instead.'}}
 function stopCamera(){if(raf)cancelAnimationFrame(raf);raf=0;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;const v=$('#video');if(v)v.srcObject=null;const a=$('#camera-area');if(a)a.hidden=true}
-window.addEventListener('pagehide',stopCamera);window.addEventListener('storage',e=>{if(e.key===KEY||e.key==='booknest.familyLibrary'){data=load();renderPeople()}});window.addEventListener('pageshow',()=>{data=load();renderPeople()});renderPeople();
+window.addEventListener('pagehide',stopCamera);renderPeople();
 })();
 </script></body></html>
