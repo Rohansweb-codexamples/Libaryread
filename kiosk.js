@@ -62,7 +62,7 @@ function renderPeople(){
 renderPeople();
 initPeopleSetup();
 $('#kiosk-people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;const p=data.people.find(x=>x.id===person);if(!p)return;$('#chosen-name').textContent=p.name;$('#chosen-avatar').textContent=p.name.charAt(0).toUpperCase();$('#method-name').textContent=p.name;$('#method-avatar').textContent=p.name.charAt(0).toUpperCase();$('#name-step').classList.add('hidden');$('#kiosk-flow-modal').classList.remove('hidden');$('#book-method-step').classList.remove('hidden');document.body.classList.add('method-popup-open')});
-$('#change-person').onclick=()=>{$('#book-step').classList.add('hidden');$('#book-method-step').classList.add('hidden');$('#rating-step').classList.add('hidden');$('#name-step').classList.remove('hidden');person=''};
+$('#change-person').onclick=()=>{$('#book-step').classList.add('hidden');$('#book-method-step').classList.add('hidden');$('#rating-step').classList.add('hidden');$('#kiosk-success').classList.add('hidden');$('#kiosk-flow-modal').classList.add('hidden');$('#name-step').classList.remove('hidden');person=''};
 $('#method-change-person').onclick=$('#change-person').onclick;
 $('#choose-enter-book').onclick=()=>{$('#book-method-step').classList.add('hidden');document.body.classList.remove('method-popup-open');$('#book-step').classList.remove('hidden');$('#book-query').focus()};
 $('#choose-scan-book').onclick=()=>{$('#book-method-step').classList.add('hidden');document.body.classList.remove('method-popup-open');$('#book-step').classList.remove('hidden');scan()};
