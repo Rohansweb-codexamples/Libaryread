@@ -531,3 +531,66 @@ body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-method-st
     min-height:120px!important;padding:14px!important;
   }
 }
+
+
+/* Full-page kiosk flow: each wizard step fills the viewport, rather than
+   appearing as a floating card. Scrolling remains limited to book search. */
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow{
+  position:fixed!important;inset:0!important;left:0!important;top:0!important;
+  width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;
+  display:block!important;overflow:hidden!important;box-sizing:border-box!important;
+  background:linear-gradient(135deg,#103b30 0%,#174c3c 52%,#38252b 100%)!important;
+  backdrop-filter:none!important;transform:none!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section:not(.hidden){
+  display:block!important;position:absolute!important;inset:0!important;
+  left:0!important;top:0!important;right:0!important;bottom:0!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:clamp(22px,4vw,56px)!important;
+  box-sizing:border-box!important;transform:none!important;
+  overflow:hidden!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#fff8e9!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section.hidden{
+  display:none!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-step:not(.hidden){
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-method-step:not(.hidden) .kiosk-method-panel{
+  width:min(1100px,100%)!important;margin:4vh auto 0!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-method-step:not(.hidden) .kiosk-method-options{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-step:not(.hidden)>*,
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#rating-step:not(.hidden)>*,
+body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#kiosk-success:not(.hidden)>*{
+  max-width:1100px;margin-left:auto;margin-right:auto;
+}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .chosen-person,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .step-label,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .kiosk-back-method,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .search-field,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .search-message,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .search-results,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal .manual-entry{
+  width:min(1100px,100%);margin-left:auto;margin-right:auto;
+}
+body.winter-kiosk.book-flow-active #kiosk-flow-modal #rating-step,
+body.winter-kiosk.book-flow-active #kiosk-flow-modal #kiosk-success{
+  text-align:center!important;padding-top:12vh!important;
+}
+@media(max-width:620px){
+  body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>section:not(.hidden){
+    padding:18px 14px!important;
+  }
+  body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-method-step:not(.hidden) .kiosk-method-options{
+    grid-template-columns:1fr!important;
+  }
+  body.winter-kiosk.book-flow-active>#kiosk-flow-modal.inline-flow>#book-method-step:not(.hidden) .kiosk-method-panel{
+    margin:2vh auto 0!important;
+  }
+}
