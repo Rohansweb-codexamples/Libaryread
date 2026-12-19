@@ -277,3 +277,44 @@ body.winter-kiosk .kiosk-flow-modal .status-choice.selected{background:#174333;c
  body.winter-kiosk .kiosk-flow-modal #book-method-step:not(.hidden){padding:22px 16px!important}
  body.winter-kiosk .kiosk-flow-modal .kiosk-method-options{grid-template-columns:1fr!important}
 }
+
+
+/* FIX: keep the selected-reader method dialog and its contents visible */
+body.winter-kiosk #kiosk-flow-modal:not(.hidden){
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:20px!important;overflow:auto!important;background:rgba(5,18,13,.86)!important;
+}
+body.winter-kiosk #kiosk-flow-modal:not(.hidden)>#book-method-step:not(.hidden){
+  display:block!important;position:relative!important;flex:none!important;
+  width:min(860px,calc(100vw - 40px))!important;height:auto!important;min-height:360px!important;
+  max-height:calc(100dvh - 40px)!important;overflow-y:auto!important;
+  padding:clamp(24px,4vw,48px)!important;margin:auto!important;
+  background:linear-gradient(145deg,#fffaf0,#f3e4ca)!important;
+  border:2px solid #d8b15e!important;border-radius:30px!important;
+  color:#34251e!important;box-shadow:0 30px 100px #000b,0 0 0 8px #e4bd6840!important;
+}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-panel{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-panel *{
+  visibility:visible!important;opacity:1!important;
+}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-heading,
+body.winter-kiosk #kiosk-flow-modal #book-method-step .chosen-person,
+body.winter-kiosk #kiosk-flow-modal #book-method-step .second-step,
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-options{
+  display:grid!important;position:relative!important;height:auto!important;min-height:0!important;
+}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-heading{display:block!important;text-align:center!important;margin:0 0 22px!important}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .chosen-person{display:flex!important}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-options{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-card{display:flex!important;min-height:190px!important}
+@media(max-width:620px){
+ body.winter-kiosk #kiosk-flow-modal:not(.hidden){padding:10px!important}
+ body.winter-kiosk #kiosk-flow-modal:not(.hidden)>#book-method-step:not(.hidden){width:calc(100vw - 20px)!important;min-height:0!important;padding:22px 16px!important}
+ body.winter-kiosk #kiosk-flow-modal #book-method-step .kiosk-method-options{grid-template-columns:1fr!important}
+}
