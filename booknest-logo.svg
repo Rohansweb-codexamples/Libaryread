@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+<title id="title">BookNest</title><desc id="desc">A cosy little book house with an owl, colourful books and the BookNest name.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#183d78"/><stop offset="1" stop-color="#32265e"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#f5b45e"/><stop offset="1" stop-color="#a84f24"/></linearGradient>
+ <linearGradient id="book" x2="0" y2="1"><stop stop-color="#fff4d9"/><stop offset="1" stop-color="#e7c99b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#101b45" flood-opacity=".4"/></filter>
+</defs>
+<rect x="8" y="8" width="884" height="344" rx="48" fill="url(#bg)"/>
+<g fill="#ffd65c"><path d="M100 75l8 19 20 2-15 13 4 20-17-10-18 10 4-20-15-13 20-2z"/><path d="M786 55l7 16 18 2-13 12 4 18-16-9-16 9 4-18-13-12 18-2z"/><circle cx="160" cy="185" r="4"/><circle cx="750" cy="178" r="5"/><circle cx="680" cy="85" r="3"/></g>
+<g filter="url(#shadow)">
+ <path d="M245 166L450 40l205 126v120H245z" fill="url(#wood)" stroke="#713b28" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M220 170L450 25l230 145" fill="none" stroke="#fff0d1" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M278 178h344v93H278z" fill="#754020"/>
+ <g stroke="#63351f" stroke-width="4">
+  <path d="M302 177v-57h34v57" fill="#e75f3d"/><path d="M342 177V99h35v78" fill="#3b9acb"/>
+  <path d="M383 177v-69h34v69" fill="#83b64e"/><path d="M423 177V85h36v92" fill="#f4c548"/>
+  <path d="M465 177v-78h34v78" fill="#e76b37"/><path d="M505 177v-59h34v59" fill="#9165b8"/>
+  <path d="M545 177v-72h34v72" fill="#5ba77b"/><path d="M585 177v-55h25v55" fill="#e7a13e"/>
+ </g>
+ <path d="M265 183h380M265 273h380" stroke="#e9b56b" stroke-width="12" stroke-linecap="round"/>
+ <path d="M420 265h60v-42q-30-35-60 0z" fill="#ffd17a" opacity=".9"/>
+</g>
+<g filter="url(#shadow)">
+ <ellipse cx="232" cy="137" rx="57" ry="64" fill="#a85b2b"/>
+ <path d="M184 103l-15-37 39 20M277 103l17-37-40 20" fill="#b96c34"/>
+ <ellipse cx="213" cy="132" rx="22" ry="27" fill="#fff1d6"/><ellipse cx="251" cy="132" rx="22" ry="27" fill="#fff1d6"/>
+ <circle cx="218" cy="136" r="9" fill="#17233b"/><circle cx="246" cy="136" r="9" fill="#17233b"/>
+ <path d="M228 151l9 12 10-12z" fill="#f6b82f"/>
+ <path d="M192 177q40 25 80 0l-7 39h-67z" fill="#e8c8a0"/>
+ <path d="M183 183h98l-7 57h-84z" fill="#2784c7" stroke="#e7f2f6" stroke-width="5"/>
+ <path d="M232 184v54" stroke="#d8efff" stroke-width="4"/>
+</g>
+<g filter="url(#shadow)">
+ <path d="M92 275q125-30 250 0v34q-125-28-250 0z" fill="url(#book)" stroke="#c89b5c" stroke-width="5"/>
+ <path d="M342 275q125-30 250 0v34q-125-28-250 0z" fill="url(#book)" stroke="#c89b5c" stroke-width="5"/>
+ <path d="M342 276v58" stroke="#d84c43" stroke-width="15"/>
+ <path d="M335 330l7 18 8-18" fill="#d84c43"/>
+</g>
+<g font-family="Trebuchet MS,Arial,sans-serif" font-weight="900" text-anchor="middle" filter="url(#shadow)">
+ <text x="450" y="263" font-size="105" letter-spacing="-5" stroke="#142c61" stroke-width="19" stroke-linejoin="round" paint-order="stroke"> <tspan fill="#fff1d6">Book</tspan><tspan fill="#ffca36">Nest</tspan></text>
+</g>
+<g fill="#79ad55"><path d="M62 285q-24-37-42-19 12 33 42 19zm5 21q-34-18-48 5 27 23 48-5zm765-21q24-37 42-19-12 33-42 19zm-5 21q34-18 48 5-27 23-48-5z"/></g>
+</svg>
