@@ -204,3 +204,37 @@ body:not(.winter-kiosk) .site-footer a{color:#982f3c}
 .kiosk-back-method{display:inline-block;margin:0 0 16px}
 @media(max-width:620px){.kiosk-method-options{grid-template-columns:1fr}.kiosk-method-card{min-height:175px}.kiosk-method-card strong{font-size:21px}}
 @media(max-height:760px) and (min-width:700px){.kiosk-method-card{min-height:180px;padding:18px}.kiosk-method-card .method-symbol{width:45px;height:45px}.kiosk-method-card strong{font-size:20px}}
+
+
+/* Kiosk: name selection opens a real, centred method popup */
+body.winter-kiosk .kiosk-method-modal{
+  position:fixed!important;inset:0!important;z-index:5000!important;
+  display:grid!important;place-items:center!important;
+  width:100vw;height:100dvh;min-height:100vh;
+  padding:22px;background:rgba(5,20,15,.78);
+  backdrop-filter:blur(11px);overflow-y:auto;
+}
+body.winter-kiosk .kiosk-method-modal.hidden{display:none!important}
+body.winter-kiosk .kiosk-method-panel{
+  width:min(760px,100%);max-height:calc(100dvh - 44px);overflow:auto;
+  position:relative;margin:auto;padding:clamp(24px,4vw,42px);
+  border:2px solid #d9b45f;border-radius:30px;
+  background:linear-gradient(145deg,#fffaf0,#f3e4c9);
+  color:#34251e;box-shadow:0 30px 100px #000b,0 0 0 8px #e4bd6840,inset 0 1px #fff;
+}
+body.winter-kiosk .kiosk-method-heading{text-align:center;margin-bottom:24px}
+body.winter-kiosk .kiosk-method-heading .eyebrow{color:#a02d3b;margin-bottom:10px}
+body.winter-kiosk .kiosk-method-heading h2{font:500 clamp(27px,4vw,38px)/1.12 'Playfair Display',serif;color:#174333;margin:0 0 10px}
+body.winter-kiosk .kiosk-method-heading p:last-child{color:#806d5b;margin:0}
+body.winter-kiosk .kiosk-method-panel .chosen-person{margin-bottom:20px}
+body.winter-kiosk .kiosk-method-options{margin-top:18px}
+body.winter-kiosk .kiosk-method-card{min-height:210px;border-color:#d9bd82;background:linear-gradient(145deg,#fffef9,#f5ead6);border-radius:22px}
+body.winter-kiosk .kiosk-method-card:hover{border-color:#b98732;box-shadow:0 14px 34px #6a431d25}
+body.winter-kiosk .winter-lights{height:66px;position:relative;display:flex;align-items:flex-start;justify-content:space-around;max-width:900px;margin:0 auto 8px;padding:10px 3% 0;overflow:visible}
+body.winter-kiosk .winter-lights:before{content:"";position:absolute;left:1%;right:1%;top:8px;height:35px;border-top:3px solid #c5a66d;border-radius:50% 50% 0 0;transform:rotate(1deg)}
+body.winter-kiosk .winter-lights:after{content:none}
+body.winter-kiosk .winter-lights span{position:relative;z-index:1;display:block;width:13px;height:17px;margin-top:9px;border-radius:45% 45% 55% 55%;background:#f7d66d;box-shadow:0 0 7px 3px #f7d66d99,0 0 19px 6px #f7d66d55;animation:booknest-bulb-glow 1.35s ease-in-out infinite alternate}
+body.winter-kiosk .winter-lights span:nth-child(3n+2){background:#e45d62;box-shadow:0 0 7px 3px #e45d6299,0 0 19px 6px #e45d6255;animation-delay:.35s}
+body.winter-kiosk .winter-lights span:nth-child(3n){background:#8ed2a2;box-shadow:0 0 7px 3px #8ed2a299,0 0 19px 6px #8ed2a255;animation-delay:.7s}
+@keyframes booknest-bulb-glow{from{opacity:.65;filter:brightness(.85)}to{opacity:1;filter:brightness(1.5)}}
+@media(max-width:620px){body.winter-kiosk .kiosk-method-modal{padding:12px}body.winter-kiosk .kiosk-method-panel{max-height:calc(100dvh - 24px);padding:22px 16px;border-radius:22px}body.winter-kiosk .kiosk-method-options{grid-template-columns:1fr}body.winter-kiosk .kiosk-method-card{min-height:145px;padding:17px}}
