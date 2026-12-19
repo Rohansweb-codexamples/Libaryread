@@ -41,13 +41,13 @@ const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');const people=(Array.isArray(d.people)?d.people:Array.isArray(d.members)?d.members:[]).map((p,i)=>({id:String(typeof p==='string'?'p-'+i:(p.id||p.personId||'p-'+i)),name:String(typeof p==='string'?p:(p.name||p.displayName||p.label||'')).trim()})).filter(p=>p.name);return {people,books:Array.isArray(d.books)?d.books:[]}}catch{return {people:[],books:[]}}}
 let data=load(),person=null,pending=null,stars=0,status='Reading',stream=null,raf=0;
 const saveLocal=()=>localStorage.setItem(KEY,JSON.stringify(data));
-function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();if(name==='family')renderFamily();}
+function show(name){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===name));if(name==='home')renderPeople();}
 function readerBits(){const p=data.people.find(x=>x.id===person);if(!p)return;['method','picker'].forEach(prefix=>{$('#'+prefix+'-reader').textContent=p.name;$('#'+prefix+'-avatar').textContent=p.name[0].toUpperCase()})}
 function renderPeople(){$('#people').innerHTML=data.people.length?data.people.map(p=>'<button class="person" data-person="'+esc(p.id)+'"><span class="avatar">'+esc(p.name[0].toUpperCase())+'</span><strong>'+esc(p.name)+'</strong></button>').join(''):'<p class="lead">Add your family names to get started.</p>'}
-function renderFamily(){$('#family-list').innerHTML=data.people.map(p=>'<span class="chip">'+esc(p.name)+'</span>').join('')||'<span class="chip">No names added yet</span>'}
+
 $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(!b)return;person=b.dataset.person;readerBits();show('method')});
-$('#manage-family').onclick=()=>show('family');
-$('#family-form').onsubmit=e=>{e.preventDefault();const input=$('#family-name'),name=input.value.trim();if(!name)return;if(data.people.some(p=>p.name.toLowerCase()===name.toLowerCase())){input.setCustomValidity('That name is already in the family.');input.reportValidity();return}data.people.push({id:id(),name});saveLocal();input.value='';renderFamily();renderPeople()};
+
+
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{stopCamera();show(b.dataset.go)}));
 $('#enter-book').onclick=()=>{show('picker');$('#query').focus()};
 $('#scan-book').onclick=()=>{show('picker');startCamera()};
