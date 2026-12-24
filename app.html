@@ -7,6 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{--orange:#df783b;--orange2:#f3a56d;--green:#244b3d;--cream:#fff8ec;--ink:#394238;--muted:#82796b;--gold:#e5bd70}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}body{min-height:100vh;background:radial-gradient(ellipse at 10% 8%,#ffdfb8 0,transparent 35%),radial-gradient(ellipse at 92% 90%,#f4b77c 0,transparent 34%),linear-gradient(135deg,#e97837,#c95c2e);padding:clamp(14px,3vw,34px)}
+body.christmas-season{background:linear-gradient(135deg,rgba(19,57,42,.58),rgba(170,72,38,.38)),url('https://i.postimg.cc/jjGSxtnp/Tree.png') center center/cover fixed,linear-gradient(135deg,#e97837,#c95c2e)}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e9a65d;outline-offset:3px}
 .shell{width:min(1120px,100%);min-height:calc(100vh - 2 * clamp(14px,3vw,34px));margin:auto;background:linear-gradient(145deg,#fffaf1,#f3e6d3);border-radius:32px;box-shadow:0 25px 70px #71371f55,inset 2px 2px 0 #fff9;overflow:hidden;position:relative}
 header{padding:22px clamp(20px,4vw,46px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(120deg,#285541,#193d30);color:#fff8e9}
@@ -32,6 +33,7 @@ h1,h2{font-family:'Playfair Display',serif;color:var(--green);font-weight:500;ma
 <script src="https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js"></script>
 <script>
 (()=>{'use strict';
+const seasonalDate=new Date();if(seasonalDate.getMonth()===11||(seasonalDate.getMonth()===0&&seasonalDate.getDate()<=6))document.body.classList.add('christmas-season');
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const SESSION='booknest.app.reader', $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
