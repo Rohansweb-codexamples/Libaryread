@@ -130,6 +130,7 @@ h1,h2{color:#254c3c}h1 em{color:#c66b43}
   .backline .action{padding:11px 12px;font-size:13px}
   .search-row .action{padding:12px 14px}
 }
+.topbar.christmas:before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:34px;background:radial-gradient(circle at 12px 13px,#ff5b4d 0 4px,transparent 5px),radial-gradient(circle at 42px 17px,#ffd66b 0 4px,transparent 5px),radial-gradient(circle at 72px 13px,#7be0a1 0 4px,transparent 5px),radial-gradient(circle at 102px 17px,#76c8ff 0 4px,transparent 5px);background-size:120px 34px;filter:drop-shadow(0 0 5px #ffe6a8);animation:booknestTwinkle 2.2s ease-in-out infinite alternate;pointer-events:none}.topbar.christmas:after{content:"";position:absolute;z-index:1;top:18px;left:-8%;width:116%;height:42px;border-bottom:2px solid #d6b876;border-radius:0 0 50% 50%;opacity:.8;pointer-events:none}.topbar.christmas>.brand,.topbar.christmas>.top-note,.topbar.christmas>.rail-title,.topbar.christmas>.rail-steps,.topbar.christmas>.rail-foot{z-index:2}@keyframes booknestTwinkle{from{opacity:.65}to{opacity:1;filter:drop-shadow(0 0 9px #ffe6a8)}}
 .topbar>.seasonal-tree{position:absolute;left:-42%;top:auto;bottom:0;width:184%;height:148%;max-width:none;object-fit:contain;object-position:center bottom;z-index:0;pointer-events:none;filter:drop-shadow(0 7px 14px #102d2445);opacity:1}.topbar>.brand,.topbar>.top-note,.topbar>.rail-title,.topbar>.rail-steps,.topbar>.rail-foot{position:relative;z-index:1}@media(max-width:760px){.topbar>.seasonal-tree{left:-55%;top:auto;bottom:0;width:210%;height:140%;object-fit:contain;object-position:center bottom;opacity:1}}
 </style></head>
 <body><div id="app">
@@ -145,7 +146,7 @@ h1,h2{color:#254c3c}h1 em{color:#c66b43}
 
 <script>
 (()=>{'use strict';
-const seasonalNow=new Date();if(seasonalNow.getMonth()===11||(seasonalNow.getMonth()===0&&seasonalNow.getDate()<=6)){const tree=document.querySelector('.seasonal-tree');if(tree)tree.hidden=false;}
+const seasonalNow=new Date();if(seasonalNow.getMonth()===11||(seasonalNow.getMonth()===0&&seasonalNow.getDate()<=6)){const tree=document.querySelector('.seasonal-tree');if(tree)tree.hidden=false;const sidebar=document.querySelector('.topbar');if(sidebar)sidebar.classList.add('christmas');}
 const KEY='booknest.familyLibrary.v1';
 const API='https://script.google.com/macros/s/AKfycbyZwbcr3QcOnvmWw661EVwPUgaXfe_GqrQ8_s6IuWX_PXs592q6fcBcRjAglgzI2fb7/exec';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
